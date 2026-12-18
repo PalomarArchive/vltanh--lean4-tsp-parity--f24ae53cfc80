@@ -41,13 +41,19 @@ $$
 
 The paper derives the incidence data by deleting port vertices. Each collision support contains a cycle, so a sublinear bound on vertex-disjoint cycles gives $b=o(P)$. For any sequence of such tables with $P$ tending to infinity, Lean proves the eventual density estimate and the upper limit of $36/35$ on the factor. The bound leaves open whether a graph family can approach $V/P=3/2$. It does not extend directly to weighted cut amplifiers.
 
-For the particular trees with common weights, the cut at $79/80$ gives a stricter ceiling. The difference between $16443/16201$ and $96552/95131$ is exactly $81/1541217331$.
+For the particular trees with common weights, the cut at $79/80$ gives a stricter ceiling. The difference between $16443/16201\approx1.01493735$ and $96552/95131\approx1.01493730$ is exactly $81/1541217331$.
+
+## Comparing metrics
+
+The checker density $A/H=3a$ counts checker pairs per row. [TSP.Mixed.limits](../TSP/Mixed.lean) evaluates the cost formula for the star, the three-port tree and the mixed construction. For stars $A/H=12$, so the half-unit baselines for metric, graphic of maximum degree four and graphic of maximum degree three are $80$, $180$ and $208$. The factors are $81/80=1.0125$, $181/180\approx1.005556$ and $209/208\approx1.004808$.
+
+Theorem 4.2 concerns metric tours and paths with prescribed endpoints. [The application appendix](paper/appendices/applications.tex) gives the restricted variants. The two-distance proof uses the unrestricted minority inequality for stars because deleting length-two steps can leave odd degrees.
 
 ## Scope of the mixed reduction
 
 * The labeling objective charges a baseline, mixed vertices and rows of even selected count. It contains no connectedness charge. A labeling optimum cannot itself be passed to a TSP solver.
 * A [realization](../TSP/Defs.lean) must produce a metric, an order for each assignment, a trace with joining and rounding bounds, and a readout for every order. The full application needs the sign paths, the choice of paired occurrence slots, the global component count and their connection to the costs of actual tours. The graphic and degree restrictions, path modifications and jump accounting must hold for these same target graphs.
-* [Local covers](../TSP/Gadgets.lean), [decoding](../TSP/Decode.lean), [cost arithmetic](../TSP/Budget.lean) and [affine rescaling](../TSP/Rescale.lean) supply parts of this proof. [TSP.Mixed.limits](../TSP/Mixed.lean) is a statement about the ratios of baselines. A baseline identity does not prove that its realization exists.
+* [Local covers](../TSP/Gadgets.lean), [decoding](../TSP/Decode.lean), [cost arithmetic](../TSP/Budget.lean) and [affine rescaling](../TSP/Rescale.lean) supply parts of this proof.
 * [TSP.transfer](../TSP/Transfer.lean) makes exclusion relative to a source hardness predicate and the efficiency of the composed decision procedure. Lean does not establish NP-hardness of regular XOR or polynomial running time in a machine model. These complexity steps apply to the star case as well.
 
 ## Checks and comparison with the paper

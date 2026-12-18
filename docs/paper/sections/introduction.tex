@@ -45,7 +45,7 @@ For restricted metrics, Karpinski and Schmied \cite{ks} obtained
 \((1,2)\)-TSP with subcubic unit edges. Liu, Spalding-Jamieson and
 Zheng \cite{lsz} proved \(2639/2634\) for unrestricted \((1,2)\)-TSP
 and transferred the bound to the strengthened triangle inequality.
-Theorem~\ref{thm:hardness} treats these restrictions by varying the
+Appendix~\ref{app:applications} treats these restrictions by varying the
 cost of a checker and the way a failed row is detected.
 
 \subsection*{The minority inequality}
@@ -90,16 +90,14 @@ and \(w\) of \(H_6\) has
 \[
                   a(u,w)=\frac{13u+20w}{4u+6w}.
 \]
-The table gives the factors from \eqref{eq:factor}. The combinatorial
-question is which choices admit a matching with both required properties.
+Substituting in \eqref{eq:factor} gives the following factors.
+The last column shows the gap above one as a percentage.
 \[
-\begin{array}{lcc}
-\text{Variable graph} & a & R(a) \\ \hline
-\text{Stars} & 4 & 81/80\\
-\text{Three-port trees} & 10/3 & 69/68\\
-(u,w)=(7,2) & 131/40 & 1359/1339\\
-(u,w)=(46,13) & 429/131 & 8901/8770\\
-(u,w)=(499,141) & 9307/2842 & 96552/95131
+\begin{array}{lccc}
+\text{Variable graph} & a & R(a) & \text{Gap} \\ \hline
+\text{Stars} & 4 & 81/80=1.012500 & 1.2500\%\\
+\text{Three-port trees} & 10/3 & 69/68\approx1.014706 & 1.4706\%\\
+(u,w)=(499,141) & 9307/2842 & 96552/95131\approx1.014937 & 1.4937\%
 \end{array}
 \]
 For \((499,141)\), we count each string visible to the matching only
@@ -113,7 +111,7 @@ with common weights. A different argument applies even if we change
 the blocks and the matching test entirely. Theorem~\ref{thm:density}
 shows that, if vertex-disjoint cycles number \(o(P)\), the minority
 inequality for even labelings forces \(a\ge3/2-o(1)\). Thus the
-framework has an asymptotic ceiling of \(36/35\). The argument
+framework has an asymptotic ceiling of \(36/35\approx1.028571\). The argument
 counts how many ports can share a connected region without creating
 a cheap inconsistent labeling.
 

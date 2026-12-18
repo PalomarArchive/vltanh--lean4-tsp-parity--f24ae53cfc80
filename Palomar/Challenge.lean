@@ -804,6 +804,7 @@ structure Equation where
   parity : (h + s) % 2 = 0
 /-- Checker count per equation is A/H. -/
 structure Density where (A H : Nat) (pos : 0 < H)
+def Density.star : Density := ⟨12, 1, by decide⟩
 def Density.tree : Density := ⟨10, 1, by decide⟩
 def Density.mixture : Density := ⟨393, 40, by decide⟩
 def Density.weighted : Density := ⟨1287, 131, by decide⟩
@@ -946,7 +947,6 @@ def Realization.accept {f : Family} {s : Source X} {k : Nat} {d : Density}
     (g : Realization s f path k d) (p q : Nat) (o : Tour g.target) : Bool :=
   decide (q * (k * (d.H * (g.units * o.cost))) ≤ p * ((k * f.base d + 2*d.H) * (g.rate*s.m)))
 end TSP
-
 namespace TSP.Mixed
 def limit (d : Density) (f : Family) (p q : Nat) : Prop :=
   0 < f.base d ∧ q * (f.base d + d.H) = p * f.base d
@@ -957,9 +957,11 @@ theorem decision (d : Density) (f : Family) (path : Bool) (p q : Nat)
     (s.Yes (precision p q d) → g.accept p q o = true) ∧
     (s.No (precision p q d) → g.accept p q o = false) := by sorry
 theorem ratios :
+    limit .star .metric 81 80 ∧ limit .star .graphic 181 180 ∧
+    limit .star .subcubic 209 208 ∧ limit .star .two 403 402 ∧
+    limit .star .twoSubcubic 411 410 ∧
     limit .tree .metric 69 68 ∧ limit .tree .graphic 153 152 ∧
-    limit .tree .subcubic 177 176 ∧ limit .tree .two 403 402 ∧
-    limit .tree .twoSubcubic 411 410 ∧
+    limit .tree .subcubic 177 176 ∧
     limit .mixture .metric 1359 1339 ∧ limit .mixture .graphic 3011 2991 ∧
     limit .mixture .subcubic 871 866 ∧
     limit .weighted .metric 8901 8770 ∧ limit .weighted .graphic 19721 19590 ∧
@@ -967,11 +969,9 @@ theorem ratios :
     limit .dense .metric 96552 95131 ∧ limit .dense .graphic 30560 30357 ∧
     limit .dense .subcubic 247525 246104 := by sorry
 end TSP.Mixed
-
 /-! ## The density bound for the parity framework -/
 namespace TSP.Parity
 variable {p n : ℕ} (e : Fin p → Fin p → ℕ) (f : Fin p → Fin n → ℕ)
-
 def Minority : Prop :=
   ∀ (t : Fin p → Fin p → ℕ) (S : Finset (Fin n)) (l : Fin p → ℕ),
     (∀ x y, t x y = t y x) → (∀ x y, t x y ≤ e x y) → (∀ x, l x ≤ 1) →

@@ -8,7 +8,7 @@ $$
 R(a)=1+\frac{1}{18a+8}.
 $$
 
-Stars give **$81/80$**, a three-port tree gives **$69/68$**, and mixing trees gives **$96552/95131$**. The minority inequality and a sublinear bound on vertex-disjoint cycles limit the framework to **$36/35$** asymptotically. The optimal density is open.
+The metric gap rises from **1.2500%** with stars to **1.4706%** with a three-port tree and **1.4937%** with mixed trees. The minority inequality and a sublinear bound on vertex-disjoint cycles give an asymptotic ceiling of $36/35\approx1.028571$. Whether that ceiling is attainable remains open.
 
 [Manuscript (PDF)](docs/paper/main.pdf) · [Manuscript source](docs/paper/) · [Regular XOR promise](https://eccc.weizmann.ac.il/report/2002/073/)
 
@@ -45,7 +45,7 @@ The Challenge states the bounds independently of the proof library. The Solution
 | `TSP.Parity.frameworkBound` | For $P$ ports, $V$ vertices and disjoint collision packing bounded by $b$, the incidence conditions imply $3P \le 2V+48+20b$. |
 | `TSP.Mixed.decision`, `TSP.Mixed.ratios` | Given a realization, a cost test transfers the promise to metric, graphic and two-distance instances at the corresponding ratios. |
 
-Lean proves the star reduction through tours and prescribed paths. For the single tree it checks the interval estimates. For the mixture it proves the matching and labeling gap. The [application proof](docs/paper/appendices/applications.tex) supplies the tour realization for the mixture. The NP-hardness interpretation uses the external XOR theorem and polynomial-time arguments on paper.
+Lean proves the star reduction through tours and prescribed paths. For the single tree it checks the interval estimates. For the mixture it proves the matching and labeling gap. The [application proof](docs/paper/appendices/applications.tex) supplies the tour realization for the mixture and gives the graphic and two-distance variants. The NP-hardness interpretation uses the external XOR theorem and polynomial-time arguments on paper.
 
 ## Proof outline
 
@@ -53,13 +53,11 @@ With $m$ balanced rows and $J$ checkers the baseline is $3J+4m$. Each mixed vert
 
 Each balanced row uses three occurrences. If $a=V/P$, the consistency cost is $9a$ per row, so the baseline is $9a+4$. A group with $u$ four-port trees and $w$ six-port trees has $a=(13u+20w)/(4u+6w)$.
 
-| Graph | Vertices per port | Metric factor |
-| --- | --- | --- |
-| Star | $4$ | $81/80$ |
-| Three-port tree | $10/3$ | $69/68$ |
-| $(u,w)=(7,2)$ | $131/40$ | $1359/1339$ |
-| $(u,w)=(46,13)$ | $429/131$ | $8901/8770$ |
-| $(u,w)=(499,141)$ | $9307/2842$ | $96552/95131$ |
+| Graph | Vertices per port | Metric factor | Gap |
+| --- | ---: | ---: | ---: |
+| Stars | $4$ | $81/80=1.012500$ | 1.2500% |
+| Three-port trees | $10/3$ | $69/68\approx1.014706$ | 1.4706% |
+| Mixed trees with $(u,w)=(499,141)$ | $9307/2842$ | $96552/95131\approx1.014937$ | 1.4937% |
 
 The common-weight test requires $24u<85w$. A gap above $1.5\%$ would require $u>12w$. Other choices of graph face a [structural bound](docs/paper/sections/barrier.tex). A port with only small neighboring components either forces a cycle or gives an even labeling that violates the minority inequality. Counting the components needed to serve the ports yields $a\ge 3/2-o(1)$ when every family of vertex-disjoint cycles has size $o(P)$.
 

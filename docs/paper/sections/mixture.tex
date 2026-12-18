@@ -1,0 +1,27 @@
+\Needspace{14\baselineskip}
+\subsection*{Choosing the mixture}
+How much of the cheaper tree can the count tolerate? For a group
+with \(u\) copies of \(H_4\) and \(w\) of \(H_6\), the normalized
+count is \(R_4^uR_6^w\). The same weights must work for both trees
+at each \(x\). We choose a proportion close to the limit imposed by
+this requirement and prove a margin proportional to \(x^2\).
+
+\begin{theorem}\label{thm:dense}
+For each real \(0<x\le1\) there are \(0<z\le x^2,\ zv\le1\le v\) with
+\[
+ R_4^{499}R_6^{141}\le1-x^2/100000 .
+\]
+\end{theorem}
+
+\sketch{thm:dense}
+Parity fixes the bit leaving each leaf. Enumerate the remaining choices
+at the hubs and bound the resulting maxima coefficient by coefficient
+on intervals of \(x\). For small \(x\) both ratios are below one.
+Near a balanced cut, apply \(\log t\le t-1\) to a weighted linear
+bound on the rescaled ratios. This controls the product even where
+\(R_4>1\).
+
+\consequence{A block mixture}
+Take \(499\) copies of \(H_4\) and \(141\) of \(H_6\) as a group.
+Its \(9307\) vertices serve \(2842\) ports. Every further copy of the
+group multiplies the normalized count by at most \(1-x^2/100000\).

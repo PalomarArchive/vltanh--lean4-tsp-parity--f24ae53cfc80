@@ -1,49 +1,28 @@
-\subsection*{Which bounds survive the joining cost?}\label{sec:applications}
-We use the \(499,141\) mixture for weighted and graphic instances.
-For distances one and two, deleting the steps of length two can
-leave vertices of odd degree. Here the star's unrestricted minority
-inequality is essential.
+\Needspace{17\baselineskip}
+\subsection*{Joining the pieces without losing the gap}\label{sec:applications}
+With \((u,w)=(499,141)\), the cost of consistency falls. Can a
+tour connect the pieces left by an assignment cheaply enough to
+preserve the entire gain?
 
-A graphic metric uses shortest paths in an unweighted graph.
-For a two-distance metric, unit degree counts neighbors at distance
-one. We also consider the triangle inequality with the sum on the
-right multiplied by \(\beta\) for distinct points. In this setting
-we replace distances \(1,2\) by \(c+d,2c+d\) for integers \(c>0,d\ge0\).
-
-\Needspace{19\baselineskip}
 \begin{theorem}\label{thm:hardness}
-For each problem below, approximation at any fixed factor at least one
-and strictly below the indicated ratio is NP-hard. The same limits hold
-for paths with prescribed endpoints.
-\[
-\begin{array}{lr}
-\text{Metric, even on weighted subcubic graphs} &96552/95131\\
-\text{Graphic, maximum degree four} &30560/30357\\
-\text{Graphic, maximum degree three} &247525/246104\\
-\text{Distances one and two, unit degree at most four} &403/402\\
-\text{Distances one and two, unit degree at most three} &411/410
-\end{array}
-\]
-The graphs may be simple, with integer lengths. Under the strengthened
-triangle inequality with \(1/2<\beta\le1\), allowing distances
-\(c+d,2c+d\), the last two limits become
-\(1+(2\beta-1)/402\) and \(1+(2\beta-1)/410\), respectively, with
-degree measured at the smaller distance.
+For every fixed \(1\le\rho<96552/95131\), approximating metric TSP
+within \(\rho\) is NP-hard for tours and for paths with prescribed
+endpoints. This holds even for shortest path metrics of simple graphs
+of maximum degree three with positive integer edge lengths.
 \end{theorem}
 
 \sketch{thm:hardness}
-Pair equal copies of a row and route occurrences along paths of
-the same sign. Pair distant rows whenever possible. A component
-that avoids failed rows and exceptional pairings then contains a
-cycle inside a variable graph or a long cycle through rows. The
-packing bound controls the former and the total length controls
-the latter. This makes joining cheap. In reverse, a mixed checker
-or a failed row forces an extra local payment or consumes a degree
-deficit left by a length-two step. These are the data needed by
+Pair identical copies of a row and route occurrences along paths of
+the same sign. Pair distant rows whenever possible. A component that
+avoids failed rows and exceptional pairings contains a cycle inside a
+variable graph or a long cycle through rows. The packing bound controls
+the former and the total length controls the latter. This makes joining
+cheap. In reverse, each mixed checker and each failed row forces an
+extra payment. These estimates give the realization required by
 Theorem~\ref{thm:transfer}.
 
 \consequence{The metric gap}
-The passage from local labels to connected orders preserves the
-limiting ratio \(96552/95131\), even for distances realized on a
-weighted graph of maximum degree three. Prescribing endpoints changes
-the cost by a bounded amount.
+The gap rises from \(1.25\%\) for stars to approximately \(1.4937\%\)
+for the mixture. Prescribing endpoints changes the cost by a bounded
+amount. Appendix~\ref{app:applications} treats unweighted graphs and
+metrics with two distances.

@@ -30,12 +30,13 @@ for the metric traveling salesman problem. Each occurrence of a
 Boolean variable is a port of a graph. A tour induces edge bits,
 and each vertex incident to both bits pays for one change in rounding
 to a consistent assignment. With \(a\) vertices per port, the limiting
-metric factor is \(R(a)=1+1/(18a+8)\). Pairing stars gives \(81/80\).
-A tree with three ports gives \(69/68\), and mixing trees gives
-\(96552/95131\) for tours and paths with prescribed endpoints.
+metric factor is \(R(a)=1+1/(18a+8)\). Pairing stars gives
+\(81/80=1.0125\). A tree with three ports gives \(69/68\approx1.014706\),
+and mixing trees gives \(96552/95131\approx1.014937\) for tours
+and paths with prescribed endpoints.
 We prove a converse. Under the minority inequality and a sublinear
 bound on vertex-disjoint cycles, \(a\ge3/2-o(1)\), so the asymptotic factor
-is at most \(36/35\). Lean verifies the star reduction through tours
+is at most \(36/35\approx1.028571\). Lean verifies the star reduction through tours
 and paths, the mixed construction through its labeling gap, and the
 density bound for the contracted incidence data.
 \end{abstract}
@@ -46,7 +47,7 @@ density bound for the contracted incidence data.
 \input{sections/network}
 \input{sections/tree}
 \input{sections/compressed}
-\input{sections/comparisons}
+\input{sections/mixture}
 \input{sections/dense}
 \input{sections/bill}
 \input{sections/transfer}
@@ -60,12 +61,12 @@ density bound for the contracted incidence data.
 \input{appendices/stars}
 \input{appendices/network}
 \input{appendices/tree}
-\input{appendices/certificate}
 \input{appendices/profiles}
 \input{appendices/matching}
 \input{appendices/transfer}
 \input{appendices/applications}
 \input{appendices/ceiling}
 \input{appendices/barrier}
+\input{appendices/certificate}
 \input{references}
 \end{document}

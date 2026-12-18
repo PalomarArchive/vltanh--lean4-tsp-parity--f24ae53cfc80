@@ -1,7 +1,34 @@
 \section{Constructing the target instances}\label{app:applications}
 
+\subsection*{Restricted metrics}\label{app:variants}
+The same construction works with other local costs. For tours and
+paths with prescribed endpoints, approximation at any fixed factor
+at least one and strictly below the indicated threshold is NP-hard.
+For distances one and two, degree counts neighbors at distance one.
+\[
+\begin{array}{lcc}
+ &\text{Maximum degree}&\text{Threshold}\\ \hline
+\text{Graphic}&4&30560/30357\approx1.006687\\
+\text{Graphic}&3&247525/246104\approx1.005774\\
+\text{Distances one and two}&4&403/402\approx1.002488\\
+\text{Distances one and two}&3&411/410\approx1.002439
+\end{array}
+\]
+The graphs may be simple. For the triangle inequality with its
+right side multiplied by \(1/2<\beta\le1\) on distinct points,
+use distances \(c+d,2c+d\) for integers \(c>0,d\ge0\).
+The last two thresholds become \(1+(2\beta-1)/402\) and
+\(1+(2\beta-1)/410\), with degree measured at the smaller distance.
+
+Deleting length-two steps can leave vertices of odd degree.
+For these metrics we use the star's minority inequality for arbitrary
+labelings. Each mixed checker consumes a degree deficit, and a failed
+row consumes a deficit at a row vertex or on its stem.
+
+\Needspace{9\baselineskip}
 \begin{proof}[Proof of Theorem~\ref{thm:hardness}]\leavevmode\phantomsection\label{proof:thm:hardness}
-We verify the hypotheses of Theorem~\ref{thm:transfer}.
+We prove the restricted bounds at the same time by verifying the
+hypotheses of Theorem~\ref{thm:transfer}.
 Here \(m\) counts the balanced rows. Use the balancing of
 Section~\ref{sec:network} with an even repetition count and pair
 identical copies. Each variable has \(K\) slots of each sign,
@@ -10,7 +37,9 @@ and \(2842\), where \(D_0\) is the source occurrence count.
 Use Theorem~\ref{thm:matching} with \(K/2842\) groups per bank for
 the weighted and graphic cases, and Theorem~\ref{thm:star} with \(K\)
 stars per bank for two distances. Thus \(J/m=27921/2842\) or \(12\),
-respectively.
+respectively. The weighted and graphic constructions can equally use
+stars with \(J/m=12\), or the tree of Appendix~\ref{app:tree} with
+\(J/m=10\) when \(3\mid K\).
 
 \subsection*{Routing the occurrences}
 Join all ports of one variable graph to a temporary vertex. Alternate

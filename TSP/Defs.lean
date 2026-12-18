@@ -72,6 +72,7 @@ structure Density where
   H : Nat
   pos : 0 < H
 
+def Density.star : Density := ⟨12, 1, by decide⟩
 def Density.tree : Density := ⟨10, 1, by decide⟩
 def Density.mixture : Density := ⟨393, 40, by decide⟩
 def Density.weighted : Density := ⟨1287, 131, by decide⟩

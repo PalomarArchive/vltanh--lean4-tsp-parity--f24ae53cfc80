@@ -42,9 +42,11 @@ def limit (d : Density) (f : Family) (p q : Nat) : Prop :=
   0 < f.base d ∧ q * (f.base d + d.H) = p * f.base d
 
 theorem limits :
+    limit .star .metric 81 80 ∧ limit .star .graphic 181 180 ∧
+    limit .star .subcubic 209 208 ∧ limit .star .two 403 402 ∧
+    limit .star .twoSubcubic 411 410 ∧
     limit .tree .metric 69 68 ∧ limit .tree .graphic 153 152 ∧
-    limit .tree .subcubic 177 176 ∧ limit .tree .two 403 402 ∧
-    limit .tree .twoSubcubic 411 410 ∧
+    limit .tree .subcubic 177 176 ∧
     limit .mixture .metric 1359 1339 ∧ limit .mixture .graphic 3011 2991 ∧
     limit .mixture .subcubic 871 866 ∧
     limit .weighted .metric 8901 8770 ∧ limit .weighted .graphic 19721 19590 ∧
