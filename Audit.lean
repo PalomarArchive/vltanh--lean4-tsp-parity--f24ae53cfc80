@@ -41,3 +41,4 @@ public import Solution
 #print axioms TSP.reduction
 #print axioms TSP.target99_98
 #print axioms TSP.onePercent
+#print axioms TSP.Mix.compressedDecay

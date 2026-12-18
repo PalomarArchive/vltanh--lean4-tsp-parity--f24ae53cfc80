@@ -112,6 +112,9 @@ def main():
             assert (g[2]-f[2])*20**2 == 120*9**2*g[0]
         assert all(x < y for x,y in zip(f[2 if idx==0 else 0:],g[2 if idx==0 else 0:]))
         if idx == 2:
+            assert all(10000*x < 10535*y for x,y in zip(p,r))
+            assert all(10000*x < 8775*y for x,y in zip(mul(p,q),mul(r,s)))
+            assert 10535**5 * 8775**2 < 10000**7
             assert all(1000*x < 997*y for x,y in zip(f,g))
         print("interval", row[:3], "degree", len(f)-1, "equal indices",
               [j for j in range(len(f)) if f[j] == g[j]])
