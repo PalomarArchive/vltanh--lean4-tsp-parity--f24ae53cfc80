@@ -5,3 +5,4 @@ public import TSP.Parity.Path
 public import TSP.Parity.RealIntervals
 public import TSP.Parity.Mixture
 public import TSP.Parity.Bill
+public import TSP.Parity.TreeMetric

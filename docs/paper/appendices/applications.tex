@@ -1,16 +1,20 @@
-\section{Constructing the target instances}\label{app:applications}
+\Needspace{25\baselineskip}
+\section{Realizations for restricted metrics}\label{app:applications}
 
-\subsection*{Restricted metrics}\label{app:variants}
+\subsection*{The role of degree}\label{app:variants}
 In a weighted graph we can split a vertex of degree four by inserting
 an arbitrarily cheap edge. In an unweighted graph this edge costs a
 full unit. To enforce degree three we use a different checker with
-distinct rail terminals. For tours and
-paths with prescribed endpoints, approximation at any fixed factor
+distinct rail terminals.
+
+\begin{proposition}\label{prop:restricted}
+For tours and paths with prescribed endpoints, approximation at any fixed factor
 at least one and strictly below the indicated threshold is NP-hard.
 For distances one and two, degree counts neighbors at distance one.
 \[
 \begin{array}{lcc}
  &\text{Maximum degree}&\text{Threshold}\\ \hline
+\text{Positive integer edge lengths}&3&96552/95131\approx1.014937\\
 \text{Graphic}&4&30560/30357\approx1.006687\\
 \text{Graphic}&3&247525/246104\approx1.005774\\
 \text{Distances one and two}&4&403/402\approx1.002488\\
@@ -22,6 +26,7 @@ right side multiplied by \(1/2<\beta\le1\) on distinct points,
 use distances \(c+d,2c+d\) for integers \(c>0,d\ge0\).
 The last two thresholds become \(1+(2\beta-1)/402\) and
 \(1+(2\beta-1)/410\), with degree measured at the smaller distance.
+\end{proposition}
 
 Deleting length-two steps can leave vertices of odd degree.
 For these metrics we use the star's minority inequality for arbitrary
@@ -29,9 +34,8 @@ labelings. Each mixed checker consumes a degree deficit, and a failed
 row consumes a deficit at a row vertex or on its stem.
 
 \Needspace{9\baselineskip}
-\begin{proof}[Proof of Theorem~\ref{thm:hardness}]\leavevmode\phantomsection\label{proof:thm:hardness}
-We prove the restricted bounds at the same time by verifying the
-hypotheses of Proposition~\ref{prop:transfer}.
+\begin{proof}[Proof of Proposition~\ref{prop:restricted}]\leavevmode\phantomsection\label{proof:prop:restricted}
+We verify the hypotheses of Proposition~\ref{prop:transfer}.
 Here \(m\) counts the balanced rows. Use the balancing of
 Appendix~\ref{app:network} with an even repetition count and pair
 identical copies. Each variable has \(K\) slots of each sign,

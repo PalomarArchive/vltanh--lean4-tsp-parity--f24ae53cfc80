@@ -1,4 +1,4 @@
-\section{From socket strings to the labeling gap}\label{app:matching}
+\section{From socket strings to metric tours}\label{app:matching}
 
 Form a group of \(499\) blocks \(H_4\) and \(141\) blocks \(H_6\).
 Match the \(N=17052k\) sockets of \(k\) groups per bank by a
@@ -92,6 +92,7 @@ having an even number of selected slots, the cost in half-units is
 \]
 We compare this cost with the best Boolean assignment.
 
+\Needspace{15\baselineskip}
 \begin{lemma}\label{lem:bill}
 For integers \(0<q\le p\) with \(95131p<96552q\), there exists \(r>0\)
 such that for each \(D>0\) and all sufficiently large \(s\), a fixed
@@ -117,4 +118,59 @@ change can spoil at most one row, so the rounded assignment satisfies
 \(1421(6J+8M)=95131M\), giving both bounds. Finally,
 \(95131p+1\le96552q\) implies
 \(p(95131r+2842)+2842q<96552qr\), proving the test.
+\end{proof}
+
+\subsection*{The common hub for mixed trees}
+\begin{proof}[Proof of Theorem~\ref{thm:hardness}]\leavevmode\phantomsection\label{proof:thm:hardness}
+Choose integers \(0<q\le p\) with \(\rho\le p/q<96552/95131\).
+Put \(r=2845p+128736q+5\). Use the balancing above with
+\(t=1421s\) and take \(s\) sufficiently large for
+Proposition~\ref{prop:matching} with \(k=sD\) and \(B=r\).
+
+Pair the first sockets of the two leaves on each arm and pair the
+remaining sockets within each leaf. As in Appendix~\ref{app:network},
+Hall's theorem assigns opposite signs to the sockets of each pair.
+Give each leaf edge the sign opposite its first socket. The two leaf
+edges on an arm then have opposite signs. In one bank give the first
+two branches of each four-port tree positive signs. In each six-port
+tree give the central edge and the first branch at each end positive
+signs. Give the remaining branches negative signs. Reverse the branch
+and central signs in the other bank. Give each port the sign opposite
+its branch. Thus each vertex sees each sign twice and corresponding
+ports in opposite banks have opposite signs. Match slots to ports by sign.
+
+Use the network of Appendix~\ref{app:network}. In a set closed under
+the assigned sign, the selected edges have degree two at each vertex
+and include no port. Some selected edge must be a matching edge since
+the blocks are trees. In each group the selected matching edges have
+even degree, by summing degrees and removing internal edges in pairs.
+Disjoint closed sets use disjoint matching edges. The packing bound
+therefore gives \(w=k/r\) in Lemma~\ref{lem:network}.
+
+In reverse, the even labeling read from a tour determines the socket
+bits and the even branch mask. Leaf parity fixes the leaf edges, arm
+parity fixes each port, and hub parity fixes the central edge.
+Hence the mixed count and port bits are exactly those in the matching
+inequality.
+
+With \(J=18614kn\) and \(5684kn=3M\), the baseline, joining cost and
+projection loss satisfy
+\[
+ 1421C_0=95131M,\quad 1421\cdot4kn=3M,\quad
+ 1421(8J+10M)=125894M .
+\]
+Use the same distance table and shortcutting argument as in
+Appendix~\ref{app:network}. There are \(40070kn\) rails and
+\(2J+4M\) subdivided paths, both within the star size bounds.
+For the promise with \(\epsilon=1/r\), the yes case gives a tour of
+cost \(c\) with \(1421c\le(95131r+2845)M\). In the no case every tour
+has \(1421c\ge(96552r-128736)M\). Since \(95131p+1\le96552q\),
+\[
+                 p(95131r+2845)<q(96552r-128736).
+\]
+Thus comparing \(1421qc\) with \(p(95131r+2845)M\) decides the
+promise. Lemma~\ref{lem:path} gives the same test for prescribed paths.
+The template is fixed before the input, so the polynomial time bound
+and the source hardness theorem apply as for stars. In particular
+\(68\cdot95131<67\cdot96552\).
 \end{proof}

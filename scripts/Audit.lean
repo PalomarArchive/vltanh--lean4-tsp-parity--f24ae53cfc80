@@ -28,6 +28,14 @@ import all TSP.Parity.BarrierRate
 import all TSP.Parity.BarrierWeights
 import all TSP.Parity.Base
 import all TSP.Parity.Bill
+import all TSP.Parity.Board
+import all TSP.Parity.BoardDecode
+import all TSP.Parity.BoardEuler
+import all TSP.Parity.BoardLower
+import all TSP.Parity.BoardMesh
+import all TSP.Parity.BoardMetric
+import all TSP.Parity.BoardService
+import all TSP.Parity.BoardUpper
 import all TSP.Parity.Boundary
 import all TSP.Parity.BoundaryFlip
 import all TSP.Parity.BoundarySpec
@@ -81,6 +89,11 @@ import all TSP.Parity.Signing
 import all TSP.Parity.Source
 import all TSP.Parity.Spec
 import all TSP.Parity.Subdivision
+import all TSP.Parity.TreeIncidence
+import all TSP.Parity.TreeLabels
+import all TSP.Parity.TreeMetric
+import all TSP.Parity.TreePacking
+import all TSP.Parity.TreeSigning
 import all TSP.Parity.Weights
 import all TSP.Problem
 import all TSP.Profiles
@@ -110,6 +123,10 @@ meta def paperResults : List (String × Name) :=
    ("Asymptotic ceiling", ``TSP.Parity.framework_limit),
    ("Framework bound", ``TSP.Parity.barrier),
    ("Ceiling", ``TSP.Barrier.ceiling),
+   ("Signed network construction", ``Board.upper),
+   ("Signed network projection", ``Board.lower),
+   ("Terminal distances", ``Board.paths),
+   ("Mixed metric reduction", ``Dense.Tree.reduction),
    ("Labeling gap", ``Dense.Bill.reduction),
    ("Transfer", ``TSP.Mixed.transfer),
    ("Real intervals", ``TSP.Rates.realUniformDecay),
@@ -135,6 +152,8 @@ meta def solutionResults : List Name :=
    ``TSP.Parity.frameworkBound,
    ``Dense.mixedGraph,
    ``Dense.Block.profileIdentity,
+   ``Dense.Tree.mixedTours,
+   ``Dense.Tree.ratio68,
    ``Dense.Bill.billGap]
 
 meta def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]

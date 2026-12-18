@@ -1,27 +1,26 @@
 \Needspace{17\baselineskip}
 \subsection*{Joining the pieces without losing the gap}\label{sec:applications}
-A connected variable graph can still leave closed cycles of selected
-rails. We must show that joining them costs arbitrarily little per row.
+The mixed trees save vertices. Can we connect the pieces of a tour
+without spending those savings?
 
 \begin{theorem}\label{thm:hardness}
 For every fixed \(1\le\rho<96552/95131\), approximating metric TSP
 within \(\rho\) is NP-hard for tours and for paths with prescribed
-endpoints. This holds even for shortest path metrics of simple graphs
-of maximum degree three with positive integer edge lengths.
+endpoints. The distances can be positive integers off the diagonal.
 \end{theorem}
 
 \sketch{thm:hardness}
-Pair identical copies of a row and route occurrences along paths of
-the same sign. Pair distant rows whenever possible. A component that
-avoids failed rows and exceptional pairings contains a cycle inside a
-variable graph or a long cycle through rows. The packing bound controls
-the former and the total length controls the latter. This makes joining
-cheap. In reverse, each mixed checker and each failed row forces an
-extra payment. These estimates give the realization required by
-Proposition~\ref{prop:transfer}.
+Use the same hub as in the star construction. It connects all equations,
+so a piece cut off from the hub lies inside a variable. Each vertex
+there uses two rails of the chosen sign. Contracting the trees leaves
+a nonempty set of matching edges of even degree at each group.
+The packing bound makes the cost of joining these pieces negligible.
+Conversely, the tour gives an even labeling, so the mixed vertices
+pay for rounding. Copying the hub gives prescribed endpoints at the
+same cost.
 
-\consequence{The metric gap}
-The gap rises from \(1.25\%\) for stars to approximately \(1.4937\%\)
-for the mixture. Prescribing endpoints changes the cost by a bounded
-amount. Appendix~\ref{app:applications} treats graphic metrics and
-metrics with two distances.
+\consequence{A simple factor}
+In particular, approximation within \(68/67\approx1.014925\) is
+NP-hard. The full threshold gives a gap of about \(1.4937\%\).
+Appendix~\ref{app:applications} treats bounded degree, graphic metrics
+and distances one and two.

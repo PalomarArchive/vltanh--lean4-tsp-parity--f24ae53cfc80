@@ -3,14 +3,12 @@ version: "v0.4"
 project:
   name: A parity framework for approximation hardness in TSP
   description: >-
-    Pairing stars turns a regular ternary XOR promise into a gap for
-    metric tours and paths with prescribed endpoints at every rational
-    factor from one up to but excluding 81/80. Mixing trees raises the
-    limiting factor for the labeling problem to 96552/95131. A transfer
-    theorem gives bounds for metric, graphic and two-distance costs
-    given a realization of the labels by tours or paths. The minority
-    inequality and a sublinear collision packing bound limit the
-    asymptotic metric factor of the framework to 36/35.
+    Stars and mixed trees turn regular ternary XOR into integer metric
+    tours and paths with prescribed endpoints. The cost tests apply
+    below 81/80 and 96552/95131 respectively, including 68/67 for the
+    mixed trees. Graphic and two-distance bounds use a realization
+    hypothesis. The minority inequality and a sublinear collision
+    packing bound limit the asymptotic metric factor to 36/35.
   authors:
     - The-Anh Vu-Le
   responsible_maintainers:
@@ -40,12 +38,11 @@ related_formalizations:
 
 status:
   scope: >-
-    The star construction gives an integer metric, a cost comparison
-    and a bound on distance-table updates. For mixed blocks Lean proves
-    the boundary identity, matching existence, disjoint packings, the
-    common-weight ceiling and a labeling gap. The density bound uses
-    incidence tables for the contracted graph. The transfer theorem assumes
-    assignment and order maps, component bounds and decoding costs.
+    The star and mixed reductions give explicit integer distance tables,
+    size bounds, tour and path gaps, and comparison tests. The mixed
+    proof includes signing, packing, connection and decoding. The density
+    bound uses incidence tables for the contracted graph. The restricted
+    transfer assumes assignment and order maps and their cost bounds.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -69,12 +66,10 @@ automation:
 
 fidelity:
   divergences: >-
-    The paper constructs tours and paths for mixed blocks and proves the
-    component and degree bounds that supply the transfer hypotheses.
-    Lean treats mixed matchings as boundary strings with even masks.
-    The paper specializes the matching argument to the single tree and
-    interprets the incidence tables by graph contraction. The external
-    XOR hardness theorem and polynomial running time are outside Lean.
+    The restricted realizations, the matching specialization to the
+    three-port tree and the graph interpretation of contracted incidence
+    tables are on paper. Lean starts from the regular XOR promise.
+    The source hardness theorem and machine complexity are external.
 review:
   status: agent-reviewed
   reviewers:
@@ -154,6 +149,16 @@ alignment:
       module: Palomar.Solution
       status: proved
       note: The objective charges mixed vertices and failed rows. It omits connectivity.
+    - source: "thm:hardness"
+      lean: Dense.Tree.mixedTours
+      module: Palomar.Solution
+      status: proved
+      note: Regular XOR to explicit metric tours and prescribed paths below 96552/95131.
+    - source: "thm:hardness"
+      lean: Dense.Tree.ratio68
+      module: Palomar.Solution
+      status: proved
+      note: The mixed reduction at 68/67.
     - source: "lem:uniform"
       lean: TSP.Rates.uniformDecay
       module: Palomar.Solution

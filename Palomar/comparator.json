@@ -18,6 +18,8 @@
     "Dense.mixedGraph",
     "Dense.Block.profileIdentity",
     "Dense.Bill.billGap",
+    "Dense.Tree.mixedTours",
+    "Dense.Tree.ratio68",
     "TSP.Rates.uniformDecay",
     "TSP.Rates.realUniformDecay",
     "TSP.Rates.mixture",

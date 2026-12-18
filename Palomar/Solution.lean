@@ -252,3 +252,11 @@ theorem frameworkBound (s : Fin n → ℕ) (b : ℕ) (hp : 8 ≤ p)
       3/2 ≤ a + δ/2 ∧ 1 + 1/(18*a+8) ≤ 36/35 + δ/100 := by
   exact barrier e f s b hp sym row capacity good pack
 end TSP.Parity
+
+namespace Dense.Tree
+theorem mixedTours (p q : ℕ) (_hp : q ≤ p) (_hq : 0 < q) (ratio : 95131*p < 96552*q) :
+    Board.Reduction p q 1421 95131 2845 := by
+  exact reduction p q ratio
+theorem ratio68 : Board.Reduction 68 67 1421 95131 2845 := by
+  exact mixedTours 68 67 (by decide) (by decide) (by decide)
+end Dense.Tree

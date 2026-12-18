@@ -80,10 +80,10 @@ def check_routes():
         label = labels[name]
         lean.setdefault(label, set()).update(labels[d] for d in deps.split(",") if d)
         lean[label].discard(label)
-    same("Paper results outside the Lean proof", set(paper) - set(lean), {"thm:hardness"})
+    same("Paper results outside the Lean proof", set(paper) - set(lean), {"prop:restricted"})
     for label in lean:
         same(label, lean[label], paper[label])
-    print("Proof dependencies agree. The application theorem requires a separate realization proof.")
+    print("Proof dependencies agree. The restricted metrics proposition uses realizations proved on paper.")
 
 
 if __name__ == "__main__":

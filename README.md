@@ -8,7 +8,7 @@ $$
 R(a)=1+\frac{1}{18a+8}.
 $$
 
-The metric gap rises from **1.2500%** with stars to **1.4706%** with a three-port tree and **1.4937%** with mixed trees. The minority inequality and a sublinear bound on vertex-disjoint cycles give an asymptotic ceiling of $36/35\approx1.028571$. Whether that ceiling is attainable remains open.
+The mixed construction proves the gap for $68/67\approx1.014925$. The metric gap rises from **1.2500%** with stars to **1.4706%** with a three-port tree and **1.4937%** with mixed trees. The minority inequality and a sublinear bound on vertex-disjoint cycles give an asymptotic ceiling of $36/35\approx1.028571$. Whether that ceiling is attainable remains open.
 
 [Manuscript (PDF)](docs/paper/main.pdf) · [Manuscript source](docs/paper/) · [Regular XOR promise](https://eccc.weizmann.ac.il/report/2002/073/)
 
@@ -38,6 +38,7 @@ The Challenge states the bounds independently of the proof library. The Solution
 | `Star.ratio99` | The metric test applies in particular at $99/98$. |
 | `Dense.Block.profileIdentity` | The block profile sums the best even completion of each boundary string. |
 | `TSP.Barrier.realDecay`, `Dense.mixedGraph` | Joint decay for $499$ four-port trees and $141$ six-port trees yields a pairing with the even minority inequality and a bound on disjoint edge sets. |
+| `Dense.Tree.mixedTours`, `Dense.Tree.ratio68` | Integer metric tours and prescribed paths distinguish the XOR promises below $96552/95131$, including $68/67$. |
 | `Dense.Bill.billGap` | The labeling cost separates the XOR promises below $96552/95131$. |
 | `TSP.Barrier.strictBounds`, `TSP.Barrier.commonCeiling` | At $x=79/80$ the common-weight test forces the metric threshold below $16443/16201$. |
 | `TSP.Rates.uniformDecay`, `TSP.Rates.realUniformDecay` | Homogeneous polynomial comparisons for a single tree and a star at integer and real coordinates. |
@@ -45,7 +46,7 @@ The Challenge states the bounds independently of the proof library. The Solution
 | `TSP.Parity.frameworkBound` | For $P$ ports, $V$ vertices and disjoint collision packing bounded by $b$, the incidence conditions imply $3P \le 2V+48+20b$. |
 | `TSP.Mixed.decision`, `TSP.Mixed.ratios` | Given a realization, a cost test transfers the promise to metric, graphic and two-distance instances at the corresponding ratios. |
 
-Lean proves the star reduction through tours and prescribed paths. For the single tree it checks the interval estimates. For the mixture it proves the matching and labeling gap. The [application proof](docs/paper/appendices/applications.tex) supplies the tour realization for the mixture and gives the graphic and two-distance variants. The NP-hardness interpretation uses the external XOR theorem and polynomial-time arguments on paper.
+Lean constructs the metric reductions for stars and mixed trees. For the three-port tree it checks the interval estimates. The [restricted metrics proof](docs/paper/appendices/applications.tex) supplies the degree, graphic and two-distance realizations. The NP-hardness interpretation uses the external XOR theorem and polynomial-time arguments on paper.
 
 ## Proof outline
 
@@ -69,6 +70,7 @@ The common-weight test requires $24u<85w$. A gap above $1.5\%$ would require $u>
 | Check the tree and star estimates over the reals | [RealIntervals](TSP/Parity/RealIntervals.lean) |
 | Count even completions and prove decay | [Boundary](TSP/Parity/Boundary.lean), [Product](TSP/Parity/Product.lean) |
 | Match trees, round labels and bound the ratio | [Mixture](TSP/Parity/Mixture.lean), [Bill](TSP/Parity/Bill.lean), [BarrierWeights](TSP/Parity/BarrierWeights.lean) |
+| Connect mixed trees and compare orders | [Signing](TSP/Parity/TreeSigning.lean), [Packing](TSP/Parity/TreePacking.lean), [Network](TSP/Parity/BoardMetric.lean), [Reduction](TSP/Parity/TreeMetric.lean) |
 | Bound the density and metric factor | [Density](TSP/Parity/Density.lean) |
 | Transfer costs given a realization | [Decode](TSP/Decode.lean), [Mixed](TSP/Mixed.lean) |
 

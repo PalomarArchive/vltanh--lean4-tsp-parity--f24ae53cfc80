@@ -1,6 +1,6 @@
 # Proof guide and scope
 
-The [manuscript](paper/main.pdf) uses the same minority inequality in different cost models. [The metric specification](../TSP/Parity/Spec.lean) describes the star construction through a complete distance table. [The transfer specification](../TSP/Defs.lean) asks for explicit maps into and out of target orders. The latter is a conditional result.
+The [manuscript](paper/main.pdf) uses the same minority inequality in different cost models. [The metric specification](../TSP/Parity/Spec.lean) describes the star construction. The [signed network](../TSP/Parity/BoardMetric.lean) takes the mixed construction through the distance table and the comparison of tours and paths. [The transfer specification](../TSP/Defs.lean) asks for explicit maps into and out of target orders. The restricted realizations are hypotheses of the transfer.
 
 ## Results and proof arguments
 
@@ -16,9 +16,11 @@ The [manuscript](paper/main.pdf) uses the same minority inequality in different 
 | Structural density bound | [TSP.Parity.barrier and framework_limit](../TSP/Parity/Density.lean) | A local even labeling forces a repeated hit or a large component. A maximum packing of collisions bounds the number of exceptional ports. Count the marked components and their incidences. |
 | Common-weight ceiling | [TSP.Barrier.ceiling](../TSP/Parity/BarrierWeights.lean) | Evaluate the first listed option at the fixed cut. A lower bound in logarithmic coordinates rules out the offending slopes. |
 | Mixed labeling gap | [Dense.Bill.reduction](../TSP/Parity/Bill.lean) | Use the mixed matching. Constant assignments preserve the balanced XOR cost, and majority rounding loses at most the mixed count. |
+| Mixed metric reduction | [Dense.Tree.reduction](../TSP/Parity/TreeMetric.lean) | [Sign the tree edges](../TSP/Parity/TreeSigning.lean), [identify even labelings](../TSP/Parity/TreeLabels.lean) and [pack disjoint regions](../TSP/Parity/TreePacking.lean). Apply the network bounds to get tours and duplicate the hub for paths. |
+| Signed network | [Board.upper](../TSP/Parity/BoardUpper.lean), [Board.lower](../TSP/Parity/BoardLower.lean) | Join disconnected pieces by doubling exit rails. Recover a Boolean assignment using the parity of the expanded walk and the cost of isolated vertices. |
 | Conditional transfer | [TSP.Mixed.transfer](../TSP/Mixed.lean) | Bound the trace on yes instances. Charge failed rows and minority changes to a ledger or to jump deficits on no instances. |
 | Individual blocks | [TSP.Rates.uniformDecay and realUniformDecay](../Palomar/Solution.lean), [real interval proof](../TSP/Parity/RealIntervals.lean) | Reconstruct the tree and star recurrences, clear the interval substitution and check coefficient margins in the kernel. |
-| Hardness applications | [Mathematical proof](paper/appendices/applications.tex) | The pairing, network and transfer arguments require the realization and complexity steps below. |
+| Restricted metrics | [Mathematical proof](paper/appendices/applications.tex) | The pairing, network and transfer arguments require the realization and complexity steps below. |
 
 ## Reading the statements
 
@@ -26,9 +28,9 @@ A regular XOR input labels the occurrences of each variable bijectively. Lean pe
 
 For the star, a tour omits the base city from the list and pays the last return. Any Hamiltonian cycle has such a representation by rotation. The order test needs a nonempty formula. The metric gap uses all positive occurrence counts and every sufficiently large repetition count for each count. The [distance update proof](../TSP/Parity/Reduction.lean) bounds candidate values considered. Its parameter is the number of balanced rows.
 
-In the mixed model a boundary string records a bit per matched socket. The leaf bits follow from parity. The even mask at the hubs fixes the remaining bits, including the central edge in the six-port block. The Lean pairing result uses this representation. The connectivity and cycle statements following the matching theorem in the paper interpret the encoded graph by contracting its blocks.
+In the mixed model a boundary string records a bit per matched socket. The leaf bits follow from parity. The even mask at the hubs fixes the remaining bits, including the central edge in the six-port block. The graph proof identifies these choices with even edge labels and counts the selected matching edges in each closed region. Each group has even degree, and some matching edge must occur because each block is a tree.
 
-The interval parameterization uses a nonnegative first coordinate and positive second coordinate. The right endpoint is included and the shared endpoint belongs to the interval on its left. The tree and star estimates use the same coefficient comparison over the integers and the reals. The specialization of the matching argument to the three-port tree is on paper. For the 499 and 141 mixture, Lean proves the real decay estimate and constructs a matching.
+The interval parameterization uses a nonnegative first coordinate and positive second coordinate. The right endpoint is included and the shared endpoint belongs to the interval on its left. The tree and star estimates use the same coefficient comparison over the integers and the reals. The specialization of the matching argument to the three-port tree is on paper. The mixed-tree construction uses the real decay estimate to obtain a pairing before choosing signs.
 
 ## Limits of the metric factor
 
@@ -49,19 +51,16 @@ The checker density $A/H=3a$ counts checker pairs per row. [TSP.Mixed.limits](..
 
 The [metric hardness theorem](paper/sections/applications.tex) concerns tours and paths with prescribed endpoints. [The application appendix](paper/appendices/applications.tex) gives the restricted variants. The two-distance proof uses the unrestricted minority inequality for stars because deleting length-two steps can leave odd degrees.
 
-## Scope of the mixed reduction
+## From mixed labels to orders
 
-* The labeling objective charges a baseline, mixed vertices and rows of even selected count. It contains no connectedness charge. A labeling optimum cannot itself be passed to a TSP solver.
-* A [realization](../TSP/Defs.lean) must produce a metric, an order for each assignment, a trace with joining and rounding bounds, and a readout for every order. The full application needs the sign paths, the choice of paired occurrence slots, the global component count and their connection to the costs of actual tours. The graphic and degree restrictions, path modifications and jump accounting must hold for these same target graphs.
-* [Local covers](../TSP/Gadgets.lean), [decoding](../TSP/Decode.lean), [cost arithmetic](../TSP/Budget.lean) and [affine rescaling](../TSP/Rescale.lean) supply parts of this proof.
-* [TSP.transfer](../TSP/Transfer.lean) makes exclusion relative to a source hardness predicate and the efficiency of the composed decision procedure. Lean does not establish NP-hardness of regular XOR or polynomial running time in a machine model. These complexity steps apply to the star case as well.
+The labeling cost omits connectivity. For the metric construction, all equations meet a common hub. The [joining argument](../TSP/Parity/BoardService.lean) charges each doubling to a disjoint closed region. Conversely, the [walk projection](../TSP/Parity/BoardDecode.lean) assigns a different extra pair of traversals to each vertex without incident single rails. This pays for rounding even in the isolated case.
+
+With $M$ balanced rows, $J=18614kn$ checker pairs and $5684kn=3M$, multiply costs by $1421$. The baseline is $95131M$, joining costs at most $3M$, and projection loses at most $125894M$. With $r$ links per path, the promised costs are bounded above by $(95131r+2845)M$ and below by $(96552r-128736)M$ respectively. The distance table uses the same cap as for stars. The [metric theorem](../TSP/Parity/BoardMetric.lean) fixes the graph and signs before the instance, bounds the cities and roads, and gives the threshold test.
+
+The [restricted metrics](paper/appendices/applications.tex) require their own realizations. The [transfer theorem](../TSP/Mixed.lean) assumes their assignment and readout maps, component bounds and cost inequalities. [Local covers](../TSP/Gadgets.lean), [decoding](../TSP/Decode.lean), [cost arithmetic](../TSP/Budget.lean) and [affine rescaling](../TSP/Rescale.lean) supply parts of this proof. The NP-hardness of regular XOR and polynomial running time in a machine model are external.
 
 ## Checks and comparison with the paper
 
-[Audit.lean](../scripts/Audit.lean) imports the library and the Solution with proof bodies visible. It checks every declaration for axioms beyond `propext`, `Classical.choice` and `Quot.sound`. It writes the proof dependencies of the named results to `.lake/route_deps.tsv`. [check_sync.py](../scripts/check_sync.py) reads the TeX inputs, pairs labeled statements with proofs and compares their citations with this table. The application theorem has a paper proof. The audit compares dependencies. It cannot determine whether the individual proof steps express the same argument.
+[Audit.lean](../scripts/Audit.lean) imports the library and the Solution with proof bodies visible. It checks every declaration for axioms beyond `propext`, `Classical.choice` and `Quot.sound`. It writes the proof dependencies of the named results to `.lake/route_deps.tsv`. [check_sync.py](../scripts/check_sync.py) reads the TeX inputs, pairs labeled statements with proofs and compares their citations with this table. The restricted metrics proposition has a paper proof. The audit compares dependencies. It cannot determine whether the individual proof steps express the same argument.
 
 [Local verification](verification.md) covers the integer calculations and proof replay in Lean and NanoDa.
-
-## Further formalization
-
-The direct route to the stronger metric theorem is to express the star network lemma over a general signed incidence structure. It needs an equal split of signs, the minority bound for legal labels and a bound on disjoint closed sets. Instantiating these hypotheses from the mixed matching would connect the labeling gap to the common-hub tour construction. The degree-constrained versions use paired stems and need their own component argument.
