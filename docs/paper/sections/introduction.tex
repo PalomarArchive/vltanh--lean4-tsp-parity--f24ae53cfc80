@@ -1,74 +1,74 @@
 \section{Introduction}
-A metric traveling salesman tour visits each city once and returns
-to its start. How much can we force a tour to pay for an unsatisfied
-equation? If one failure costs one extra unit, the answer depends on
-how cheaply we can encode a satisfied equation and keep its variables
-consistent across occurrences.
+The metric traveling salesman problem (TSP) asks for a shortest tour
+that visits each city once and returns to its start. Distances are
+symmetric and satisfy the triangle inequality. How close to optimal can
+a polynomial-time algorithm get?
 
-\subsection*{Prior work}
-Karlin, Klein and Oveis Gharan \cite{kko} gave a randomized metric TSP
-algorithm with approximation ratio strictly below \(3/2\).
-On the hardness side, Papadimitriou and Yannakakis \cite{py} proved
-MAX SNP-hardness even when the only distances are one and two.
+A \(\rho\)-approximation returns a tour of length at most \(\rho\)
+times the optimum. Comparing its length with \(\rho T\) distinguishes
+instances with optimum at most \(T\) from those with optimum above
+\(\rho T\). For which factors \(\rho\) is this distinction NP-hard?
 
-In the amplifier approach, each occurrence of a variable has its own
-copy. The weight of the cut between copies with opposite values
-pays for changing the minority. Karpinski, Lampis and
-Schmied \cite{kls} used bi-wheel amplifiers to obtain \(123/122\)
-for symmetric metric TSP. Chleb\'ik and Chleb\'ikov\'a \cite{cc}
-assigned weights to the intervening constraints, obtaining \(117/116\).
-Nagda, Raghavan and Thakurta \cite[Section 4]{nrt} kept the reduction
-to a sparse system and redesigned the gadget for an equation, reporting
-\(111/110\).
+\subsection*{From XOR to tours}
+We reduce from regular ternary XOR. The input consists of \(m\)
+equations \(x_i\oplus x_j\oplus x_k=b\) over bits, with addition modulo
+two and \(D\) occurrences per variable. By the regular version
+\cite[Theorem 1]{occ} of H{\aa}stad's gap theorem \cite{has}, for every
+\(0<\epsilon<1/4\) some fixed \(D>0\) makes it NP-hard to distinguish
+the following cases.
+\begin{itemize}
+\item Some assignment violates at most \(\epsilon m\) equations.
+\item Every assignment violates at least \((1/2-\epsilon)m\) equations.
+\end{itemize}
 
-Lavergne \cite{lav} reduced the average cost of an amplifier by varying
-the spacing of its contacts periodically. The resulting certificates
-give \(105/104\) for metric tours and prescribed paths and \(241/240\)
-for graphic TSP. Lemma~\ref{lem:path} uses the same hub duplication.
+We want a tour to pay a fixed cost per equation and one extra unit per
+failure. But a tour can choose a bit separately at each occurrence.
+For instance, \(x\oplus y\oplus z=0\) and \(x\oplus y\oplus z=1\)
+cannot both hold, yet setting \(y=z=0\) and choosing different bits for
+\(x\) satisfies both. How cheaply can we enforce consistency?
 
-For restricted metrics, Karpinski and Schmied \cite{ks} obtained
-\(685/684\) for subcubic graphic TSP and \(673/672\) for
-\((1,2)\)-TSP with subcubic unit edges. Liu, Spalding-Jamieson and
-Zheng \cite{lsz} proved \(2639/2634\) for unrestricted \((1,2)\)-TSP
-and transferred the bound to the strengthened triangle inequality.
-Appendix~\ref{app:applications} treats these restrictions by varying the
-cost of a checker and the way a failed row is detected.
+\subsection*{The extremal graph problem}
+To link the occurrences of a variable, we represent it by a loopless
+multigraph with \(V\) vertices and \(P\) half-edges called \emph{ports},
+one per occurrence. Repeating every equation equally often lets us
+increase \(P\) without changing the fraction violated. Each vertex has
+four incidences, counting ports. A tour labels edges and ports with
+bits. A port bit gives the value used at that occurrence. We use the
+fact that a tour enters and leaves each region equally often to obtain
+an \emph{even} labeling, with an even number of ones at each vertex.
 
-\subsection*{The source gap}
-A regular ternary XOR instance has \(m\) equations over bits, with
-three slots per equation and \(D\) occurrences per variable. For every
-\(0<\epsilon<1/4\) there is a fixed \(D>0\) for which it is NP-hard to
-distinguish at most \(\epsilon m\) failures under some assignment from
-at least \((1/2-\epsilon)m\) failures under every assignment
-\cite[Theorem 1]{occ}, building on H{\aa}stad's gap theorem \cite{has}.
-
-\subsection*{Paying for consistency}
-Represent a variable by a graph with a half-edge, called a \emph{port},
-for each occurrence. Each vertex has four incidences. Give each edge
-and port a bit, shared by both ends of an edge. Call a vertex
-\emph{mixed} if it sees both bits. If \(d\) of the \(2K\) ports carry
-a one, the desired inequality is
+Each vertex that sees both bits is \emph{mixed} and costs one extra
+unit. If \(d\) ports carry a one, rounding to a majority bit changes
+\(\min(d,P-d)\) occurrences. Each change can spoil at most one
+equation. Thus the \emph{minority inequality}
 \[
-          \#\{\text{mixed vertices}\}\ \ge\ \min(d,2K-d).
+          \#\{\text{mixed vertices}\}\ \ge\ \min(d,P-d)
 \]
-Rounding to a majority value changes exactly the number of occurrences
-on the right. Each change can spoil at most one row. Thus a unit charge
-per mixed vertex pays for making the variable consistent.
+ensures that the extra cost covers every failure caused by rounding.
 
-The other requirement is that the pieces of a consistent assignment
-can be joined into a tour at negligible cost. We control this cost
-by limiting the number of disjoint cycles in each variable graph.
+In the other direction, encoding an assignment can leave disconnected
+pieces. Those confined to a variable use edge-disjoint cycles in its
+graph. We want few such cycles so that joining the pieces into a tour
+costs little per equation.
 
-\subsection*{From density to hardness}
-Write \(a=V/P\) for the number of vertices per port. Each vertex
-requires a pair of checkers costing three units. A row has three
-occurrences, so consistency costs \(9a\) per row. Encoding the row
-itself costs four. The source gap approaches half a failure per row,
-giving the limiting factor
+Each vertex adds to the cost even when all equations hold.
+\emph{As \(P\to\infty\), how small can \(a=V/P\) be if the minority
+inequality holds for every even labeling and every family of
+edge-disjoint cycles has size \(o(P)\)?}
+
+\subsection*{Contributions}
+We turn each vertex into a pair of checkers costing three units.
+With three occurrences per equation, consistency costs \(9a\) per
+equation on average. The equation itself costs four. The XOR gap
+approaches half a failure per equation, giving the limiting factor
 \begin{equation}\label{eq:factor}
  R(a)=\frac{9a+4+1/2}{9a+4}=1+\frac{1}{18a+8}.
 \end{equation}
+Stars enforce the inequality for all labelings (Lemma~\ref{lem:star}).
+Testing only even labelings lets us use trees with fewer vertices
+per port.
 
+\smallskip
 \noindent
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
@@ -81,8 +81,36 @@ Mixed trees & \(9307/2842\) & \(96552/95131\) & 1.014937 & \(1.4937\%\)\\
 \end{tabular*}
 
 \medskip
-The star construction gives the first gap for tours and prescribed
-paths (Theorem~\ref{thm:metric} and Lemma~\ref{lem:path}). The key to
-the larger gap is that tours induce only a restricted class of labelings.
-Testing just these lets us use fewer vertices (Theorem~\ref{thm:hardness}).
-Theorem~\ref{thm:density} bounds how far this saving can go.
+For every fixed \(1\le\rho<96552/95131\), approximating metric TSP
+within \(\rho\) is NP-hard for tours and for paths with prescribed
+endpoints (Theorem~\ref{thm:hardness}). Even if we require only
+\(o(P)\) vertex-disjoint cycles, the minority inequality forces
+\(a\ge3/2-o(1)\). Thus the framework cannot exceed
+\(36/35\approx1.028571\) asymptotically (Theorem~\ref{thm:density}).
+
+\subsection*{Prior work}
+Karlin, Klein and Oveis Gharan \cite{kko} achieved a randomized
+approximation ratio below \(3/2\) for metric TSP. Papadimitriou and
+Yannakakis \cite{py} proved MAX SNP-hardness even for distances one and two.
+
+In classical amplifiers the weight of a cut between copies of a
+variable pays for rounding. In our construction the cost falls on mixed
+vertices. Karpinski, Lampis and Schmied \cite{kls} obtained \(123/122\)
+with bi-wheel amplifiers.
+Chleb\'ik and Chleb\'ikov\'a \cite{cc} obtained \(117/116\) with
+weighted constraints. Nagda, Raghavan and Thakurta \cite[Section 4]{nrt}
+redesigned the equation gadget, reporting \(111/110\). Lavergne \cite{lav}
+used periodic contact spacing to certify \(105/104\) for tours and
+prescribed paths and \(241/240\) for graphic TSP. Lemma~\ref{lem:path}
+uses Lavergne's path construction.
+
+Karpinski and Schmied \cite{ks} obtained \(685/684\) for subcubic
+graphic TSP and \(673/672\) for \((1,2)\)-TSP with subcubic unit
+edges. Liu, Spalding-Jamieson and Zheng \cite{lsz} proved \(2639/2634\)
+for unrestricted \((1,2)\)-TSP.
+
+\subsection*{Organization}
+Sections~\ref{sec:network} and~\ref{sec:density} develop the star and
+tree constructions. Section~\ref{sec:transfer} transfers the gap to
+tours. Section~\ref{sec:limits} gives the limits of the method and the
+scope of the Lean proofs. The appendices contain the detailed proofs.
