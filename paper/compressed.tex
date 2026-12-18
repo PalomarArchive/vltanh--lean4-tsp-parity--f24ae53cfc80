@@ -1,0 +1,170 @@
+\section{Counting each boundary string once}\label{compressed}
+A random matching only tests the bits at its stubs. If two bad assignments induce the same bits there, they survive exactly the same matchings. This observation changes the useful local enumerator. We take a maximum over completions before summing over boundary strings. In particular, blocks with several completions can be substantially cheaper than their ordinary partition functions suggest.
+
+\begin{theorem}\label{improved}
+For each fixed factor at least one and strictly below the corresponding limit, the following approximation problems are NP-hard, both for tours and for prescribed-endpoint paths.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Shortest-path metric & Yes baseline & No baseline & Limit\\
+\midrule
+Positive integer lengths, subcubic & \(1339/40\) & \(1359/40\) & \(1359/1339\)\\
+Unweighted, degree at most four & \(2991/40\) & \(3011/40\) & \(3011/2991\)\\
+Unweighted, subcubic & \(3464/40\) & \(3484/40\) & \(871/866\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The baseline entries are limiting costs per equation before common scaling. All graphs may be simple. In particular the first result includes the factor \(68/67\) itself.
+\end{theorem}
+
+\begin{lemma}\label{mixgraph}
+For every \(\eta>0\) and all sufficiently large multiples \(k\) of twenty there is a connected loopless multigraph with \(131k/20\) vertices, \(2k\) ports and four incidences per vertex. Every even assignment satisfies \(M\ge\min(d,2k-d)\). At most \(\eta k\) cycles can be vertex-disjoint.
+\end{lemma}
+
+\hdr{Blocks}
+Write \(k=20t\). Make \(t\) groups, each consisting of seven copies of \(H_4\) and two copies of \(H_6\). A block \(H_h\) has \(h\) arms. An arm is a vertex with a port, two leaf neighbors and a connection to a hub. Each leaf has three free stubs. For \(H_4\) all four arms meet one hub. For \(H_6\) use two adjacent hubs with three arms apiece. All blocks are trees. Their sizes are 13 and 20. Each group has 131 vertices, 40 ports and 240 stubs. Match all \(N=240t\) stubs uniformly, without prescribing which blocks may meet.
+
+\hdr{The local maximum}
+For a stub bit string \(\sigma\), let \(j(\sigma)\) be its Hamming weight. Use \(0<b\le1\le v\) and \(z=b/v\). On a block, set
+\[
+ W_h=\sum_\sigma x^{j(\sigma)}\max_\tau b^{M(\tau)}v^{d(\tau)-M(\tau)} .
+\]
+Here \(\tau\) ranges over even completions, including port bits. The completion choices in distinct blocks are independent before matching. With the same weights on all blocks the product of maxima is therefore the maximum of the product. Write
+\[
+ R_h=\frac{W_h}{b^{h/2}(1+x^2)^{3h}},\qquad R=R_4^7 R_6^2 .
+\]
+We give the finite calculation in detail because \(R_4\) alone can exceed one.
+
+\newpage
+\begin{lemma}\label{mixrate}
+With the weights in the following table, \(R\le\exp(-c x^2)\) on \(0<x\le1\) for some absolute \(c>0\).
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+Interval & \(b=1/(C x^i)\) & \(v=A/x^k\) & \(z\) & \((l,r,D)\) & \(s_h\)\\
+\midrule
+\((0,9/20]\) & \(1\) & \(5/x^2\) & \(x^2/5\) & \((0,9,20)\) & \(0\)\\
+\([9/20,3/5]\) & \(1/(6x^2)\) & \(2/x^3\) & \(x/12\) & \((9,12,20)\) & \(3h\)\\
+\([3/5,1]\) & \(1/(15x^4)\) & \(1/x^4\) & \(1/15\) & \((3,5,5)\) & \(4h\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(k\) in the exponent of \(v\) denotes only the exponent in this table.
+\end{lemma}
+
+\begin{proof}
+Fix the parities of the selected stub counts of the \(2h\) leaves. The leaf-to-arm bits are forced. Let \(u\) be the number of odd leaves. The leaf contributions are
+\[
+ L_0=1+3zx^2,\qquad L_1=x^3+3zx .
+\]
+All stub strings with these parities have the same choices above the leaves. For each arm record \(c_j\in\{0,1,2\}\), the sum of its two leaf bits. The ordered vector \(c\) has multiplicity \(2^{|\{j:c_j=1\}|}\). Take every vector \(e\) of \(h\) arm-to-hub bits with even sum. In \(H_6\) the central edge has the common parity of the two triples. This exactly enforces parity at every hub.
+
+The port bit is \(p_j=(c_j+e_j)\bmod 2\). Count an arm as mixed if \(c_j+e_j+p_j=2\). Count the hub in \(H_4\) if \(\sum e_j=2\), and each hub in \(H_6\) if its triple sums to one or two. Let \(m\) count these mixed upper vertices and \(d=\sum p_j\). Retain one copy of every pair \((m,d)\) undominated under smaller \(m\) and larger \(d-m\), with one comparison strict. This preserves the maximum because \(b\le1\le v\). Collect equal lists of surviving pairs \(F\) having the same \(u\), adding multiplicities \(w\). There are 15 and 41 profiles of total weights 256 and 4096, respectively. Thus
+\[
+ W_h=\sum_{(u,w,F)}wL_0^{2h-u}L_1^u\max_{(m,d)\in F} b^m v^{d-m}.
+\]
+
+\hdr{An integer envelope}
+Put \(a_h=h+1\) or \(h+2\) for \(h=4\) or \(6\), respectively. Multiply both sides of the quotient for \(R_h\) by \(S_h=(CA)^{2h+a_h}x^{s_h}\). To transform a polynomial of degree at most \(n\), use the linear map
+\[
+ T_n(x^j)=(lU+rV)^j\big(D(U+V)\big)^{n-j}.
+\]
+For \(U,V\ge0\), \(U+V>0\), this substitutes \(x=(lU+rV)/(D(U+V))\) and homogenizes. In particular the right endpoint uses \(U=0\).
+
+\newpage
+Put \(f=3\) in the first row and \(f=0\) otherwise. The first row extracts \(x^3\) from each odd leaf. With \(n_0=k-i+2,\ n_1=3-f\), form
+\[
+ E=T_{n_0}(CA+3x^{k-i+2}),\qquad
+ O=T_{n_1}(CAx^{3-f}+3x^{k-i+1-f}).
+\]
+For a profile set \(n=10h-n_0(2h-u)-n_1u\). Its remaining options are the forms
+\[
+ B_{md}=T_n\big(C^{a_h-m} A^{a_h+d-m}
+        x^{s_h+fu-im-k(d-m)}\big),\qquad (m,d)\in F .
+\]
+All displayed exponents are nonnegative and fit the indicated degrees, as checked by the enumeration. Let \(\widehat B_F\) take the largest coefficient across these forms separately at each index. Its value dominates each option at every nonnegative pair. Define
+\[
+ P_h=\sum_{(u,w,F)} w E^{2h-u} O^u\widehat B_F,\qquad
+ Q_h=T_{10h}\big(S_h b^{h/2}(1+x^2)^{3h}\big).
+\]
+Then \(R_h\le P_h/Q_h\) for \(x>0\), with \(Q_h>0\).
+
+\hdr{Exact comparisons}
+Write \(P\prec Q\) for coefficientwise inequality with strict inequality at the coefficient of the pure \(V\)-power. The finite checks are
+\[
+\begin{array}{ll}
+ \text{rows one and two} & P_4\prec Q_4,\quad P_6\prec Q_6,\\
+ \text{row three} & 10000P_4\prec10535Q_4,\quad
+               10000P_4P_6\prec8775Q_4Q_6 .
+\end{array}
+\]
+The second comparison in row three keeps the two ratios at the same point. Bounding the maxima separately would lose the needed precision. Since
+\(10535^5\,8775^2<10000^7\), the factorization \(R=R_4^5(R_4R_6)^2\) proves strict contraction there. The comparisons in rows two and three are strict at the left endpoint as well. In row one the degree-400 products \(P=P_4^7P_6^2,\ Q=Q_4^7Q_6^2\) agree at indices zero and one. Writing subscripts for the exponent of \(V\), we obtain \(400(Q_2-P_2)=120\cdot81 Q_0\), with \(Q_0>0\). Hence \(1-P/Q=120x^2+O(x^3)\) near zero. Compactness on the remaining closed pieces gives the claimed exponential estimate.
+
+The entire calculation can be reproduced with \texttt{python3 -I scripts/compressed.py}. It enumerates the profiles and also checks the degree-400 comparison directly. The Lean proof reconstructs the profiles from ordered arm counts and even masks, then proves strict inequalities for the three envelopes and every positive power. Its only product comparison between different blocks has degree 100.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Lemma~\ref{mixgraph}]
+Complementing all bits preserves the mixed and minority counts, so it suffices to count bad boundary strings with at most \(N/2\) ones. A string is bad if it admits a violating completion before pairing. Such a completion has \(d-M\ge1\) and \(M\le k-1\), so its weight excluding the stubs is at least \(vb^{k-1}=b^k/z\). For fixed \(j\), the number of bad strings is bounded by
+\[
+ x^{-j}z b^{-k} (W_4^7 W_6^2)^t .
+\]
+For \(j=0\) let \(x\) tend to zero with \(t\) fixed. The bound tends to zero since \(z=x^2/5\) there and \(R\le1\).
+
+For positive even \(j\), pairability has probability \(\binom{N/2}{j/2}/\binom Nj\). Odd \(j\) cannot survive. Take \(x=\sqrt{j/(N-j)}\). The uniform Stirling estimate of Section~\ref{moment} bounds the expectation of surviving bad strings of weight \(j\) by
+\[
+ C_0 zR^t \le C_1 (j/N)\exp(-cj/240),
+\]
+since \(z=O(x^2)\) on all three pieces and \(j/N\le x^2\le 2j/N\). The sum is \(O(1/N)\). This bounds violations for every minority size, including linear sizes.
+
+Contract blocks as in Section~\ref{sign}. The expected number of cycles of each fixed length \(a\) is bounded by
+\[
+ \frac{(9t)^a(36\cdot35)^a}{(N-1)(N-3)\cdots(N-2a+1)}=O_a(1).
+\]
+Each disjoint cycle uses matching edges and yields a closed trail containing a cycle in the contraction. Distinct trails here are edge-disjoint. For a cutoff \(s>131/(10\eta)\), long disjoint cycles number at most \(131t/s<\eta k/2\), while short ones exceed \(\eta k/2\) with probability tending to zero.
+
+There are \(t(7\binom{24}2+2\binom{36}2)=3192t\) forbidden same-block pairs, each conflicting with a bounded number of others. The factorial moment argument of Section~\ref{sign} gives limiting avoidance probability \(\exp(-133/10)>0\). Thus for all large \(t\) some matching has all desired properties. Each component contains ports. If disconnected, coloring just one component one gives a violation with \(M=0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{improved}]
+Take the balanced source from Section~\ref{source} with \(k\) also a multiple of twenty. Attaching all ports to a temporary vertex gives \(2(131t)+20t=282t\) edges. Alternating signs on an Euler tour works exactly as before, and the cycle and pairing arguments are unchanged. With \(n\) source variables and \(m\) equations the number of checker pairs is
+\[
+ J=131tn=\frac{393}{40}m .
+\]
+The component counts of Section~\ref{complete} use port and cycle counts, so the same \(\Delta\) suffices. The local inequalities of Sections~\ref{sound} and~\ref{sub} use only the parity inequality and the local degrees.
+
+The weighted baseline is \(3J+4m\). Repair costs at most \(2(2J+m)/L\le42m/L\). Splitting degree-four vertices still costs at most \(2\xi(25m+1)\) because the number of checkers decreased. In the unweighted degree-four graph the subdivision increment is \(4J+m\), giving baseline \(3J+5m+4J+m\). The subcubic construction uses \(8J+8m\). In all three cases the limiting no cost increases by \(m/2\). Concretely, if \(B\) denotes the corresponding yes baseline per equation in the table, the yes upper bounds before degree splitting are \(B+a\eps+\Delta+3/k\), with \(a=3,5,15\) respectively. The no lower bounds are \(B+1/2-\eps\), less the repair allowance in the weighted case. The endpoint constructions change the cost by a bounded amount. Fixing the parameters and searching the finite templates independently of input size as in Section~\ref{lift} now proves every strict ratio in the table.
+\end{proof}
+
+\hdr{Scope}
+This improvement applies to the even-assignment construction. A missing incidence in the two-distance problem can violate parity, so Theorem~\ref{twothm} continues to use its separate all-assignment template. The joint envelope proof does not settle the optimal vertex-to-port ratio for either class.
+
+\newpage
+\section{A weighted comparison for 46 and 13 blocks}\label{sharper}
+The last interval of Lemma~\ref{mixrate} can be treated by one weighted arithmetic--geometric mean comparison. This yields a small additional improvement. The more substantial gain in Section~\ref{compressed} came from counting distinct boundary strings.
+
+\begin{theorem}\label{sharpthm}
+In the three settings of Theorem~\ref{improved} the limiting ratios can be increased, respectively, to
+\[
+ \frac{8901}{8770},\qquad \frac{19721}{19590},\qquad \frac{22819}{22688}.
+\]
+As before, NP-hardness holds at every fixed ratio at least one and strictly below the stated limit, for both tours and prescribed-endpoint paths.
+\end{theorem}
+\begin{proof}
+Use 46 copies of \(H_4\) and 13 of \(H_6\) per group. We must show that \(R_4^{46}R_6^{13}\) is at most \(\exp(-c'x^2)\) for some \(c'>0\). Keep the first two intervals. Both factors are at most one separately there, so increasing both exponents preserves the estimate.
+
+Split the upper interval at \(19/20\) and take \(b=10/(151x^4)\), \(v=x^{-4}\), \(z=10/151\). These satisfy \(b\le1\le v\). In the formulas of the previous section put \(C=151,\ A=1,\ i=k=4\), and take \((l,r,D)=(12,19,20)\) or \((19,20,20)\). Keep \(s_h=4h\) and \(S_h\) as before. The new numerator 10 multiplies the split terms of both leaf forms by 10, each option \(B_{md}\) by \(10^m\), and the old denominator form for \(C=151\) by \(10^{h/2}\).
+
+Set \(a=105335,\ b_0=83200,\ K=100000\). On each subinterval the degree-100 coefficient test is
+\[
+ K(46b_0 P_4Q_6+13a P_6Q_4)\ \prec\ 59a b_0 Q_4Q_6.
+\]
+The two lists have 101 entries each. All comparisons are strict, including the constant coefficient. The integer recurrence in Section~\ref{compressed} generates every entry. The two final loops in \texttt{scripts/compressed.py} check the comparison and costs. Dividing by \(59a b_0 Q_4Q_6\) gives a weighted arithmetic mean of \(KR_4/a\) and \(KR_6/b_0\) bounded by one. Consequently
+\[
+ R_4^{46}R_6^{13}\le a^{46}b_0^{13}/K^{59}<1 .
+\]
+The bound is uniform on both upper subintervals. It suffices to take the smaller of the earlier decay constant and the negative logarithm of this last rational bound.
+
+A group now has 262 ports, 858 vertices and 1572 stubs. Take \(t\) groups with \(t\) even and \(k=131t\) divisible by the source multiplicities. In the first-moment proof \(N=1572t\), and the exponential factor becomes \(\exp(-c'j/1572)\). The forbidden-pair count is \(t(46\binom{24}2+13\binom{36}2)\), still a constant times \(N\). The short-cycle bound uses \(59t\) blocks of degree at most 36. For long cycles choose a cutoff larger than \(1716/(131\eta)\). The temporary Euler graph has \(1847t\) edges, an even number. Thus all parts of the argument apply. There are \(J=1287m/131\) checker pairs. Substituting into \(3J+4m\), \(7J+6m\), and \(8J+8m\) gives baselines \(4385/131,\ 9795/131,\ 11344/131\) per equation. Adding \(1/2\) in the no case gives exactly the three claimed ratios.
+\end{proof}

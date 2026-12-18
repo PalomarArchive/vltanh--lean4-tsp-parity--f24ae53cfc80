@@ -42,6 +42,9 @@ theorem Mean.step {a b : Nat} (g : Mean a b) (hb : 0 < b) : Mean (a+b) b := by
   have hh : a*x + b*(x+y-t) ≤ (a+b)*t := by
     rw [Nat.add_mul (a+b) b, Nat.add_mul a b x] at h
     rw [Nat.mul_sub, Nat.mul_add]
+    have hsum : b*t ≤ b*x+b*y := by
+      rw [← Nat.mul_add]
+      exact Nat.mul_le_mul_left b (by omega)
     omega
   have bound := Nat.mul_le_mul_left (x^a) (Nat.pow_le_pow_left hp b)
   rw [Nat.mul_pow, Nat.mul_pow, ← Nat.mul_assoc, ← Nat.mul_assoc] at bound

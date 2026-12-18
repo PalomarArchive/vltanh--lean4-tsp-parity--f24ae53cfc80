@@ -66,7 +66,8 @@ def transformed(row, n, terms):
     return out
 
 
-def envelope(h, row):
+def envelope(h, row, num=1):
+    """The row gives b = num/(C*x**i) and v = A/x**k."""
     lo, hi, den, C, i, A, k = row
     nodes = h + (1 if h == 4 else 2)
     shift = 0 if lo == 0 else k*h
@@ -74,8 +75,8 @@ def envelope(h, row):
     # Homogeneous leaf numerators. With lo=0 remove x^3 from each odd leaf.
     cut = 3 if lo == 0 else 0
     n0, n1 = k-i+2, 3-cut
-    even = transformed(row, n0, [(0, C*A), (k-i+2, 3)])
-    odd = transformed(row, n1, [(3-cut, C*A), (k-i+1-cut, 3)])
+    even = transformed(row, n0, [(0, C*A), (k-i+2, 3*num)])
+    odd = transformed(row, n1, [(3-cut, C*A), (k-i+1-cut, 3*num)])
     degree = 10*h
     out = [0]*(degree+1)
     for (u, opts), weight in profiles(h).items():
@@ -84,14 +85,14 @@ def envelope(h, row):
         choices = []
         for m, y in opts:
             exp = shift+cut*u-i*m-k*y
-            coef = C**(nodes-m)*A**(nodes+y)
+            coef = num**m*C**(nodes-m)*A**(nodes+y)
             choices.append(transformed(row, n, [(exp, coef)]))
         best = list(map(max, zip(*choices)))
         term = mul(mul(power(even, 2*h-u), power(odd, u)), best)
         assert len(term) == len(out)
         out = [a+weight*b for a, b in zip(out, term)]
     rhs = transformed(row, degree, [
-        (shift-i*(h//2)+2*j, comb(3*h, j)*(scale//C**(h//2)))
+        (shift-i*(h//2)+2*j, comb(3*h, j)*num**(h//2)*(scale//C**(h//2)))
         for j in range(3*h+1)])
     return out, rhs
 
@@ -118,8 +119,28 @@ def main():
             assert all(1000*x < 997*y for x,y in zip(f,g))
         print("interval", row[:3], "degree", len(f)-1, "equal indices",
               [j for j in range(len(f)) if f[j] == g[j]])
+    # The lower two rows already have strict bounds for each factor.
+    # Use weighted AM-GM on the high rows. All operations are on integers.
+    a, b, k = 105335, 83200, 100000
+    assert a**46 * b**13 < k**59
+    for lo, hi in ((12, 19), (19, 20)):
+        row = (lo, hi, 20, 151, 4, 1, 4)
+        p, r = envelope(4, row, 10)
+        q, s = envelope(6, row, 10)
+        u, v, w = mul(p, s), mul(q, r), mul(r, s)
+        assert len(u) == len(v) == len(w) == 101
+        assert all(k*(46*b*x + 13*a*y) < 59*a*b*z for x,y,z in zip(u,v,w))
+        print("weighted interval", row[:3], "strict comparisons", len(u))
     print("profiles", [(h, len(profiles(h)), sum(profiles(h).values())) for h in (4,6)])
-    print("per 40 ports: 131 vertices, 240 stubs, 393/40 pairs per equation")
+    from fractions import Fraction
+    for i,j in [(7,2),(46,13)]:
+        ports, size = 4*i+6*j, 13*i+20*j
+        pairs = Fraction(3*size, ports)
+        limits = [1+1/(2*(unit*pairs+offset)) for unit,offset in [(3,4),(7,6),(8,8)]]
+        print("mixture", (i,j), "ports", ports, "vertices", size, "stubs", 6*ports,
+              "pairs per equation", pairs, "limits", *limits)
+    assert limits == [Fraction(8901,8770), Fraction(19721,19590), Fraction(22819,22688)]
+    assert Fraction(1359,1339) < limits[0]
 
 
 if __name__ == '__main__':

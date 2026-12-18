@@ -36,10 +36,12 @@
 \end{center}
 \begin{quotation}\small
 \noindent\textbf{Abstract.}
-We give a reduction from bounded-occurrence Max-E3-Lin-2 that yields limiting ratios \(69/68\) for symmetric metric TSP and \(153/152\) for graphic TSP. The construction uses one edge per literal occurrence. In a graph with \(2k\) terminal half-edges and \(20k/3\) vertices, every even binary edge assignment has at least as many mixed vertices as minority terminal bits. We prove this by a uniform first-moment bound with two exact polynomial certificates. Pairing duplicate equations lets us realize both bounds on shortest-path metrics of graphs of maximum degree four. A second graph inequality for arbitrary assignments gives \(403/402\) for \((1,2)\)-TSP. All three bounds extend to specified-endpoint paths.
+We propose limiting hardness ratios \(8901/8770\) for symmetric metric TSP, \(19721/19590\) for graphic TSP and \(22819/22688\) for subcubic graphic TSP. The construction uses one edge per literal occurrence. In a graph with \(2k\) terminal half-edges and \(858k/131\) vertices, every even binary edge assignment has at least as many mixed vertices as minority terminal bits. We count each boundary string once, maximizing over its internal completions. A mixture of two trees contracts even when one component alone fails the first-moment test. A second graph inequality for arbitrary assignments gives \(403/402\) for \((1,2)\)-TSP. All bounds extend to specified-endpoint paths.
 \end{quotation}
 \section{Main result}
 A metric tour visits every point once in cyclic order. In the graphic problem the metric consists of shortest-path distances in a connected unweighted graph. Equivalently, one seeks a shortest closed walk visiting every vertex. Expanding metric edges gives a walk, and shortcutting repeated visits gives the reverse comparison. In the path problem the two distinct endpoints are given.
+
+The strongest bounds are in Theorem~\ref{sharpthm}. We first prove the following simpler version using a single tree. This separates the geometry of the gadgets from the sharper counting argument.
 
 \begin{theorem}\label{main}
 For every fixed \(1\le\rho<69/68\), it is NP-hard to approximate symmetric metric TSP within \(\rho\). For every fixed \(1\le\rho<153/152\), the corresponding statement holds for graphic TSP. Both statements hold for tours and for paths with specified endpoints. The underlying graphs can be simple and have maximum degree at most four. In the weighted case maximum degree three and positive integer lengths suffice.
@@ -81,7 +83,7 @@ The reduction follows the line of work on bounded-degree amplification \cite{bk}
 The earlier \(93/92\) argument used two rail incidences at each literal contact, twelve checker pairs per equation and an equation cost of ten. Here one rail suffices. Ten checker pairs and an equation cost of four reduce the baseline from \(46\) to \(34\). We replace the earlier equation construction from \cite{nrt} and prove the stronger consistency inequality directly. It concerns even edge assignments. The ordinary weighted cut question for the original bi-wheel remains separate.
 
 \hdr{Proof outline}
-Sections~\ref{graph}--\ref{sign} construct and sign a fixed graph for each variable. Sections~\ref{model}--\ref{sound} reduce the source gap to two problems with compulsory edges. Section~\ref{lift} removes those constraints. Sections~\ref{sub}--\ref{two} treat subcubic graphs and two distances. Appendix~\ref{cert} gives the first arithmetic certificate.
+Sections~\ref{graph}--\ref{sign} construct and sign a fixed graph for each variable. Sections~\ref{model}--\ref{sound} reduce the source gap to two problems with compulsory edges. Section~\ref{lift} removes those constraints. Sections~\ref{sub}--\ref{two} treat subcubic graphs and two distances. Sections~\ref{compressed} and~\ref{sharper} sharpen the graph bounds. Appendix~\ref{cert} gives the first arithmetic certificate.
 
 \newpage
 \section{An inequality for even edge assignments}\label{graph}
@@ -308,7 +310,7 @@ The construction gives a family of reductions for arbitrarily large instances. T
 
 The exact arithmetic in Appendix~\ref{cert} tests two univariate signs. An independent computation of the tree enumerator sums over its \(2^9\) internal edge labellings and counts the compatible boundary bits by binomial coefficients. It gives the same 142 monomials, representing \(2^{21}\) assignments. The accompanying script also verifies the local inequalities on 16 labelled checker configurations, 27 star profiles and 729 clique profiles, and checks the two path projections. These finite checks do not constitute a formal verification of the reduction.
 
-The reduction leaves open whether the number of checker pairs per equation can be reduced below ten, or whether a different unweighted realization can lower the cost of seven per checker pair in model K. Both would increase the limiting ratio. The argument gives no corresponding Euclidean or asymmetric hardness improvement.
+Section~\ref{compressed} reduces the number of checker pairs below ten. It remains open whether a different unweighted realization can lower the cost of seven per checker pair in model K. The argument gives no corresponding Euclidean or asymmetric hardness improvement.
 
 \newpage
 \section{Subcubic graphic TSP}\label{sub}
@@ -468,6 +470,9 @@ Liu, Spalding-Jamieson and Zheng \cite[Theorem 1.1]{lsz} give \(2639/2634\) for 
 
 \hdr{Further checks}
 The file \texttt{verify\_more.py} checks both star inequalities on all \(2^{13}\) local labellings, recomputes the two coefficient tables in Section~\ref{all}, enumerates the path covers of the two graphs in Figure 3 and checks 912 checker profiles after doubled rails are removed. The proofs of the graph inequalities still rely on the first-moment estimates for unbounded \(k\).
+
+\newpage
+\input{compressed}
 
 \newpage
 \appendix
