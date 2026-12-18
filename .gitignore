@@ -6,3 +6,9 @@
 *.log
 __pycache__/
 *.pyc
+
+/parity/.lake/
+/parity/**/*.ir
+/parity/**/*.ir.sig
+/parity/**/*.olean.private
+/parity/**/*.olean.server

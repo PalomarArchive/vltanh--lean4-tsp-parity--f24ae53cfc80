@@ -1,0 +1,531 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,graphicx,microtype,booktabs}
+\usepackage[letterpaper,left=1.07in,right=1.07in,top=1.05in,bottom=1in,headsep=17pt]{geometry}
+\usepackage{xcolor}
+\definecolor{teal}{HTML}{006A65}
+\definecolor{navy}{HTML}{122F48}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Research draft},pdftitle={Parity graphs and approximation hardness for metric and graphic TSP}]{hyperref}
+\usepackage{fancyhdr}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}METRIC TSP\enspace / \enspace PARITY AND APPROXIMATION HARDNESS}
+\fancyhead[R]{\sffamily\small\color{navy}\thepage}
+\fancyfoot[L]{\sffamily\footnotesize\color{navy}Research draft\enspace / \enspace 17 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\color{navy}Independent review pending}
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.35pt}
+\pagestyle{fancy}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}{\mathcal}
+\newcommand{\ggap}{\operatorname{gap}}
+\newcommand{\hdr}[1]{\par\smallskip\noindent\textbf{\color{teal}#1.}\enspace}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\Large\bfseries\color{navy} Parity graphs and approximation hardness\\[4pt] for metric and graphic TSP}
+\end{center}
+\begin{quotation}\small
+\noindent\textbf{Abstract.}
+We propose limiting hardness ratios \(8901/8770\) for symmetric metric TSP, \(19721/19590\) for graphic TSP and \(22819/22688\) for subcubic graphic TSP. The construction uses one edge per literal occurrence. In a graph with \(2k\) terminal half-edges and \(858k/131\) vertices, every even binary edge assignment has at least as many mixed vertices as minority terminal bits. We count each boundary string once, maximizing over its internal completions. A mixture of two trees contracts even when one component alone fails the first-moment test. A second graph inequality for arbitrary assignments gives \(403/402\) for \((1,2)\)-TSP. All bounds extend to specified-endpoint paths.
+\end{quotation}
+\section{Main result}
+A metric tour visits every point once in cyclic order. In the graphic problem the metric consists of shortest-path distances in a connected unweighted graph. Equivalently, one seeks a shortest closed walk visiting every vertex. Expanding metric edges gives a walk, and shortcutting repeated visits gives the reverse comparison. In the path problem the two distinct endpoints are given.
+
+The strongest bounds are in Theorem~\ref{sharpthm}. We first prove the following simpler version using a single tree. This separates the geometry of the gadgets from the sharper counting argument.
+
+\begin{theorem}\label{main}
+For every fixed \(1\le\rho<69/68\), it is NP-hard to approximate symmetric metric TSP within \(\rho\). For every fixed \(1\le\rho<153/152\), the corresponding statement holds for graphic TSP. Both statements hold for tours and for paths with specified endpoints. The underlying graphs can be simple and have maximum degree at most four. In the weighted case maximum degree three and positive integer lengths suffice.
+\end{theorem}
+
+The first threshold is \(1.01470588\ldots\), so it includes the factors \(1.01\), \(99/98\), \(93/92\) and \(71/70\) themselves. The inequalities at the two limiting ratios in Theorem~\ref{main} are strict. For each equation, the limiting costs are
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Problem & Checker pairs & Equation & Yes total & No lower bound\\
+\midrule
+Symmetric metric & \(10\cdot3\) & \(4\) & \(34\) & \(34.5\)\\
+Graphic & \(10\cdot7\) & \(6\) & \(76\) & \(76.5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+We also obtain \(177/176\) for subcubic graphic TSP (Theorem~\ref{subthm}) and \(403/402\) for \((1,2)\)-TSP (Theorem~\ref{twothm}). Limiting each vertex to three unit-distance neighbors gives \(411/410\). Corollary~\ref{beta} treats the strengthened triangle inequality.
+
+The central issue is how to charge inconsistent literal values to excess tour cost. Even degrees rule out any checker with exactly one or three normalized ones. Counting the remaining patterns permits a graph inequality with penalty one per minority literal. A second issue is connectivity. The occurrence order is chosen before the assignment so that almost all components of the intended walk traverse many equations.
+
+\hdr{Status}
+This is a research draft. The finite calculations have exact reproducible checks. The reduction and its implications await independent review.
+
+\newpage
+\section{Source gap and prior work}\label{source}
+We use the bounded-occurrence gap for Max-E3-Lin-2 of Chleb\'ik and Chleb\'ikov\'a \cite[Section 2, Theorem 1]{occ}, based on H{\aa}stad's theorem \cite{has}. Fix \(0<\eps<1/4\). For a fixed occurrence count \(D\) depending on \(\eps\), it is NP-hard to distinguish systems in which some assignment violates at most an \(\eps\) fraction of the equations from systems in which every assignment violates at least a \(1/2-\eps\) fraction. Each equation involves three variables over \(\mathbb F_2\).
+
+\hdr{Balancing and duplication}
+For an equation with right hand side \(b\), take the four patterns of literal negations whose parity is \(1\oplus b\) and give every new equation right hand side one. Each has the same truth value as the original. Every variable now occurs \(2D\) times with each sign. This balancing step follows \cite[Theorem 3]{occ}. Repeat the resulting system an even number of times, pairing identical copies of each equation. We may thus take \(k\) to be any sufficiently large multiple of both \(4D\) and \(6\). With \(n\) variables and \(m\) equations,
+\[
+  3m=2kn,\qquad \text{each variable has \(k\) occurrences of each sign.}
+\]
+The gap is unchanged. In particular, the two equations in each pair always have the same satisfaction status. Repetitions are separate labelled occurrences.
+
+\hdr{Related bounds}
+The reduction follows the line of work on bounded-degree amplification \cite{bk} and forced edges in TSP \cite{lam,kls,cc}. Karpinski, Lampis and Schmied \cite{kls} reported \(123/122\) for symmetric TSP. Chleb\'ik and Chleb\'ikov\'a \cite{cc} obtained \(117/116\) via weighted amplifiers. Nagda, Raghavan and Thakurta \cite[Theorem 4.1]{nrt} report \(111/110\). Lavergne's manuscript and accompanying repository \cite{lav} report \(105/104\) for symmetric metric TSP and \(241/240\) for unrestricted graphic TSP. We give these as limiting ratios, with arbitrarily small positive losses understood. We use the bounded-occurrence theorem directly. None of the later amplifier or TSP hardness conclusions is a premise.
+
+\hdr{Changes from our earlier draft}
+The earlier \(93/92\) argument used two rail incidences at each literal contact, twelve checker pairs per equation and an equation cost of ten. Here one rail suffices. Ten checker pairs and an equation cost of four reduce the baseline from \(46\) to \(34\). We replace the earlier equation construction from \cite{nrt} and prove the stronger consistency inequality directly. It concerns even edge assignments. The ordinary weighted cut question for the original bi-wheel remains separate.
+
+\hdr{Proof outline}
+Sections~\ref{graph}--\ref{sign} construct and sign a fixed graph for each variable. Sections~\ref{model}--\ref{sound} reduce the source gap to two problems with compulsory edges. Section~\ref{lift} removes those constraints. Sections~\ref{sub}--\ref{two} treat subcubic graphs and two distances. Sections~\ref{compressed} and~\ref{sharper} sharpen the graph bounds. Appendix~\ref{cert} gives the first arithmetic certificate.
+
+\newpage
+\section{An inequality for even edge assignments}\label{graph}
+A port is a labelled half-edge with one incident vertex. An assignment gives one bit to each port and one bit to each edge, shared by its two ends. At a vertex with four incidences, the assignment is \emph{even} if the number of ones is even. Call a vertex \emph{mixed} if this number is two. Write \(d\) for the number of one-ports and \(M\) for the number of mixed vertices.
+\begin{theorem}\label{core}
+For any \(\eta>0\) and every sufficiently large multiple \(k\) of six there is a connected loopless multigraph with \(20k/3\) vertices and \(2k\) ports, four incidences at each vertex, such that every even assignment satisfies
+\begin{equation}\label{ineq}
+                          M\ge\min(d,2k-d).
+\end{equation}
+Every collection of vertex-disjoint cycles has size at most \(\eta k\).
+\end{theorem}
+Start with \(2k/3\) copies of the tree below. Its spine is \(A_1,C_1,A_2,C_2,A_3\). Put one port at each \(A_i\), attach two leaves to each end of the spine and one to its middle. Give each leaf three free stubs and each \(C_i\) two. There are ten vertices, three ports and nineteen free stubs per tree. Pair all \(N=38k/3\) free stubs by a uniform perfect matching.
+\begin{center}
+\includegraphics[width=.92\linewidth]{block.pdf}\\[-5pt]
+{\small\itshape Figure 1. A block before pairing. Green segments are free stubs.}
+\end{center}
+\hdr{Local enumerator}
+Let \(W(x,v,z)\) count even assignments on one tree with weight \(x^e v^d z^a\) for \(e\) one-stubs, \(d\) one-ports and \(a\) mixed vertices. For two-entry vectors indexed by the bit on their outgoing edge, define
+\[
+ [T(U,V,B)]_h=
+ \sum_{\substack{i,j,l\in\{0,1\}\\h+i+j+l\ {\rm even}}}
+ U_i V_j B_l\, z^{\ind_{\{h+i+j+l=2\}}}.
+\]
+With \(X=(1,x)\) and \(P=(1,v)\), successive elimination from the leaves gives
+\begin{equation}\label{enum}
+ L=T(X,X,X),\quad E=T(L,L,P),\quad C=T(E,X,X),\quad W=C\cdot T(C,L,P).
+\end{equation}
+Indeed the last dot product identifies the bit on one edge incident to \(A_2\). Before matching, the full enumerator is \(W^{2k/3}\).
+
+\newpage
+\section{All sizes of the minority}\label{moment}
+\begin{lemma}\label{ratio}
+For \(0<x\le1\) use the following weights, taking either row at the common endpoint.
+\[
+\begin{array}{c|ccc}
+ x & v & z & b=vz\\ \hline
+ (0,1/2] & 10/x^2 & x^2/10 & 1\\
+ {[1/2,1]} & x^{-4} & 1/17 & 1/(17x^4)
+\end{array}
+\]
+Then \(v\ge1,\ 0<b\le1,\ z=O(x^2)\), and for an absolute \(c>0\),
+\begin{equation}\label{ratioeq}
+ R(x)=\frac{W(x,v,z)^2}{b^3(1+x^2)^{19}}\le \exp(-cx^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The integer coefficient calculation in Appendix~\ref{cert} gives \(R<1\) on both intervals. In the first row \(W=1+(11/5)x^2+O(x^3)\), so \(1-R=(73/5)x^2+O(x^3)\). On each of the two closed intervals, extending at zero by this limit, \((1-R)/x^2\) has positive minimum. Use \(1-y\le e^{-y}\).
+\end{proof}
+
+\begin{proof}[Proof of the inequality in Theorem~\ref{core}]
+Complement all bits if necessary to leave \(j\le N/2\) one-stubs. This preserves the parity condition, \(M\) and the minority count. In a violating assignment \(d\ge M+1\) and \(M\le k-1\), hence
+\begin{equation}\label{badweight}
+ v^d z^M\ge v b^M\ge v b^{k-1}=b^k/z .
+\end{equation}
+For \(j=0\) the number of violations before pairing is bounded by \(zW^{2k/3}\) for every \(x\) in the first row. Letting \(x\) decrease to zero proves there are none.
+
+For positive even \(j\) a given labelling survives the matching precisely when the one-stubs are paired among themselves. Its probability is
+\[
+ p_N(j)=\frac{\binom{N/2}{j/2}}{\binom Nj}
+ \ \le\ C_0\frac{x^j}{(1+x^2)^{N/2}},
+ \qquad x=\sqrt{\frac{j}{N-j}} .
+\]
+Indeed, putting \(q=j/N\), Stirling's bounds give a constant times
+\((q^q(1-q)^{1-q})^{N/2}\), since the two square-root prefactors cancel up to a constant uniformly for \(2\le j\le N/2\). Odd \(j\) has probability zero.
+
+By \eqref{badweight}, the expected number of surviving violations with this \(j\) is at most
+\[
+ p_N(j)x^{-j}z b^{-k} W^{2k/3}
+ \le C_0 z R(x)^{k/3}
+ \le C_1(j/N)\exp(-cj/38).
+\]
+Here \(j/N\le x^2\le2j/N\). Summing over \(j\) gives \(O(1/k)\), including the whole range \(j=\Theta(k)\).
+\end{proof}
+
+\newpage
+\section{Cycles, signs and occurrence order}\label{sign}
+\begin{proof}[Completion of Theorem~\ref{core}]
+Contract each tree to a vertex, retaining all matched edges. For a fixed length \(l\) the expected number of cycles of length \(l\) is at most
+\[
+ \frac{(2k/3)^l(19\cdot18)^l}
+ {(N-1)(N-3)\cdots(N-2l+1)}=O_l(1).
+\]
+Choose an ordered list of distinct blocks and an ordered pair of stubs at each. The denominator accounts for the specified matches. This also bounds loops and cycles of length two. A cycle in the original graph projects to a nonempty closed trail containing a cycle in the contraction. Vertex-disjoint cycles give edge-disjoint trails. Fix \(s>40/(3\eta)\). By Markov's inequality the number of disjoint cycles of length at most \(s\) is at most \(\eta k/2\) with probability tending to one. The longer ones number at most \(20k/(3s)\).
+
+We can simultaneously forbid matches within one block. There are \((2k/3)\binom{19}{2}=9N\) forbidden pairs. If \(Y\) counts the forbidden matches, for fixed \(r\) the number of ordered lists of \(r\) disjoint forbidden pairs is \((9N)^r+O_r(N^{r-1})\), since each pair conflicts with a bounded number of others. Dividing by \((N-1)\cdots(N-2r+1)\) gives \(\E[(Y)_r]\to9^r\) for the falling factorial. The finite Bonferroni bounds, followed by taking the truncation order to infinity, give \(\Pr(Y=0)\to e^{-9}>0\). Thus all desired properties occur together for large \(k\). Finally, each component contains a whole tree and hence ports. Setting one component to one and the others to zero would contradict \eqref{ineq} if there were multiple components.
+\end{proof}
+
+\hdr{Signs}
+Temporarily attach every port to a common new vertex. The resulting connected graph has even degrees and \(43k/3\) edges, an even number. Alternate signs on an Euler circuit, then remove the temporary vertex, restoring the ports. Every original vertex has two incidences of each sign. There are \(k\) ports of each sign. Each sign forms \(k/2\) paths with port ends, and at most \(\eta k\) cycles since those cycles are vertex-disjoint. The two signs may use different path decompositions.
+
+\hdr{Labelling the path ends}
+Form a multigraph \(H\) with the \(m\) equation copies as vertices. Start with the matching joining each duplicate pair. We next pair the \(k\) literal slots of each variable and sign and add one edge per pair to \(H\). The resulting graph has degree four. Each group of slot pairs is then put in an arbitrary bijection with the \(k/2\) paths of that variable and sign. This identifies the individual ports with literal occurrences. The following choice of pairs controls connectivity for every assignment.
+
+\newpage
+\begin{lemma}\label{girth}
+For any fixed integer \(g\ge3\), the slots can be paired in polynomial time so that deleting at most \(2nB_g\) marked edges from \(H\) leaves girth greater than \(g\), where \(B_g=3(1+4\sum_{i=0}^{g-1}3^i)\).
+\end{lemma}
+\begin{proof}
+Process the \(2n\) groups in order. Choose a remaining slot and pair it with a slot in the group whose vertex is at current distance greater than \(g\), allowing infinite distance. If there is no such slot, all remaining slots lie in a ball of radius \(g\). The degree bound and at most three slots per equation leave at most \(B_g\) of them. Pair these arbitrarily and mark those edges. A short cycle containing no marked edge would have a last inserted edge, since the initial duplicate matching is acyclic. Its endpoints were already within distance \(g\), a contradiction. This includes loops and parallel pairs.
+\end{proof}
+
+\section{Two forced-edge constructions}\label{model}
+Work first with positive edge lengths, optional edges and forced edges. A feasible solution is a connected spanning even multiset in each connected component, using every forced edge at least once. Costs sum over components. An optimal solution uses each edge at most twice, since deleting two copies of a tripled edge preserves parity and connectivity.
+
+\hdr{Checkers}
+Use one signed template per variable. Split each vertex into two checkers, one for each sign. Attach each signed incidence to the corresponding checker and put two distinct parallel forced unit edges between the two checkers. All signed edges, including the completed ports, are optional unit edges called rails. Each port leads to the corresponding literal vertex in its equation. There are
+\[
+                     J=(20k/3)n=10m \quad\text{checker pairs}.
+\]
+\begin{center}
+\includegraphics[width=.99\linewidth]{gadgets.pdf}\\[-2pt]
+{\small\itshape Figure 2. Green edges are rails. Red edges are forced. The rightward\\
+edge joins the corresponding fourth vertex of the duplicate equation.}
+\end{center}
+\hdr{Equations}
+Introduce three literal vertices and a fourth vertex for each equation. In model S put a star of three optional edges of length \(1/2\) from the fourth vertex to the literals. In model K put an optional unit \(K_4\) on all four vertices. Join the fourth vertices of each duplicate pair by a single forced edge called a stem. Its weight is two in S and three in K. Each full variable gadget is connected through its checker pairs and rails, so the full graph has at most \(n\) components.
+
+\newpage
+\section{From assignments to tours}\label{complete}
+For a truth assignment choose all positive rails of a true variable and all negative rails of a false variable, using each chosen rail once. Use both forced edges of every checker pair once. The checker degrees are four and two. Charge half of each selected rail to each endpoint. Each checker pair costs three, including its rail charges.
+
+Let \(h\) count true literals in an equation. Use its stem once if \(h\) is odd and twice if \(h\) is even. Both ends agree. The following choices complete all degrees to even numbers. In the costs below, each equation pays half of its stem and its own literal rail charges \(h/2\).
+
+\hdr{Model S}
+Use each true literal's arm once and each false literal's arm twice. The arms cost \(3-h/2\). The total equation cost is four when satisfied and five when violated.
+
+\hdr{Model K}
+For \(h=1\) take a Hamiltonian path between the true literal and the fourth vertex. For \(h=3\) take a perfect matching. For \(h=0\) take a four-cycle. For \(h=2\) take a Hamiltonian path between the two true literals. The total cost is five when satisfied and seven when violated.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+\(h\) & Stem uses & S cost & K internal edges & K cost\\
+\midrule
+0 & 2 & 5 & 4 & 7\\
+1 & 1 & 4 & 3 & 5\\
+2 & 2 & 5 & 3 & 7\\
+3 & 1 & 4 & 2 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hdr{Joining components}
+Suppose \(u\) equations are violated. At most \(u\) current components meet a violated equation. Components containing only checkers correspond to cycles of the selected signs, giving at most \(n\eta k\). Each other component yields a nonempty even subgraph of \(H\). Indeed, each selected sign path contributes one edge and each stem contributes one edge. In a satisfied star the number of external incidences is \(h+1\), even. In a satisfied clique each local piece has exactly two external incidences, even if its two matching edges belong to different components. Every local piece meets an external incidence. Thus such a component contains a cycle in \(H\), and distinct components yield edge-disjoint subgraphs. At most \(2nB_g\) can use a marked edge. The rest number at most \(2m/g\), since \(H\) has \(2m\) edges.
+
+All forced edges are present. Doubling optional edges along spanning trees of the component graphs therefore costs at most
+\[
+  2(u+n\eta k+2nB_g+2m/g)=2u+m\Delta,\qquad
+  \Delta=3\eta+6B_g/k+4/g .
+\]
+Writing \(F_S,F_K\) for the respective forced optima, in the yes case
+\begin{equation}\label{yes}
+ F_S\le (34+3\eps+\Delta)m,\qquad
+ F_K\le (35+4\eps+\Delta)m.
+\end{equation}
+
+\newpage
+\section{Decoding arbitrary tours}\label{sound}
+In either model remove both copies of each doubled rail from an optimal forced solution. Parity is preserved. Call the surviving rails single and charge \(1/2\) to each endpoint. Give each checker pair with no single incident rail a credit of two, and give each isolated literal vertex a credit of two. These are separate components of the remaining multiset. Each original connected component also has at least one surviving stem, in a component distinct from all credited ones. Restoring a doubled rail costs two and merges at most two components. Hence the deleted cost pays for all credits simultaneously.
+
+\hdr{A checker pair}
+Let \(i,j\in\{0,1,2\}\) count positive and negative single rails at the two checkers and let \(f\) be the total multiplicity of the two forced edges. Both \(f+i\) and \(f+j\) are even. Give every positive rail its single indicator as its normalized bit, and every negative rail the complement of this indicator. The four normalized bits have sum \(i+2-j\), which is even. We have
+\begin{equation}\label{checkcost}
+ f+(i+j)/2+2\ind_{\{i=j=0\}}\ \ge\ 3+\ind_{\{i+2-j=2\}} .
+\end{equation}
+Indeed the pure cases \((0,2),(2,0)\) cost at least three. For \((1,1)\) we have \(f\ge3\). For \((0,0),(2,2)\) the credit or the rail charges give the two units beyond \(f\ge2\).
+
+\hdr{An equation}
+Let \(h\) now count single literal rails, \(s\in\{1,2\}\) be the stem multiplicity and \(a\) the number of isolated literals. Summing degrees gives \(h+s\) even. The internal degree sum at the three literals is at least \(6-h-2a\). In S every internal edge meets one literal, so including the rail charges, half the stem and the credits, the local cost is at least
+\[
+             (6-h-2a)/2+h/2+s+2a\ \ge\ 4+\ind_{\{h\ {\rm even}\}}.
+\]
+In K the fourth vertex has internal degree at least \(s\bmod 2\). The same cost is at least
+\[
+ (6-h-2a+(s\bmod 2))/2+h/2+3s/2+2a
+ \ \ge\ 5+\ind_{\{h\ {\rm even}\}}.
+\]
+In particular a literal left isolated after removal of a doubled rail has been accounted for even if its internal degree is zero.
+
+\hdr{Majority decoding}
+Set each variable to the majority normalized port bit, breaking ties arbitrarily. By \eqref{ineq}, the total number of literal values that change from the single indicators is at most the total mixed count \(M_*\). For negative literals this follows from the complement in the normalization. If \(U\) equations had even \(h\), the decoded assignment violates at most \(U+M_*\) equations. The local bounds pay for these violations, giving in the no case
+\begin{equation}\label{no}
+             F_S\ge(34.5-\eps)m,\qquad F_K\ge(35.5-\eps)m.
+\end{equation}
+
+\newpage
+\section{Removing forced edges and taking the gap}\label{lift}
+\hdr{Weighted graphs}
+In S replace each forced edge of weight \(w\) by a private path of \(L\ge3\) links of length \(w/L\). An original solution expands at equal cost. Conversely, a spanning closed walk can omit at most one link per path, since two omissions would isolate intermediate vertices. Insert any omitted link twice. All link multiplicities on a path now have the same parity by the degree condition. Contract the path to one copy of the forced edge in odd parity, two in even parity. This preserves connectivity and degree parities without increasing the repaired cost. The total forced weight is \(20m+2(m/2)=21m\). Thus repair costs at most \(42m/L\).
+
+\hdr{Unweighted graphs}
+In K replace each forced unit checker edge by three unit links and each weight-three stem by five unit links. For either pair \((w,l)=(1,3),(3,5)\), an odd path costs at least \(l\), and an even one costs at least \(2(l-1)=l+w\) since at most one link can be missing. Project to one forced copy in odd parity and two in even parity. A missing link only leaves segments attached to the ends, so joining the ends in the projection preserves connectivity. The projected cost drops by at least \(l-w=2\) per path, hence \(41m\) altogether.
+
+For the reverse bound, expand the specific solution of Section~\ref{complete}. All checker edges are single and every stem is single except for the \(u/2\) doubled stems. The cost increase is \(41m+u\). The optional edges used in joining components require no change.
+
+\hdr{Connecting the input}
+After subdivision, link the at most \(n\) original components in a chain by unit bridges between internal path vertices. Each bridge is used an even number of times. Deleting all bridges from a spanning closed walk leaves connected spanning even multisets within the original components, since the bridges form a tree after contraction. Conversely, doubling all bridges costs at most \(2n=3m/k\). All degrees are at most four, using at most two bridges at any chosen degree-two vertex. Parallel optional edges may be merged at equal cost because a walk may repeat an edge. The resulting graphs are simple.
+
+\hdr{Gap}
+For the optima \(W_S,W_K\) of the resulting shortest-path metrics we have
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+& Yes upper bound per equation & No lower bound per equation\\
+\midrule
+\(W_S/m\) & \(34+3\eps+\Delta+3/k\) & \(34.5-\eps-42/L\)\\
+\(W_K/m\) & \(76+5\eps+\Delta+3/k\) & \(76.5-\eps\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Uniform scaling by \(2L\) gives integer lengths in S. For any ratio strictly below the claimed limit, take \(\eps,\eta\) small, \(g,L\) large, then \(k\) sufficiently large subject to Section~\ref{source}. The no bound exceeds that ratio times the yes bound.
+
+\newpage
+\hdr{Uniformity and running time}
+The gap parameters can all be fixed rationally or integrally for any fixed target ratio. After fixing the source gap, search the allowed values of \(k\) in order until the numerical gap holds and a valid graph is found. The finite search can enumerate all pairings of the labelled stubs, check all bit assignments and all disjoint cycle collections, and retain the first successful graph. Theorem~\ref{core} guarantees termination. This computation is independent of the input size. Occurrence pairing and shortest-path computation are polynomial in the size of the source instance. Mapping a putative approximation back to a gap decision only requires comparing its cost to the separated bounds. This proves the tour assertions of Theorem~\ref{main}.
+
+\hdr{Specified endpoints}
+Choose an unused internal subdivision vertex \(v\) of degree two, reserving it when adding bridges. Add two new leaves \(s,t\) at \(v\) by unit edges. In either model work before any common scaling. A spanning \(s,t\)-walk in this graph has cost at least the old tour optimum plus two. Indeed removing its first and last edges and any extra leaf excursions gives a spanning closed walk from \(v\). The converse follows by starting a shortest tour at \(v\). Shortest-path expansion and shortcutting, retaining the first \(s\) and the last \(t\), give the same optimum for metric Hamiltonian paths. The degree bound is preserved. The common additive two is negligible since \(2/m\le 3/k\), which can be made arbitrarily small. This proves the remaining assertions.
+
+\hdr{Subcubic weighted graphs}
+For the weighted case split each degree-four vertex into two vertices, two original incidences apiece, joined by an edge of small rational length \(\xi>0\). The prescribed leaves remain unchanged. Contracting the added edges turns a spanning walk into an old one. Conversely, lift an old spanning walk by adding one copy of each new edge when its two sides have odd degrees and two copies otherwise. The lifted multiset is connected and has the required parities. At most \(25m+1\) vertices need splitting, since there are \(24m\) original vertices, at most \(n\le m\) chosen bridge locations and one leaf attachment location. The added cost is at most \(2\xi(25m+1)\), which can be absorbed into any strict gap before clearing denominators.
+
+\section{Scope and checks}
+The construction gives a family of reductions for arbitrarily large instances. The fixed templates need not be small. Their existence uses the bound on all even assignments and an asymptotic cycle estimate. Neither the algorithm for finding a template nor the occurrence parameter is intended for practical instance generation.
+
+The exact arithmetic in Appendix~\ref{cert} tests two univariate signs. An independent computation of the tree enumerator sums over its \(2^9\) internal edge labellings and counts the compatible boundary bits by binomial coefficients. It gives the same 142 monomials, representing \(2^{21}\) assignments. The accompanying script also verifies the local inequalities on 16 labelled checker configurations, 27 star profiles and 729 clique profiles, and checks the two path projections. These finite checks do not constitute a formal verification of the reduction.
+
+Section~\ref{compressed} reduces the number of checker pairs below ten. It remains open whether a different unweighted realization can lower the cost of seven per checker pair in model K. The argument gives no corresponding Euclidean or asymmetric hardness improvement.
+
+\newpage
+\section{Subcubic graphic TSP}\label{sub}
+The next construction replaces both types of local pieces. We keep the parity graph, the signs, the occurrence pairing and the duplicate pairs. Call a graph subcubic if every degree is at most three.
+
+\begin{theorem}\label{subthm}
+For every fixed \(1\le\rho<177/176\), graphic TSP and its specified-endpoint path version are NP-hard to approximate within \(\rho\) on simple subcubic graphs.
+\end{theorem}
+\begin{center}
+\includegraphics[width=.97\linewidth]{sub.pdf}\\[-3pt]
+{\small\itshape Figure 3. Rails are green. The red edge begins the path to the duplicate.}
+\end{center}
+\hdr{The checker}
+Use a copy of the left graph for each of the \(10m\) checker pairs. Its edges form the path \(0,4,2,5,6,3,7,1\) and the two links \(06,15\). Attach the two positive rails at \(0,1\), and the two negative rails at \(2,3\).
+
+\begin{lemma}\label{eight}
+The only spanning collections of disjoint paths with distinct ends in \(\{0,1,2,3\}\) and no singleton paths are Hamiltonian paths with ends \(0,1\) or \(2,3\). Both exist.
+\end{lemma}
+\begin{proof}
+Vertices 4 and 7 force the segments \(0,4,2\) and \(3,7,1\). With all four ends exposed neither 5 nor 6 can be covered. With two ends exposed, the other two terminals provide two incidences in total for 5 and 6. Thus \(56\) is used. Vertex 5 chooses one of \(2,1\), and 6 chooses one of \(0,3\). Choosing both ends of the same forced segment closes a cycle. The other choices give exactly the paths \(0,4,2,5,6,3,7,1\) and \(2,4,0,6,5,1,7,3\).
+\end{proof}
+
+\hdr{The equation}
+Use the right graph with edges \(01,05,14,24,25,34,35\). Literal rails meet \(0,1,2\), and the stem meets 3. For one true literal use the corresponding spanning path
+\[
+ (0,1,4,2,5,3),\quad(1,0,5,2,4,3),\quad(2,4,1,0,5,3).
+\]
+For three true literals use the paths \((0,5,2)\) and \((1,4,3)\). Each pair of duplicate equations is joined at its two vertices numbered 3 by a private five-link unit path. The full graph has maximum degree three.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{subthm}]
+In the yes case take active rails as before. Each checker costs eight including half the two active rails. A satisfied equation costs eight since the internal paths cost \(6-(h+1)/2\), the literal charges cost \(h/2\), and the single stem costs \(5/2\) per end. For a violated pair double the stem. In each violated equation double a spanning tree and, if \(h=2\), add a simple path between the true literals. All degrees are even. The per-equation cost is at most \(10+5+1+5=21\).
+
+The same component count as in Section~\ref{complete} applies. Every satisfied local path pairs two selected external edges. All pieces of a violated equation are connected within it. Checker-only components follow selected sign cycles. Joining the components within each original graph costs at most \(2u+m\Delta\). Chain the original graphs by bridges at distinct internal stem vertices, reserving other degree-two vertices for the path version. The yes cost is at most
+\[
+                        (88+15\eps+\Delta+3/k)m .
+\]
+
+For soundness delete the bridges, then project the five-link stems as in Section~\ref{lift}, charging \(5/2\) per end in odd parity and four in even parity. Keep the projected stem with multiplicity one or two respectively. Work with an optimum in which every link has multiplicity at most two. Delete doubled rails. Credit two to every connected component confined within a checker, and two to each isolated literal vertex. Each such component is distinct from the component of a stem. Restoration of the doubled rails pays all credits by the argument of Section~\ref{sound}.
+
+Inside a checker the internal edge count plus the half-rail charges is half the total degree, including single external incidences. Every nonisolated vertex contributes at least one. An isolated vertex receives two credits. Thus the cost including credits is at least eight. Equality requires every degree to be two with no closed internal component, so Lemma~\ref{eight} implies a pure pattern. The external count is even, hence the cost is integral and a mixed pattern costs at least nine.
+
+Inside an equation let \(s\) be the projected stem multiplicity. The internal edge count plus half-rail charges and credits is at least \(6-s/2\) by the same degree sum, since only literal vertices can become isolated. Adding the stem charge gives at least eight for odd \(h\), nine for even \(h\). Majority decoding therefore yields a no lower bound of \((88.5-\eps)m\). Taking the limit gives \(177/176\).
+
+For paths, attach one new leaf to each of two adjacent unused internal vertices of a stem. Between these vertices a spanning walk differs from the closed optimum by at most one, by adding their common edge in either direction of the comparison. The leaves add two. These constant differences vanish relative to \(m\), and maximum degree remains three.
+\end{proof}
+
+\newpage
+\section{Allowing arbitrary edge assignments}\label{all}
+For distances one and two a tour may jump directly between unrelated vertices. After those jumps are deleted, the remaining edges need not satisfy the checker parity constraint. We prove an inequality that permits all bit patterns, using a larger template.
+
+\begin{theorem}\label{allbits}
+For every fixed \(\eta>0\) and all sufficiently large multiples \(k\) of six there is a connected loopless graph with \(8k\) vertices, \(2k\) ports and four incidences per vertex, with at most \(\eta k\) vertex-disjoint cycles, such that
+\[
+                         M\ge\min(d,2k-d)
+\]
+for all bit assignments. Here a vertex is mixed whenever it sees both bits. Parallel edges are allowed.
+\end{theorem}
+
+\begin{proof}
+Take \(2k\) stars with three leaves each. Give the center a port and each leaf three free stubs. Pair the \(N=18k\) stubs uniformly. In a fixed labelling of the stubs of one star, let \(t\) count the nonconstant triples at the leaves. Put \(a=1\) if no triple is all zero, and \(c=1\) if both an all-zero and an all-one triple occur. Otherwise the respective indicators are zero. Write \(p\) for the port bit and \(M_0\) for the mixed count within the star. Then
+\begin{equation}\label{starbound}
+                 M_0\ge t+c,\qquad p-M_0\le a-t .
+\end{equation}
+The \(t\) split triples already give mixed leaves. Opposite constant triples force either the center or an additional leaf to be mixed. So does a one-port in the presence of an all-zero triple. These observations prove both inequalities.
+
+Let \(A,T_0,C_0\) be the sums of \(a,t,c\). In a violation, \(d>M\) and \(M<k\). Hence \(A-T_0\ge1\) and \(T_0+C_0\le k-1\). Count \emph{only the stub labellings}. For \(v\ge1,\ 0<b\le1\), their weight in a violation is at least
+\[
+           v^{A-T_0}b^{T_0+C_0}\ \ge\ v b^{k-1}.
+\]
+Put \(s=3(x+x^2)b/v\), marking a split triple with its stub weights. The single-star enumerator for \(x^jv^{a-t}b^{t+c}\), with \(j\) the local number of one-stubs, is
+\begin{align*}
+ W_*={}&(1+s)^3-s^3+v(x^3+s)^3\\
+       &+ b\big((1+x^3+s)^3-(1+s)^3-(x^3+s)^3+s^3\big).
+\end{align*}
+The terms count at least one zero triple and no one triple, no zero triple, and both types of constant triple, respectively.
+
+\newpage
+Choose the weights
+\[
+\begin{array}{c|cc}
+ x & b &v\\ \hline
+ (0,3/5]&1&4/x^4\\
+ {[3/5,1]}&1/(32x^6)&x^{-6}
+\end{array}
+\]
+They satisfy the indicated restrictions. We claim \(R_*=W_*^2/(b(1+x^2)^9)\le e^{-c_* x^2}\) for an absolute \(c_*>0\). To verify the sign, take \(P_1=16W_*\) in the first row and \(P_2=32^3 x^3 W_*\) in the second. The coefficient lists in ascending order are
+\begin{align*}
+ P_1&:\quad (16,0,0,48,0,100,84,144,216,180,243,189,108,81,27),\\
+ P_2&:\quad (3099,657,1521,37595,19296,19296,34496,864).
+\end{align*}
+Put \(F_1=256(1+x^2)^9-P_1^2\), \(F_2=32^5(1+x^2)^9-P_2^2\). For \(G=(5+5u)^D F((\alpha+\beta u)/(5+5u))\) the same binomial sum as in Appendix~\ref{cert}, with \(5^{D-i}\) in place of \(2^{D-i}\), gives
+\begin{center}
+\begin{tabular}{crrrl}
+\toprule
+Row & \((D,\alpha,\beta)\) & Zero indices & Positive indices & Minimum positive coefficient\\
+\midrule
+1 & \((28,0,3)\)&\(0,1\)&\(2,\ldots,28\)&\(30899047851562500000000\)\\
+2 & \((18,3,5)\)&none&\(0,\ldots,18\)&\(829200969547092328448\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus \(R_*<1\) on both intervals. Near zero \(1-R_*=9x^2+O(x^3)\), proving the claim by compactness.
+
+Complement if necessary so that the total number \(j\) of one-stubs is at most \(N/2\). For positive even \(j\), take \(x=\sqrt{j/(N-j)}\) as before. The expected number of compatible stub labellings admitting a violation is bounded by
+\[
+ p_N(j)x^{-j}(b/v)b^{-k}W_*^{2k}
+ \le C(b/v)R_*^k
+ \le C'(j/N)^2 e^{-c_*j/18}.
+\]
+Here \(b/v=O(x^4)\). This sums to \(O(k^{-2})\). At \(j=0\) every star has a zero triple, giving \(A=0\), which precludes a violation.
+
+The preceding cycle and loop arguments apply with block degree nine. In detail the cycle expectation is bounded by \((2k)^l(9\cdot8)^l/\prod_{i=1}^l(N-2i+1)\). Take a length cutoff greater than \(16/\eta\). The \(4N\) within-block pairs have factorial moments for their match count tending to \(4^r\), so avoiding them has limiting probability \(e^{-4}\). Connectivity follows from the inequality. Alternating signs as before is possible since the temporary graph has \(17k\) edges.
+\end{proof}
+
+\newpage
+\section{Two distances and strengthened triangle inequalities}\label{two}
+\begin{theorem}\label{twothm}
+For every fixed \(1\le\rho<403/402\), it is NP-hard to approximate \((1,2)\)-TSP within \(\rho\), even with at most four unit-distance neighbors per vertex. With at most three such neighbors the bound is \(411/410\). Both results hold for prescribed-endpoint paths.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{allbits}, giving \(8kn=12m\) eight-vertex checkers of Lemma~\ref{eight}. Assign slots by Lemma~\ref{girth}. Use either the four-vertex clique or the six-vertex equation graph of Figure 3, writing \(r=4\) or \(6\) for its size. Join duplicate fourth vertices by a two-link path with one private middle vertex. Make these graph edges, internal edges and rails the distance-one pairs. Every other pair has distance two. This is a metric on
+\[
+              V=(96+r+1/2)m
+\]
+points. The stated degree restrictions follow since the checker rail endpoints are distinct.
+
+\hdr{Yes case}
+Use the selected rails and spanning checker paths. For each satisfied pair use both stem links and the prescribed local paths or matching in its equations. For each violated pair omit its stem links and all its equation-internal edges, keeping all selected rails. The remaining graph has maximum degree two. At most \((r+1/2)u\) components meet a violated equation or its stem middle. Every other component is a cycle. The count of those cycles is bounded by \(n\eta k+2nB_g+2m/g\) as in Section~\ref{complete}. Break each cycle at one edge. Joining the resulting paths, including singletons, into one cyclic order uses at most one distance-two edge per component. For arbitrarily small fixed \(\delta>0\), suitable parameters thus give cost at most \(V+\delta m\).
+
+\hdr{No case}
+Delete the \(q\) distance-two edges of any Hamiltonian tour. The total degree deficit relative to two is \(2q\). A checker with no deficit has no closed component inside it, since the original tour is one cycle containing other vertices. Its internal edges form a spanning path cover with distinct ends at used rails. Lemma~\ref{eight} gives a pure pattern. Therefore every mixed checker uses at least one deficit, even when the number of selected external edges is odd.
+
+Let \(h\) count selected literal rails and \(y\) indicate use of the adjacent stem link at an equation. If the equation has no deficit, then \(h+y\) is even. Thus each equation with even \(h\) either has a deficit or has \(y=0\). A missing stem link consumes one deficit at its middle vertex, separately for the two sides. These charges are disjoint from the checker charges. Theorem~\ref{allbits} and majority decoding now give at most \(2q\) violated equations. Hence \(q\ge(1/4-\eps/2)m\).
+
+\newpage
+The limiting ratio for tours is
+\[
+                1+\frac{1}{4(96+r+1/2)} .
+\]
+This equals \(403/402\) for \(r=4\) and \(411/410\) for \(r=6\). For specified endpoints, closing any Hamiltonian path adds at most two. Conversely, remove the two designated endpoints from a cyclic order by shortcutting, break the remaining cycle and attach the endpoints at the two ends at cost at most four. The additive terms do not affect the limiting ratio.
+\end{proof}
+
+\begin{corollary}\label{beta}
+For \(1/2<\beta\le1\), suppose that distinct vertices satisfy
+\[
+                   d(i,j)\le\beta\bigl(d(i,l)+d(l,j)\bigr).
+\]
+For every fixed factor below \(1+(2\beta-1)/402\) and at least one, approximation is NP-hard. If each vertex has at most three neighbors at the smaller distance, the denominator can be replaced by \(410\) in the two-distance construction.
+\end{corollary}
+\begin{proof}
+As in \cite{lsz}, replace two by \(2\beta\) and keep unit lengths. Every tour now costs \(V+(2\beta-1)q\) and the required inequalities hold. For arbitrary real \(\beta\) choose a rational \(\beta'\le\beta\) close enough to retain the strict gap.
+\end{proof}
+
+\hdr{Comparison}
+Liu, Spalding-Jamieson and Zheng \cite[Theorem 1.1]{lsz} give \(2639/2634\) for \((1,2)\)-TSP. The gap above one in Theorem~\ref{twothm} is \(1/402\), compared with \(5/2634\) there. The distinction from the graphic argument matters. A tour in a graph metric expands to a connected even walk. An arbitrary distance-two jump can instead leave two separate degree deficits. The all-assignment inequality allows us to charge both deficits without repairing paths inside the template.
+
+\hdr{Further checks}
+The file \texttt{verify\_more.py} checks both star inequalities on all \(2^{13}\) local labellings, recomputes the two coefficient tables in Section~\ref{all}, enumerates the path covers of the two graphs in Figure 3 and checks 912 checker profiles after doubled rails are removed. The proofs of the graph inequalities still rely on the first-moment estimates for unbounded \(k\).
+
+\newpage
+\input{compressed}
+
+\newpage
+\appendix
+\section{Integer certificate for the two intervals}\label{cert}
+We provide the finite calculation for Lemma~\ref{ratio}. Let \(w_{ed a}\) be the coefficient of \(x^e v^d z^a\) in \eqref{enum}. With each sum below over the nonzero coefficients, form
+\begin{align*}
+ P_1(x)&=\sum w_{ed a}\,10^{10+d-a} x^{e+2a-2d},&
+ F_1(x)&=10^{20}(1+x^2)^{19}-P_1(x)^2,\\
+ P_2(x)&=\sum w_{ed a}\,17^{10-a} x^{e+11-4d},&
+ F_2(x)&=17^{17}x^{10}(1+x^2)^{19}-P_2(x)^2 .
+\end{align*}
+These are polynomials. In row one \(P_1=10^{10}W\). In row two \(P_2=17^{10}x^{11}W\). Thus the desired signs are \(F_i>0\) on the respective intervals with \(x>0\). For row one take \((D,\alpha,\beta)=(56,0,1)\) and for row two take \((58,1,2)\). Put
+\[
+ G(u)=(2+2u)^D F\left(\frac{\alpha+\beta u}{2+2u}\right).
+\]
+The coefficient table below can be reproduced with the following finite sums. Write \(p_i=[x^i]P,\ f_i=[x^i]F\), and let \(t_i\) be the coefficient of the positive term in the expression defining \(F\). Use zero outside the coefficient range, and \(0^0=1\). Then
+\[
+ f_i=t_i-\sum_{j=0}^i p_j p_{i-j},\qquad
+ [u^r]G=\sum_{i=0}^D f_i2^{D-i}\sum_{j=0}^i
+ \binom ij\alpha^{i-j}\beta^j\binom{D-i}{r-j}.
+\]
+\begin{center}
+\begin{tabular}{crrrrl}
+\toprule
+Row & \(\deg P\) & \(\deg F\) & Zero indices & Positive indices & Minimum positive coefficient\\
+\midrule
+1 &28&56&\(0,1\)&\(2,\ldots,56\)&\(2630102182384369664\cdot10^{19}\)\\
+2 &29&58&none&\(0,\ldots,58\)&\(>3\cdot10^{36}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In row one the minimum occurs at index two, and
+\((p_0,p_1,p_2)=10^9(10,0,22)\). In row two it occurs at index zero and equals
+\(3079445181755069265994117167535618111\). For clarity, the whole sign check after computing \(f_i\) takes the following form.
+\begin{quote}\small\ttfamily
+Set G[0..D] to zero.\\
+For i from 0 to D, for j from 0 to i, for l from 0 to D-i,\\
+\hspace*{1em}add \(f_i\,2^{D-i}\binom ij\alpha^{i-j}\beta^j\binom{D-i}{l}\) to G[j+l].\\
+Check the zero prefix and take the minimum of the rest.
+\end{quote}
+For \(u\ge0\) this gives strict positivity except at zero in the first row. The right endpoint is covered by the strictly positive leading coefficient of \(G\), which is \(2^D F(\beta/2)\). This proves both interval signs by integer arithmetic. The file \texttt{verify.py} supplies both coefficient lists for \(P\) in its output.
+
+\newpage
+\begin{thebibliography}{10}
+\setlength{\itemsep}{4pt}\small
+\bibitem{bk} P. Berman and M. Karpinski, \emph{Efficient amplifiers and bounded degree optimization}, \href{https://eccc.weizmann.ac.il/report/2001/053/}{ECCC TR01-053}, 2001.
+\bibitem{occ} M. Chleb\'ik and J. Chleb\'ikov\'a, \emph{Approximation hardness for small occurrence instances of NP-hard problems}, \href{https://eccc.weizmann.ac.il/report/2002/073/download/}{ECCC TR02-073}, 2002, Section 2, Theorems 1--3.
+\bibitem{cc} M. Chleb\'ik and J. Chleb\'ikov\'a, \emph{Weighted amplifiers and inapproximability results for Travelling Salesman problem}, \href{https://doi.org/10.1007/s10878-020-00659-0}{J. Combin. Optim. \textbf{43} (2022), 1368--1390}, online 2020.
+\bibitem{has} J. H\aa stad, \emph{Some optimal inapproximability results}, J. ACM \textbf{48} (2001), 798--859.
+\bibitem{kls} M. Karpinski, M. Lampis and R. Schmied, \emph{New inapproximability bounds for TSP}, J. Comput. System Sci. \textbf{81} (2015), 1665--1677. \href{https://arxiv.org/abs/1303.6437}{arXiv:1303.6437}.
+\bibitem{lam} M. Lampis, \emph{Improved inapproximability for TSP}, Theory Comput. \textbf{10} (2014), 217--236. \href{https://arxiv.org/abs/1206.2497}{arXiv:1206.2497}.
+\bibitem{lav} A. Lavergne, \emph{Improved inapproximability bounds for metric, graphic, and asymmetric TSP via stratified weighted amplifiers and machine-checked certificates}, manuscript, November 25, 2026. \href{https://doi.org/10.5281/zenodo.24550847}{Zenodo 24550847} and \href{https://github.com/latentspacetime/tsp-inapproximability}{GitHub repository}.
+\bibitem{nrt} A. Nagda, P. Raghavan and A. Thakurta, \emph{Reinforced generation of combinatorial structures: Hardness of approximation}, \href{https://arxiv.org/abs/2509.18057v7}{arXiv:2509.18057v7}, 2026, Section 4 and Appendix D.
+\bibitem{lsz} P. Liu, J. Spalding-Jamieson and D. W. Zheng, \emph{Improved approximation and hardness bounds for \(\beta\)-TSP}, \href{https://arxiv.org/abs/2611.09421}{arXiv:2611.09421}, 2026.
+\end{thebibliography}
+\end{document}

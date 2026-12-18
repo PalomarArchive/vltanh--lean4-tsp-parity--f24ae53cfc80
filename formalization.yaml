@@ -1,0 +1,35 @@
+project:
+  name: Uniform decay for parity blocks in TSP inapproximability
+  description: >-
+    The weighted enumerators of a ten-vertex parity tree and a star of triples
+    satisfy a uniform quadratic deficit on four rational intervals. The bounds
+    hold for every power and include the endpoint one. In two further results,
+    explicit envelopes for four- and six-port blocks contract jointly in
+    the proportions 7 to 2 and 46 to 13. Each selected theorem
+    is unconditional. The entry covers the polynomial inequalities. The
+    profile lists are generated inside Lean. The probabilistic graph
+    construction and complexity reduction are outside its scope.
+  authors:
+    - The-Anh Vu-Le
+  responsible_maintainers:
+    - name: The-Anh Vu-Le
+      github: vltanh
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, cs.DS, cs.CC]
+sources:
+  - type: original-proof
+    relationship: other
+    title: Quadratic margins and joint decay of parity block enumerators
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        OpenAI Codex (GPT-6) developed the mathematical arguments, generated
+        Python certificates and Lean definitions and proofs, and iterated
+        using compiler and verifier feedback. The selected result uses
+        kernel reduction for finite comparisons.
+review:
+  status: unchecked
+repository:
+  role: substantive-development
