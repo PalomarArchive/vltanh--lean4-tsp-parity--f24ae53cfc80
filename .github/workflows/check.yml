@@ -1,0 +1,30 @@
+name: Lean and exact certificates
+on:
+  push:
+    branches: [main, research/parity-graphs]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce the two exact enumerations
+        run: |
+          set -eo pipefail
+          cd scripts
+          python3 -I verify.py | diff -u verification.txt -
+          python3 -I verify_more.py | diff -u verification_more.txt -
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the proofs
+        run: |
+          lake build
+          lake env lean Audit.lean

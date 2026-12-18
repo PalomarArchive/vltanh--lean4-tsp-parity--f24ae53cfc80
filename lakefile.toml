@@ -1,0 +1,6 @@
+name = "tsp"
+version = "0.1.0"
+defaultTargets = ["TSP"]
+
+[[lean_lib]]
+name = "TSP"
