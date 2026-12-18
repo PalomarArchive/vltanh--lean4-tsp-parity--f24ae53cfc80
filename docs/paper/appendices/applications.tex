@@ -31,13 +31,56 @@ For these metrics we use the star's minority inequality for arbitrary
 labelings. Each mixed checker consumes a degree deficit, and a failed
 row consumes a deficit at a row vertex or on its stem.
 
+\subsection*{Routing the occurrences}
+To avoid a hub of unbounded degree, pair identical
+copies of each signed row and join each pair by a stem. We need a
+placement of the literal rails that leaves few pieces to connect.
+
+Use the balancing of Appendix~\ref{app:network} with even repetition
+count. Here \(m\) counts the balanced rows, and each variable has
+\(K\) slots of each sign, so \(2Kn=3m\). Fix a signed variable graph
+as in Appendix~\ref{app:network}. An assignment selects one sign per
+variable. Consider a nonempty set of variable vertices and stems
+that contains both or neither end of each selected internal rail.
+Call it a \emph{piece} if each row sees an even number of incidences
+from the set, counting stem ends and selected ports.
+
+\begin{lemma}\label{lem:routing}
+Suppose each sign admits at most \(K/B\) disjoint closed sets
+per variable. For integers \(B,g\ge1\), put \(B_g=4\cdot5^{2g}\).
+We can place the occurrences without changing any signed literal
+so that, for every assignment, any disjoint family of pieces has size
+at most
+\[
+             S=n\lfloor K/B\rfloor+2nB_g+\lfloor 2m/g\rfloor .
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:routing}]\leavevmode\phantomsection\label{proof:lem:routing}
+For each sign, pair ports within each component of its internal
+rails. This is possible since each vertex has two incidences of that
+sign and each internal edge contributes twice. Regard each port pair
+as an edge between its rows. With the stems, this gives degree four.
+
+Start with the stems fixed. While a variable and sign have more than
+\(B_g\) free slots, fix a pair at distance greater than \(2g\),
+swapping free slots of that class as needed. Indeed, a ball of radius
+\(2g\) contains at most \(5^{2g}\) rows. Mark the remaining free slots.
+In a nonempty even subgraph of fixed edges, remove the last edge
+fixed. Its endpoints still have a path between them by parity across
+cuts. This path has length greater than \(2g\).
+
+A piece with no row incidence contains a closed set in some variable.
+For every other piece, the selected ports it contains occur in pairs,
+so its incidences form a nonempty even subgraph on rows. At most
+\(2nB_g\) such subgraphs use a mark. Each remaining one uses more than \(2g\)
+incidences, and there are only \(4m\) incidences in all.
+\end{proof}
+
 \Needspace{9\baselineskip}
 \begin{proof}[Proof of Proposition~\ref{prop:restricted}]\leavevmode\phantomsection\label{proof:prop:restricted}
-We verify the hypotheses of Proposition~\ref{prop:transfer}.
-Here \(m\) counts the balanced rows. Use the balancing of
-Appendix~\ref{app:network} with an even repetition count and pair
-identical copies. Each variable has \(K\) slots of each sign,
-\(2Kn=3m\). Choose \(K\) an arbitrarily large multiple of \(4D_0\)
+To apply Proposition~\ref{prop:transfer}, choose \(K\) an arbitrarily
+large multiple of \(4D_0\)
 and \(2842\), where \(D_0\) is the source occurrence count.
 Use Proposition~\ref{prop:matching} with \(K/2842\) groups per bank for
 graphic metrics, and Lemma~\ref{lem:star} with \(K\)
@@ -45,27 +88,6 @@ stars per bank for two distances. Thus \(J/m=27921/2842\) or \(12\),
 respectively. The graphic constructions can equally use
 stars with \(J/m=12\), or the tree of Appendix~\ref{app:tree} with
 \(J/m=10\) when \(3\mid K\).
-
-\subsection*{Routing the occurrences}
-Join all ports of one variable graph to a temporary vertex. Alternate
-signs on an Euler circuit. Its length is twice the original vertex
-count plus \(K\), hence even. Removing the temporary vertex leaves two
-incidences of each sign at every vertex and \(K\) ports of each sign.
-Each sign forms paths pairing ports and cycles. Contracting the blocks
-on a cycle leaves a nonempty set of matching edges of even degree at
-each group. Hence disjoint cycles number at most \(K/B\) per variable.
-
-Form a multigraph on rows, starting with the duplicate matching.
-For each variable and polarity, pair its slots and assign each pair to
-the ends of a sign path. These pairs are the remaining edges, giving
-\(2m\) edges altogether and degree four. Fix \(g\ge3\). Within each
-class, take a remaining slot and seek a partner at current distance
-greater than \(g\), allowing infinity. If none exists, pair the rest
-arbitrarily and mark these edges. A radius-\(g\) ball contains at most
-\(1+4\sum_{i<g}3^i\) rows and each has three slots, so at most
-\(2nB_g\) edges are marked, where \(B_g=3(1+4\sum_{i<g}3^i)\).
-An unmarked cycle of length at most \(g\) contradicts the distance
-test for its last inserted edge.
 
 \subsection*{Assignment costs}
 Use unit rails carrying the selected sign of each variable.
@@ -124,17 +146,10 @@ edge and five per stem. This adds
 \(8J+2m+2u\) half-units. The clique and subcubic models
 therefore have \(\lambda=6,26\), respectively.
 
-At most \(u\) components meet failed rows. Checker-only components
-follow disjoint sign cycles. Every other component traces a nonempty
-even subgraph of the row multigraph. Each satisfied local piece has
-an even positive number of external incidences, counting stems.
-These subgraphs are edge-disjoint. Extract one cycle from each.
-Those using a mark number at most \(2nB_g\), and the others have
-total length at most \(2m\) and individual length greater than \(g\).
-Hence the trace can use
-\[
-                S\le nK/B+2nB_g+2m/g .
-\]
+At most \(u\) components meet failed rows. Each other component
+gives a piece in Lemma~\ref{lem:routing}. Indeed, a checker stays
+connected, and each path in a satisfied row has two external ends.
+Thus at most \(S\) such components need joining.
 Within each component of the full graph, double optional edges along
 a spanning tree of the pieces. Each costs at most four half-units to
 double. There are at most \(n\) full components by connectivity of

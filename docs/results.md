@@ -59,7 +59,7 @@ The labeling cost omits connectivity. For the metric construction, all equations
 
 With $M$ balanced rows, $J=18614kn$ checker pairs and $5684kn=3M$, multiply costs by $1421$. The baseline is $95131M$, joining costs at most $3M$, and projection loses at most $125894M$. With $r$ links per path, the promised costs are bounded above by $(95131r+2845)M$ and below by $(96552r-128736)M$ respectively. The distance table uses the same cap as for stars. The [metric theorem](../TSP/Parity/BoardMetric.lean) fixes the graph and signs before the instance, bounds the cities and roads, and gives the threshold test.
 
-The [restricted metrics](paper/appendices/applications.tex) require their own realizations. The [transfer theorem](../TSP/Mixed.lean) assumes their assignment and readout maps, component bounds and cost inequalities. [Local covers](../TSP/Gadgets.lean), [decoding](../TSP/Decode.lean), [cost arithmetic](../TSP/Budget.lean) and [affine rescaling](../TSP/Rescale.lean) supply parts of this proof. The NP-hardness of regular XOR and polynomial running time in a machine model are external.
+For the [restricted metrics](paper/appendices/applications.tex), the [routing lemma](../TSP/Parity/PartCount.lean) places occurrences of the same polarity so that a single bound controls disjoint pieces for every assignment. The [transfer theorem](../TSP/Mixed.lean) assumes their assignment and readout maps, component bounds and cost inequalities. [Local covers](../TSP/Gadgets.lean), [decoding](../TSP/Decode.lean), [cost arithmetic](../TSP/Budget.lean) and [affine rescaling](../TSP/Rescale.lean) supply parts of this proof. The NP-hardness of regular XOR and polynomial running time in a machine model are external.
 
 ## Checks and comparison with the paper
 

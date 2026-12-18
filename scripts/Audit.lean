@@ -78,17 +78,24 @@ import all TSP.Parity.Mixture
 import all TSP.Parity.Mode
 import all TSP.Parity.Moment
 import all TSP.Parity.Network
+import all TSP.Parity.PartCount
+import all TSP.Parity.Parts
 import all TSP.Parity.Path
 import all TSP.Parity.Payment
 import all TSP.Parity.Poly
 import all TSP.Parity.PortGraph
+import all TSP.Parity.PortPairs
 import all TSP.Parity.Product
 import all TSP.Parity.Projection
 import all TSP.Parity.Rate
 import all TSP.Parity.Readback
 import all TSP.Parity.RealIntervals
 import all TSP.Parity.Reduction
+import all TSP.Parity.Routed
+import all TSP.Parity.RoutedXor
 import all TSP.Parity.Routes
+import all TSP.Parity.Routing
+import all TSP.Parity.RoutingGreedy
 import all TSP.Parity.Shortcut
 import all TSP.Parity.Signing
 import all TSP.Parity.SingleBank
@@ -153,6 +160,7 @@ meta def paperResults : List (String × Name) :=
    ("Terminal distances", ``Board.paths),
    ("Mixed metric reduction", ``Dense.Tree.reduction),
    ("Labeling gap", ``Dense.Bill.reduction),
+   ("Routing", ``Routing.placement),
    ("Transfer", ``TSP.Mixed.transfer),
    ("Real intervals", ``TSP.Rates.realUniformDecay),
    ("Individual blocks", ``TSP.Rates.uniformDecay)]
