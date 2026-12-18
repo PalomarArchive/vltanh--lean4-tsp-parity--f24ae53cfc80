@@ -17,4 +17,4 @@ public import TSP.Balance
 public import TSP.Rescale
 public import TSP.Assembly
 
-public import TSP.Compressed
+public import TSP.Profiles

@@ -152,65 +152,47 @@ open TSP.Hom TSP.Block
 
 abbrev Profile := Nat × Nat × List (Nat × Nat)
 
-def shapes4 : List Profile := [
-  (0, 1, [(0, 0)]),
-  (1, 8, [(1, 1)]),
-  (2, 4, [(1, 0), (2, 2), (3, 4)]),
-  (2, 24, [(2, 2)]),
-  (3, 24, [(2, 1), (3, 3)]),
-  (3, 32, [(3, 3)]),
-  (4, 6, [(1, 2), (2, 4)]),
-  (4, 48, [(3, 2), (4, 4)]),
-  (4, 16, [(4, 4)]),
-  (5, 24, [(2, 3)]),
-  (5, 32, [(3, 1), (4, 3)]),
-  (6, 4, [(1, 4)]),
-  (6, 24, [(2, 2), (3, 4)]),
-  (7, 8, [(1, 3)]),
-  (8, 1, [(0, 4)])]
+/-- All ordered words of length n over the given alphabet. -/
+def words (alphabet : List Nat) (n : Nat) : List (List Nat) :=
+  Nat.rec (motive := fun _ => List (List Nat)) [[]]
+    (fun _ rest => alphabet.flatMap fun i => rest.map (i :: ·)) n
 
-def shapes6 : List Profile := [
-  (0, 1, [(0, 0)]),
-  (1, 12, [(1, 1)]),
-  (2, 6, [(1, 0), (2, 2), (5, 6)]),
-  (2, 60, [(2, 2)]),
-  (3, 60, [(2, 1), (3, 3)]),
-  (3, 160, [(3, 3)]),
-  (4, 6, [(1, 2), (4, 6)]),
-  (4, 9, [(2, 2), (3, 4), (4, 6)]),
-  (4, 216, [(3, 2), (4, 4)]),
-  (4, 24, [(3, 2), (6, 6)]),
-  (4, 240, [(4, 4)]),
-  (5, 48, [(2, 3)]),
-  (5, 72, [(3, 3), (4, 5)]),
-  (5, 144, [(4, 3)]),
-  (5, 336, [(4, 3), (5, 5)]),
-  (5, 192, [(5, 5)]),
-  (6, 20, [(2, 4), (3, 6)]),
-  (6, 72, [(3, 2), (4, 4), (5, 6)]),
-  (6, 144, [(3, 4)]),
-  (6, 144, [(4, 4)]),
-  (6, 288, [(5, 4)]),
-  (6, 192, [(5, 4), (6, 6)]),
-  (6, 64, [(6, 6)]),
-  (7, 48, [(2, 3), (3, 5)]),
-  (7, 72, [(3, 5)]),
-  (7, 288, [(4, 3), (5, 5)]),
-  (7, 192, [(4, 5)]),
-  (7, 192, [(5, 1), (6, 5)]),
-  (8, 6, [(1, 4), (2, 6)]),
-  (8, 9, [(2, 6)]),
-  (8, 144, [(3, 4)]),
-  (8, 96, [(3, 4), (4, 6)]),
-  (8, 144, [(4, 2), (5, 4), (6, 6)]),
-  (8, 96, [(4, 2), (5, 6)]),
-  (9, 60, [(2, 5)]),
-  (9, 160, [(3, 3), (4, 5)]),
-  (10, 6, [(1, 6)]),
-  (10, 36, [(2, 4)]),
-  (10, 24, [(2, 4), (3, 6)]),
-  (11, 12, [(1, 5)]),
-  (12, 1, [(0, 6)])]
+abbrev MD := Nat × Nat
+
+/-- Keep the Pareto frontier in increasing mixed count. Compare d-m
+    by moving the subtracted terms across the inequality. -/
+def dominates (a b : MD) : Bool :=
+  a.1 ≤ b.1 && b.2 + a.1 ≤ a.2 + b.1
+
+def push (xs : List MD) (a : MD) : List MD :=
+  if xs.any (fun b => dominates b a) then xs
+  else
+    let ys := xs.filter (fun b => !dominates a b)
+    (ys.filter (fun b => b.1 < a.1)) ++ [a] ++ (ys.filter (fun b => a.1 < b.1))
+
+/-- For a hub of valence four use all four arm bits. At a hub with
+    three arms the parity of its triple forces the central edge. -/
+def assignment (h : Nat) (cs es : List Nat) : MD :=
+  let mixed (k : Nat) := if k = 1 ∨ k = 2 then 1 else 0
+  let hubs := if h = 4 then (if es.sum = 2 then 1 else 0)
+              else mixed (es.take 3).sum + mixed (es.drop 3).sum
+  let totals := List.zipWith Nat.add cs es
+  (hubs + (totals.map mixed).sum, (totals.map (fun n => n%2)).sum)
+
+def oneProfile (h : Nat) (cs : List Nat) : Profile :=
+  let masks := (words [0,1] h).filter (fun es => es.sum % 2 == 0)
+  let front := masks.foldl (fun fs es => push fs (assignment h cs es)) []
+  (cs.sum, 2^(cs.filter (· == 1)).length, front)
+
+/-- Stable insertion, consolidating multiplicities. -/
+def collect (ps : List Profile) (a : Profile) : List Profile :=
+  let same (b : Profile) := a.1 == b.1 && a.2.2 == b.2.2
+  if ps.any same then ps.map (fun b =>
+    if same b then (b.1, b.2.1+a.2.1, b.2.2) else b)
+  else ps ++ [a]
+
+def enumerate (h : Nat) : List Profile :=
+  (words [0,1,2] h).foldl (fun ps cs => collect ps (oneProfile h cs)) []
 
 structure Row where
   lo : Nat
@@ -251,8 +233,8 @@ def upper (h : Nat) (r : Row) (f : Profile) : Poly :=
     (List.replicate (n+1) 0)
   scale f.2.1 (mul (mul (powP even (2*h-u)) (powP odd u)) best)
 
-def top (h : Nat) (r : Row) : Poly :=
-  (if h = 4 then shapes4 else shapes6).foldr
+def actualTop (h : Nat) (r : Row) : Poly :=
+  (enumerate h).foldr
     (fun f p => plus (upper h r f) p) (List.replicate (10*h+1) 0)
 
 def base (h : Nat) (r : Row) : Poly :=
@@ -260,9 +242,9 @@ def base (h : Nat) (r : Row) : Poly :=
   let c := (r.c*r.a)^(2*h+nodes h)/r.c^(h/2)
   tr r (mul (mono (4*h) e c) (binomial (3*h)))
 
-def rate (r : Row) (x y : Nat) : Prop :=
+def actualRate (r : Row) (x y : Nat) : Prop :=
   ∀ n : Nat, 0 < n →
-    (ev x y (top 4 r) ^ 7 * ev x y (top 6 r) ^ 2)^n <
+    (ev x y (actualTop 4 r) ^ 7 * ev x y (actualTop 6 r) ^ 2)^n <
     (ev x y (base 4 r) ^ 7 * ev x y (base 6 r) ^ 2)^n
 
 end TSP.Mix
@@ -273,7 +255,7 @@ open TSP.Mix
 /-- Each of the three transformed envelopes gives strict decay for every
     positive power of the seven-to-two product, including the last endpoint. -/
 theorem mixture (x y : Nat) (hy : 0 < y) :
-    rate first x y ∧ rate middle x y ∧ rate last x y := by
+    actualRate first x y ∧ actualRate middle x y ∧ actualRate last x y := by
   sorry
 
 end TSP.Rates

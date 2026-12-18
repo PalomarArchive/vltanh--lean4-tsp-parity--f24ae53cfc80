@@ -7,7 +7,7 @@ project:
     explicit envelopes for four- and six-port blocks contract jointly in
     the proportion seven to two over three intervals. Each selected theorem
     is unconditional. The entry covers the polynomial inequalities. The
-    combinatorial derivation of the profile lists, probabilistic graph
+    profile lists are generated inside Lean. The probabilistic graph
     construction and complexity reduction are outside its scope.
   authors:
     - The-Anh Vu-Le

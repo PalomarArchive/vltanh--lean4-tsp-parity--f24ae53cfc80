@@ -1,6 +1,6 @@
 module
 
-public import TSP.Compressed
+public import TSP.Profiles
 public import TSP.Quantitative
 
 @[expose] public section
@@ -48,13 +48,36 @@ theorem uniformDecay (u v : Nat) (hv : 0 < v) :
 
 end TSP.Rates
 
+namespace TSP.Mix
+open TSP.Hom TSP.Block
+
+def actualTop (h : Nat) (r : Row) : Poly :=
+  (enumerate h).foldr
+    (fun f p => plus (upper h r f) p) (List.replicate (10*h+1) 0)
+
+def actualRate (r : Row) (x y : Nat) : Prop :=
+  ∀ n : Nat, 0 < n →
+    (ev x y (actualTop 4 r) ^ 7 * ev x y (actualTop 6 r) ^ 2)^n <
+    (ev x y (base 4 r) ^ 7 * ev x y (base 6 r) ^ 2)^n
+
+end TSP.Mix
+
 namespace TSP.Rates
 open TSP.Mix
 
 /-- Each of the three transformed envelopes gives strict decay for every
     positive power of the seven-to-two product, including the last endpoint. -/
 theorem mixture (x y : Nat) (hy : 0 < y) :
-    rate first x y ∧ rate middle x y ∧ rate last x y := by
+    actualRate first x y ∧ actualRate middle x y ∧ actualRate last x y := by
+  have h4 (r : Row) : actualTop 4 r = top 4 r := by
+    unfold actualTop
+    rw [allFour]
+    rfl
+  have h6 (r : Row) : actualTop 6 r = top 6 r := by
+    unfold actualTop
+    rw [allSix]
+    rfl
+  simp only [actualRate, h4, h6]
   exact compressedDecay x y hy
 
 end TSP.Rates
