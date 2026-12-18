@@ -1,4 +1,5 @@
 module
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Data.Fintype.Perm
 public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -71,9 +72,8 @@ def atPort (a : Label k) (q : Port k) : Bool := (a q.1).port q.2
 def Coherent (π : Pairing k) (a : Label k) := agrees π (a true).stub (a false).stub
 structure Template (k : ℕ) where
   (π : Pairing k) (signs : Label k) (slots : Equiv.Perm (Port k))
-  common : Coherent π signs
-  balanced : ∀ b, Balanced (signs b)
-  polarity : ∀ q, atPort signs (slots q) = q.1
+  (common : Coherent π signs) (balanced : ∀ b, Balanced (signs b))
+  (polarity : ∀ q, atPort signs (slots q) = q.1)
 def lit (F : Formula m n k) (v : Fin n → Bool) (p : Fin m × I) : Bool := decide (v (F p).1 = (F p).2.1)
 def bad (t : Triple) : ℕ := if count3 t % 2 = 0 then 1 else 0
 def score (z : Fin m × I → Bool) := ∑ i, bad (fun j => z (i,j))
@@ -122,27 +122,20 @@ section
 variable {L k m n : ℕ}
 /-- The parity is constant along a chain. Two missing links would isolate an interior city. -/
 structure Chain (L : ℕ) where
-  mult : Fin L → ℕ
-  bit : ℕ
-  small : bit ≤ 1
-  same : ∀ i, mult i % 2 = bit
-  gap : ∀ i j, mult i = 0 → mult j = 0 → i = j
+  (mult : Fin L → ℕ) (bit : ℕ) (small : bit ≤ 1)
+  (same : ∀ i, mult i % 2 = bit) (gap : ∀ i j, mult i = 0 → mult j = 0 → i = j)
 def Whole (p : Chain L) := ∀ i, 0 < p.mult i
 def lengthPaid (p : Chain L) := ∑ i, p.mult i
 structure Flow (n m k L : ℕ) where
-  bits : Fin n → Label k
-  extra : Fin n → Link k → ℕ
-  check : Fin n → V k → Bool → Chain L
-  arm : Fin m × I → Chain L
-  stem : Fin m → Chain L
+  (bits : Fin n → Label k) (extra : Fin n → Link k → ℕ)
+  (check : Fin n → V k → Bool → Chain L) (arm : Fin m × I → Chain L) (stem : Fin m → Chain L)
 def EvenFlow (T : Template k) (F : Formula m n k) (w : Flow n m k L) :=
   (∀ x, Coherent T.π (w.bits x)) ∧ (∀ x v b, ((w.check x v true).bit + (w.check x v false).bit +
      loadAt T (w.bits x) v b) % 2 = 0) ∧ (∀ p, (w.arm p).bit = (singles T F w.bits p).toNat) ∧
   (∀ i, (w.stem i).bit = (∑ j, (w.arm (i,j)).bit) % 2)
 structure Cut (n m k : ℕ) where
-  node : Fin n → V k → Bool → Bool
-  literal : Fin m × I → Bool
-  center : Fin m → Bool
+  (node : Fin n → V k → Bool → Bool) (literal : Fin m × I → Bool)
+  (center : Fin m → Bool)
 def polarityAt (T : Template k) : Link k → Bool
   | .inl (b,i) => (T.signs b).port i
   | .inr (.inl (b,i,j)) => (T.signs b).spoke i j
@@ -212,8 +205,7 @@ theorem patterns : ∀ (b x y z w : Bool) (j : I),
   exact ⟨rfl,by cases b <;> cases x <;> cases y <;> cases w <;> first | rfl | contradiction⟩
 def wire (A : XOR m n D) (t : ℕ) (p : Fin (4*t*m) × I) :
     Fin n × Port (2*(t*D)) :=
-  let q := locate m t p.1
-  let x := A.occ (q.1,p.2)
+  let q := locate m t p.1; let x := A.occ (q.1,p.2)
   (x.1,pattern (A.rhs q.1) q.2.2.1 q.2.2.2 p.2,
     locateSlot D t (x.2,q.2.1,leftOver q.2.2.1 q.2.2.2 p.2))
 theorem wire_injective (A : XOR m n D) (t : ℕ) : Function.Injective (wire A t) := by
@@ -314,10 +306,7 @@ def offers (n m k l : ℕ) := rounds m (l+1) * (Fintype.card (City n m k l))^2 *
     (1+2*Fintype.card (Road n m k l))
 /-- Costs and dimensions refer to the integer metric computed by the distance table. -/
 def MetricGap (l t : ℕ) (T : Template (2*(t*D))) := ∀ {m n : ℕ} (A : XOR m n D),
-  let r := l+1
-  let M := 4*t*m
-  let k := 2*(t*D)
-  let d := output T (balanceXOR A t) l
+  let r := l+1; let M := 4*t*m; let k := 2*(t*D); let d := output T (balanceXOR A t) l
   let root := hubCity n M k l
   Metric d ∧ Fintype.card (City n M k l) = 1 + 28*r*M ∧ 2*Fintype.card (Road n M k l) = (51+56*r)*M ∧
   offers n M k l ≤ (82*r+6)*(1+28*r)^2*(52+56*r)*(M+1)^4 ∧ ((∃ x, r * errors A x ≤ m) →
@@ -325,10 +314,7 @@ def MetricGap (l t : ℕ) (T : Template (2*(t*D))) := ∀ {m n : ℕ} (A : XOR m
   ((∀ x, r*m ≤ 2*r*errors A x + 2*m) →
     ∀ order, Tour root order → 81*r*M ≤ fare d root order root + 108*M)
 def Decides (p q l t : ℕ) (T : Template (2*(t*D))) := ∀ {m n : ℕ}, 0 < m → ∀ A : XOR m n D,
-  let r := l+1
-  let M := 4*t*m
-  let k := 2*(t*D)
-  let d := output T (balanceXOR A t) l
+  let r := l+1; let M := 4*t*m; let k := 2*(t*D); let d := output T (balanceXOR A t) l
   let root := hubCity n M k l
   ∀ order, Tour root order → (∀ u, Tour root u → q * fare d root order root ≤ p * fare d root u root) →
     ((∃ x, r*errors A x ≤ m) → q * fare d root order root ≤ p * ((80*r+8)*M)) ∧
@@ -442,10 +428,8 @@ def join (z u v w : Branch) : Branch :=
   ⟨plus (mul z.zero (t u.zero v.zero w.zero)) (mul z.one two),
    plus (mul z.zero (t u.one v.one w.one)) (mul z.one one)⟩
 def tree (port z : Branch) : Poly :=
-  let leaf := join z stub stub stub
-  let outer := join z leaf leaf port
-  let bridge := join z outer stub stub
-  let middle := join z bridge leaf port
+  let leaf := join z stub stub stub; let outer := join z leaf leaf port
+  let bridge := join z outer stub stub; let middle := join z bridge leaf port
   plus (mul bridge.zero middle.zero) (mul bridge.one middle.one)
 def lowTree := tree ⟨[0,0,1],[10,0,0]⟩ ⟨[10,0,0],[0,0,1]⟩
 def highTree := tree ⟨[0,0,0,0,1],[1,0,0,0,0]⟩ ⟨[17],[1]⟩
@@ -523,10 +507,8 @@ def nodes (h : Nat) := h + (if h = 4 then 1 else 2)
 def shift (h : Nat) (r : Row) := if r.lo = 0 then 0 else r.k*h
 def remove (r : Row) := if r.lo = 0 then 3 else 0
 def upper (h : Nat) (r : Row) (f : Profile) : Poly :=
-  let u := f.1
-  let cut := remove r
-  let n0 := r.k-r.i+2
-  let n1 := 3-cut
+  let u := f.1; let cut := remove r
+  let n0 := r.k-r.i+2; let n1 := 3-cut
   let n := 10*h - n0*(2*h-u) - n1*u
   let z := r.c*r.a
   let even := tr r (plus (mono n0 0 z) (mono n0 n0 (3*r.num)))
@@ -667,7 +649,7 @@ variable {k h M m n a D : ℕ} {π : Pairing k}
 abbrev Port (k : ℕ) := Bool × (Σ i : Index k, Fin (arms i.2))
 structure Label (π : Pairing k) where
   (bank : Bool → Bank k) (mask : Bool → Masks k)
-  valid : agrees π (bank true) (bank false)
+  (valid : agrees π (bank true) (bank false))
 def totals (s : Block.Bits h) (e : List ℕ) := List.zipWith Nat.add (Block.counts s) e
 def bit (s : Block.Bits h) (e : List ℕ) (j : Fin h) := decide ((totals s e).getD j.val 0 % 2 = 1)
 def read (w : Label π) (u : Port k) := bit (unpack k (w.bank u.1) u.2.1) (w.mask u.1 u.2.1).val u.2.2
@@ -688,8 +670,7 @@ def constant (π : Pairing k) (b : Bool) : Label π where
 /-- This gap prices mixed vertices and failed rows, before connecting the pieces. -/
 def Gap (p q r t : ℕ) (π : Pairing k) (A : Star.XOR m n D)
     (W : Star.Port (2*(t*D)) ≃ Port k) : Prop :=
-  let F := Star.balanceXOR A t
-  let M := 4*t*m
+  let F := Star.balanceXOR A t; let M := 4*t*m
   let C (w : Fin n → Label π) := cost F W w
   (∀ d, C (fun x => constant π (d x)) = base k n M + 2*(4*t*Star.errors A d)) ∧
   (∀ w, base k n M + 2*(4*t*Star.errors A (fun x => majority (w x))) ≤ C w) ∧
@@ -752,12 +733,9 @@ def Model.base (r : Model) (d : Density) := match r with
   | .star => 6*d.A + 8*d.H
   | .clique => 14*d.A + 12*d.H
   | .cubic => 16*d.A + 16*d.H
-def Model.lift (r : Model) (J m : Nat) := match r with
-  | .clique => 8*J + 2*m
-  | _ => 0
+def Model.lift (r : Model) (J m : Nat) := match r with | .clique => 8*J + 2*m | _ => 0
 structure Row (r : Model) where
-  e : Equation
-  edges : Nat
+  (e : Equation) (edges : Nat)
   degree : match r with
     | .star => 6 ≤ edges + e.h + 2 * e.a
     | .clique => 6 + e.s % 2 ≤ 2 * edges + e.h + 2 * e.a
@@ -768,13 +746,11 @@ def Row.charge {r : Model} (z : Row r) : Nat :=
   | .clique => 2*z.edges + z.e.h + 3*z.e.s + 4*z.e.a
   | .cubic => 2*z.edges + z.e.h + 4*z.e.a + (if z.e.s = 1 then 5 else 8)
 structure Ledger (r : Model) (w : Wiring X) (Y : Type) (d : Density := .tree) where
-  groups : X → List Y
-  (checkCost mix : Y → Nat)
-  localCost : ∀ c, r.checkBase + 2 * mix c ≤ checkCost c
-  amp : ∀ x ∈ w.vars, minority (w.ports x) ≤ total mix (groups x)
-  count : d.H * (w.vars.flatMap groups).length = d.A * w.eqs.length
-  rows : List (Row r)
-  active : rows.map (fun z => z.e.h) = w.eqs.map (Clause.active Lit.before)
+  (groups : X → List Y)
+  (checkCost mix : Y → Nat) (localCost : ∀ c, r.checkBase + 2 * mix c ≤ checkCost c)
+  (amp : ∀ x ∈ w.vars, minority (w.ports x) ≤ total mix (groups x))
+  (count : d.H * (w.vars.flatMap groups).length = d.A * w.eqs.length) (rows : List (Row r))
+  (active : rows.map (fun z => z.e.h) = w.eqs.map (Clause.active Lit.before))
 def Ledger.bill {r : Model} {w : Wiring X} {d : Density} (l : Ledger r w Y d) :=
   total l.checkCost (w.vars.flatMap l.groups) + total Row.charge l.rows +
     r.lift (w.vars.flatMap l.groups).length w.eqs.length
@@ -788,9 +764,8 @@ def Family.base (f : Family) (d : Density) := match f with
   | .twoSubcubic => 410*d.H
 structure Metric where
   (n : Nat) (size : 3 ≤ n) (d : Fin n → Fin n → Nat)
-  diag : ∀ i j, d i j = 0 ↔ i = j
-  symm : ∀ i j, d i j = d j i
-  triangle : ∀ i j k, d i k ≤ d i j + d j k
+  (diag : ∀ i j, d i j = 0 ↔ i = j) (symm : ∀ i j, d i j = d j i)
+  (triangle : ∀ i j k, d i k ≤ d i j + d j k)
 namespace Metric
 def graphic (g : Metric) : Prop := ∀ i j, i ≠ j → ∃ z, g.d i z = 1 ∧ g.d i j = 1 + g.d z j
 def maxUnitDegree (g : Metric) (k : Nat) : Prop :=
@@ -808,16 +783,14 @@ def along (g : Metric) (finish : Option (Fin g.n)) :
   | i, j :: js => g.d i j + along g finish j js
 end Metric
 structure Target (kind : Family) (path : Bool) where
-  g : Metric
-  ok : g.fits kind
-  ends : Option (Fin g.n × Fin g.n)
-  mode : ends.isSome = path
-  distinct : ∀ s t, ends = some (s,t) → s ≠ t
+  (g : Metric) (ok : g.fits kind)
+  (ends : Option (Fin g.n × Fin g.n)) (mode : ends.isSome = path)
+  (distinct : ∀ s t, ends = some (s,t) → s ≠ t)
 variable {kind : Family} {path : Bool}
 structure Tour (t : Target kind path) where
-  order : List (Fin t.g.n)
-  visits : order.Perm (List.finRange t.g.n)
-  respects : ∀ i j, t.ends = some (i,j) → order.head? = some i ∧ order.getLast? = some j
+  (order : List (Fin t.g.n))
+  (visits : order.Perm (List.finRange t.g.n))
+  (respects : ∀ i j, t.ends = some (i,j) → order.head? = some i ∧ order.getLast? = some j)
 def Tour.cost {t : Target kind path} (walk : Tour t) : Nat :=
   match walk.order with
   | [] => 0
@@ -839,32 +812,22 @@ inductive Evidence (w : Wiring X) (D charge : Nat) (d : Density := .tree) : Prop
       (deficit : dc + de + ds ≤ 2*j) (base : D*w.eqs.length = d.H*(4*v))
       (paid : 4*(v+j) ≤ charge)
 structure Readout (s : Source X) (D : Nat) (d : Density := .tree) where
-  w : Wiring X
-  size : w.eqs.length = s.m
-  same : ∀ σ, w.violations σ = s.unsat σ
-  charge : Nat
-  paid : Evidence w D charge d
+  (w : Wiring X)
+  (size : w.eqs.length = s.m) (same : ∀ σ, w.violations σ = s.unsat σ) (charge : Nat)
+  (paid : Evidence w D charge d)
 structure Encode.Trace (f : Family) (m u : Nat) (d : Density := .tree) where
   (pieces short marked : Nat)
-  longs : List Nat
-  g : Nat
-  long : ∀ l ∈ longs, g ≤ l
-  capacity : longs.sum ≤ 2*m
-  parts : pieces ≤ (if f = .two ∨ f = .twoSubcubic then 7 else 1)*u + short + marked + longs.length
+  (longs : List Nat) (g : Nat) (long : ∀ l ∈ longs, g ≤ l) (capacity : longs.sum ≤ 2*m)
+  (parts : pieces ≤ (if f = .two ∨ f = .twoSubcubic then 7 else 1)*u + short + marked + longs.length)
   raw : Nat
   localBound : d.H * raw ≤ f.base d*m + d.H * (match f with
     | .metric => 2 | .graphic => 6 | .subcubic => 26 | _ => 0) * u
-  joined : Nat
-  bridgeLoss : Nat
+  (joined bridgeLoss : Nat)
   connect : joined ≤ raw + 4*pieces + bridgeLoss
 /-- The maps and budgets of the conditional transfer theorem. -/
 structure Realization (s : Source X) (f : Family) (path : Bool) (k : Nat) (d : Density := .tree) where
-  target : Target f path
-  (rate units : Nat)
-  rate_pos : 0 < rate
-  units_pos : 0 < units
-  route : (X → Bool) → Tour target
-  trace : ∀ σ, Encode.Trace f s.m (s.unsat σ) d
+  (target : Target f path) (rate units : Nat) (rate_pos : 0 < rate) (units_pos : 0 < units)
+  (route : (X → Bool) → Tour target) (trace : ∀ σ, Encode.Trace f s.m (s.unsat σ) d)
   smallComponents : ∀ σ,
     k * (rate * (4*((trace σ).short + (trace σ).marked + (trace σ).longs.length)
       + (trace σ).bridgeLoss)) ≤ rate*s.m
@@ -919,14 +882,56 @@ theorem frameworkBound (s : Fin n → ℕ) (b : ℕ) (hp : 8 ≤ p)
     let δ := (48 + 20 * (b : ℝ)) / p
     3 * p ≤ 2 * (p + ∑ i, s i) + 48 + 20 * b ∧
       3/2 ≤ a + δ/2 ∧ 1 + 1/(18*a+8) ≤ 36/35 + δ/100 := by sorry
+structure PortGraph (V : Type) [Fintype V] where
+  (edges : V → V → ℕ) (ports : V → ℕ)
+  (symm : ∀ x y, edges x y = edges y x) (loopless : ∀ x, edges x x = 0)
+  (degree : ∀ x, ports x + (∑ y, edges x y) = 4)
+
+namespace PortGraph
+variable {V : Type} [Fintype V] (G : PortGraph V)
+
+def count := ∑ v, G.ports v
+
+def Good : Prop := ∀ (t : V → V → ℕ) (l : V → ℕ), (∀ x y, t x y = t y x) →
+    (∀ x y, t x y ≤ G.edges x y) → (∀ x, l x ≤ G.ports x) →
+    let w := fun x => l x + ∑ y, t x y
+    (∀ x, Even (w x)) →
+      min (∑ x, l x) (G.count - ∑ x, l x) ≤ #{x | w x = 2}
+
+def simple (S : Finset V) : SimpleGraph S where
+  Adj x y := 0 < G.edges x y
+  symm := ⟨fun x y h => (G.symm x y) ▸ h⟩
+  loopless := ⟨fun x => by simp [G.loopless]⟩
+
+def Cyclic (S : Finset V) : Prop := (∃ x ∈ S, ∃ y ∈ S, 2 ≤ G.edges x y) ∨
+    ∃ x : S, ∃ c : (G.simple S).Walk x x, c.IsCycle
+
+def PackingBound (b : ℕ) : Prop := ∀ Q : Finset (Finset V), (∀ R ∈ Q, G.Cyclic R) →
+    (Q : Set (Finset V)).PairwiseDisjoint id → Q.card ≤ b
+end PortGraph
 end TSP.Parity
+namespace TSP.Parity.PortGraph
+open Filter Topology
+theorem graphBound {V : Type} [Fintype V] (G : PortGraph V) (b : ℕ)
+    (hp : 8 ≤ G.count) (good : G.Good) (bound : G.PackingBound b) :
+    let a := (Fintype.card V : ℝ) / G.count
+    let δ := (48 + 20 * (b : ℝ)) / G.count
+    3 * G.count ≤ 2 * Fintype.card V + 48 + 20 * b ∧
+      3/2 ≤ a + δ/2 ∧ 1 + 1/(18*a+8) ≤ 36/35 + δ/100 := by sorry
+theorem graphCeiling {V : ℕ → Type} [∀ j, Fintype (V j)] (G : ∀ j, PortGraph (V j))
+    (B : ℕ → ℕ) (good : ∀ j, (G j).Good) (bound : ∀ j, (G j).PackingBound (B j))
+    (large : Tendsto (fun j => (G j).count) atTop atTop)
+    (thin : Tendsto (fun j => (B j : ℝ) / (G j).count) atTop (𝓝 0)) :
+    let a := fun j => (Fintype.card (V j) : ℝ) / (G j).count
+    (∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop, 3/2 - ε ≤ a j) ∧
+      limsup (fun j => 1 + 1 / (18 * a j + 8)) atTop ≤ 36/35 := by sorry
+end TSP.Parity.PortGraph
 
 /-! ## The mixed tree reduction to integer metrics -/
 namespace Board
 open Journey
 variable {V E P : Type} {k n m l D : ℕ}
-structure Shape (V E P : Type) where
-  (left right : E → V) (port : P → V) (load : (E ⊕ P → ℕ) → V → ℕ)
+structure Shape (V E P : Type) where (left right : E → V) (port : P → V) (load : (E ⊕ P → ℕ) → V → ℕ)
 variable {G : Shape V E P}
 def Balanced (G : Shape V E P) (s : E ⊕ P → Bool) :=
   ∀ (b : Bool) v, G.load (fun e => (s e == b).toNat) v = 2
@@ -973,9 +978,7 @@ def Separates {X : Type} (p q H U : ℕ) (yes no : Prop) (visit : X → Prop) (p
     (yes → q*(H*pay o) ≤ p*U) ∧ (no → p*U < q*(H*pay o))
 variable [Fintype V] [Fintype E] [Fintype P] [DecidableEq V] [DecidableEq E] [DecidableEq P]
 def Output (p q H A B l t : ℕ) (T : Signed G (2*(t*D))) (I : Star.XOR m n D) :=
-  let r := l+1
-  let M := 4*t*m
-  let U := (A*r+B)*M
+  let r := l+1; let M := 4*t*m; let U := (A*r+B)*M
   let yes := ∃ d, r*Star.errors I d ≤ m
   let no := ∀ d, r*m ≤ 2*r*Star.errors I d + 2*m
   let d := matrix (graph T (Star.balanceXOR I t) l) (Star.rounds M r)
@@ -984,8 +987,7 @@ def Output (p q H A B l t : ℕ) (T : Signed G (2*(t*D))) (I : Star.XOR m n D) :
   Fintype.card (City n M l V) ≤ 1+28*r*M ∧ 2*Fintype.card (Road n M l V E P) ≤ (51+56*r)*M ∧
   Separates p q H U yes no (Tour x) (fun o => fare d x o x) ∧
   Separates p q H U yes no (Path (some x) none) (fun o => fare (terminal d x) (some x) o none)
-def Reduction (p q H A B : ℕ) : Prop :=
-  ∃ l : ℕ, 4 < l+1 ∧ ∀ D : ℕ, 0 < D → ∀ N : ℕ, ∃ t : ℕ, N < t ∧
+def Reduction (p q H A B : ℕ) : Prop := ∃ l : ℕ, 4 < l+1 ∧ ∀ D : ℕ, 0 < D → ∀ N : ℕ, ∃ t : ℕ, N < t ∧
     ∃ (V E P : Type) (_ : Fintype V) (_ : Fintype E) (_ : Fintype P)
       (_ : DecidableEq V) (_ : DecidableEq E) (_ : DecidableEq P)
       (G : Shape V E P) (T : Signed G (2*(t*D))),
@@ -994,6 +996,5 @@ end Board
 namespace Dense.Tree
 theorem mixedTours (p q : ℕ) (_hp : q ≤ p) (_hq : 0 < q) (ratio : 95131*p < 96552*q) :
     Board.Reduction p q 1421 95131 2845 := by sorry
-theorem ratio68 : Board.Reduction 68 67 1421 95131 2845 := by
-  sorry
+theorem ratio68 : Board.Reduction 68 67 1421 95131 2845 := by sorry
 end Dense.Tree

@@ -43,6 +43,7 @@ The Challenge states the bounds independently of the proof library. The Solution
 | `TSP.Barrier.strictBounds`, `TSP.Barrier.commonCeiling` | At $x=79/80$ the common-weight test forces the metric threshold below $16443/16201$. |
 | `TSP.Rates.uniformDecay`, `TSP.Rates.realUniformDecay` | Homogeneous polynomial comparisons for a single tree and a star at integer and real coordinates. |
 | `TSP.Rates.mixture`, `TSP.Rates.weightedMixture` | Integer polynomial inequalities for the smaller mixtures. |
+| `TSP.Parity.PortGraph.graphBound`, `TSP.Parity.PortGraph.graphCeiling` | The minority inequality and sublinear vertex-disjoint cycle packing force asymptotic density at least $3/2$ and a factor at most $36/35$. |
 | `TSP.Parity.frameworkBound` | For $P$ ports, $V$ vertices and disjoint collision packing bounded by $b$, the incidence conditions imply $3P \le 2V+48+20b$. |
 | `TSP.Mixed.decision`, `TSP.Mixed.ratios` | Given a realization, a cost test transfers the promise to metric, graphic and two-distance instances at the corresponding ratios. |
 
@@ -60,7 +61,7 @@ Each balanced row uses three occurrences. If $a=V/P$, the consistency cost is $9
 | Three-port trees | $10/3$ | $69/68\approx1.014706$ | 1.4706% |
 | Mixed trees with $(u,w)=(499,141)$ | $9307/2842$ | $96552/95131\approx1.014937$ | 1.4937% |
 
-The common-weight test requires $24u<85w$. A gap above $1.5\%$ would require $u>12w$. Other choices of graph face a [structural bound](docs/paper/sections/barrier.tex). A port with only small neighboring components either forces a cycle or gives an even labeling that violates the minority inequality. Counting the components needed to serve the ports yields $a\ge 3/2-o(1)$ when every family of vertex-disjoint cycles has size $o(P)$.
+The common-weight test requires $24u<85w$. A gap above $1.5\%$ would require $u>12w$. Other choices of graph face a [structural bound](docs/paper/sections/barrier.tex). A port touching only small parts either forces a cycle or gives an even labeling that violates the minority inequality. Counting the edges joining the parts to the ports yields $a\ge 3/2-o(1)$ when every family of vertex-disjoint cycles has size $o(P)$.
 
 | Stage | Lean |
 | --- | --- |

@@ -260,3 +260,23 @@ theorem mixedTours (p q : ℕ) (_hp : q ≤ p) (_hq : 0 < q) (ratio : 95131*p < 
 theorem ratio68 : Board.Reduction 68 67 1421 95131 2845 := by
   exact mixedTours 68 67 (by decide) (by decide) (by decide)
 end Dense.Tree
+
+namespace TSP.Parity.PortGraph
+open Filter Topology
+theorem graphBound {V : Type} [Fintype V] (G : PortGraph V) (b : ℕ)
+    (hp : 8 ≤ G.count) (good : G.Good) (bound : G.PackingBound b) :
+    let a := (Fintype.card V : ℝ) / G.count
+    let δ := (48 + 20 * (b : ℝ)) / G.count
+    3 * G.count ≤ 2 * Fintype.card V + 48 + 20 * b ∧
+      3/2 ≤ a + δ/2 ∧ 1 + 1/(18*a+8) ≤ 36/35 + δ/100 := by
+  exact finite_bound G b hp good bound
+
+theorem graphCeiling {V : ℕ → Type} [∀ j, Fintype (V j)] (G : ∀ j, PortGraph (V j))
+    (B : ℕ → ℕ) (good : ∀ j, (G j).Good) (bound : ∀ j, (G j).PackingBound (B j))
+    (large : Tendsto (fun j => (G j).count) atTop atTop)
+    (thin : Tendsto (fun j => (B j : ℝ) / (G j).count) atTop (𝓝 0)) :
+    let a := fun j => (Fintype.card (V j) : ℝ) / (G j).count
+    (∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop, 3/2 - ε ≤ a j) ∧
+      limsup (fun j => 1 + 1 / (18 * a j + 8)) atTop ≤ 36/35 := by
+  exact graph_limit G B good bound large thin
+end TSP.Parity.PortGraph

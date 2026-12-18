@@ -4,35 +4,39 @@
 Write \(P\ge8\) for the number of ports. They lie at distinct vertices.
 Indeed, setting just two ports at one vertex to one would give an even
 labeling with one mixed vertex and minority two. Call their vertices
-\emph{port vertices}. Delete them and index the remaining connected
-components by \(i\). A component of size \(s_i\) has at most \(2s_i+2\)
-edges to port vertices, since at least \(s_i-1\) edges are internal.
+\emph{port vertices}. Delete them. From the vertices left, take a
+largest nonempty set of \(s\) vertices spanning at least \(s-1\)
+edges, and repeat until none remain. A singleton always qualifies.
+No edge joins different parts, since its later endpoint could have
+enlarged the earlier part. Thus part \(i\) of size \(s_i\) sends at
+most \(4s_i-2(s_i-1)=2s_i+2\) edges to port vertices.
 
 The following incidence data suffice. Let \(e_{xy}=e_{yx}\) count
 direct edges between port vertices and \(f_{xi}\) edges from \(x\)
-to component \(i\). Thus
+to part \(i\). Thus
 \[
    \sum_y e_{xy}+\sum_i f_{xi}=3,\qquad
    c_i:=\sum_x f_{xi}\le 2s_i+2,\qquad V=P+\sum_i s_i .
 \]
-Test the minority inequality only on even labelings that give each
-component a single bit, including all its incident edges. The direct
-edges and the ports can take individual bits.
+Give each part a bit, assigning it to every internal and incident
+edge. Choose bits freely on direct edges and ports. This labels the
+whole graph and makes every vertex without a port monochromatic.
+Thus we need only test evenness and count mixed vertices at ports.
 
 Let \(N(x)=\{i:f_{xi}>0\}\). A \emph{collision} is a pair \(x\ne y\)
 such that
 \[
                 e_{xy}+\sum_{i\in N(x)} f_{yi}\ge2.
 \]
-Its support consists of \(x,y\) and the components in \(N(x)\).
-The support contains a cycle. In fact \(x\) and those components form
-a connected subgraph, and \(y\) sends at least two edges into it.
-A family of collisions with disjoint supports therefore gives a
-family of vertex-disjoint cycles of the same size.
+Its support consists of \(x,y\) and the parts in \(N(x)\).
+If these parts have \(s\) vertices in total, they contribute at
+least \(s-|N(x)|\) internal edges. Vertex \(x\) sends at least
+\(|N(x)|\) edges to the parts, and \(y\) contributes at least two
+more to the support. With at least \(s+2\) edges on \(s+2\) vertices,
+the support contains a cycle, possibly a parallel pair.
 
-We prove a finite version of Theorem~\ref{thm:density} for these
-incidence data. Suppose the restricted minority inequality holds and every family of collisions
-with disjoint supports has size at most \(b\).
+Let \(b\) bound the number of vertex-disjoint cycles. It therefore
+bounds the size of every family of collisions with disjoint supports.
 Put \(a=V/P\) and \(\delta=(48+20b)/P\). Then
 \[
    3P\le 2V+48+20b,\qquad
@@ -41,14 +45,14 @@ Put \(a=V/P\) and \(\delta=(48+20b)/P\). Then
 \]
 
 \begin{proof}[Proof of Theorem~\ref{thm:density}]\leavevmode\phantomsection\label{proof:thm:density}
-Call a component \(i\) large if \(8c_i>P\).
+Call a part \(i\) large if \(8c_i>P\).
 Each port vertex has three ordinary edge incidences, so the total
-\(\sum_i c_i\) is at most \(3P\). Hence at most \(24\) components are large.
+\(\sum_i c_i\) is at most \(3P\). Hence at most \(24\) parts are large.
 
 Fix \(x\) with no large neighbor. Write
 \(h_y=e_{xy}+\sum_{i\in N(x)} f_{yi}\).
 We claim \(h_y\ge2\) for some \(y\ne x\). Otherwise give bit one to
-the direct edges at \(x\), to the components in \(N(x)\), and to the
+the direct edges at \(x\), to the parts in \(N(x)\), and to the
 port at \(x\). Give port \(y\ne x\) the bit \(h_y\), and set all
 remaining bits to zero. Vertex \(x\) sees four ones and each other
 port vertex sees \(2h_y\). All vertices without ports are monochromatic.
@@ -62,13 +66,13 @@ Thus the minority is \(d\), but just \(d-1\) vertices are mixed.
 
 Take a maximum family of collisions with disjoint supports. Let \(H\)
 consist of their port endpoints, so \(|H|\le2b\). Mark every large
-component and every component incident to \(H\). The set \(K\) of
-marked components has size at most \(24+3|H|\).
+part and every part incident to \(H\). The set \(K\) of
+marked parts has size at most \(24+3|H|\).
 
 Every port vertex \(x\) outside \(H\) and its direct neighbors meets
-a marked component. Otherwise the claim gives a collision \((x,y)\).
-Since \(y\) is adjacent to \(x\) or to a component touching \(x\),
-it too lies outside \(H\). All the components touching \(x\) avoid
+a marked part. Otherwise the claim gives a collision \((x,y)\).
+Since \(y\) is adjacent to \(x\) or to a part touching \(x\),
+it too lies outside \(H\). All the parts touching \(x\) avoid
 the chosen supports, so we could add \((x,y)\), a contradiction.
 Counting the exceptional port vertices and the marked incidences gives
 \[

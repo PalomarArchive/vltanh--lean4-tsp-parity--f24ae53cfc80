@@ -51,8 +51,9 @@ Write \(J\) for the number of checker pairs.
 Use \(M\) balanced rows and \(r\ge1\) links per path. At each variable
 vertex let each sign occur twice, with equal numbers of ports of each
 sign per variable. Suppose every vertex has a path to a port. Put
-\(C_0=6J+8M\). If at most \(w\) disjoint sets per variable are closed
-under either fixed sign, each assignment \(a\) gives a connected
+\(C_0=6J+8M\). For each variable and each sign, suppose every family of
+disjoint sets closed under that sign has size at most \(w\).
+Then each assignment \(a\) gives a connected
 spanning even multiset of cost at most \(r(C_0+2u(a)+4nw)\).
 Under the minority inequality for even labelings, every connected
 spanning even multiset of cost \(c\) gives an assignment with

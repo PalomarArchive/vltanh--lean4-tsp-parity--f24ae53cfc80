@@ -280,6 +280,42 @@ theorem barrier (s : Fin n → ℕ) (b : ℕ) (hp : 8 ≤ p)
 
 open Filter Topology
 
+theorem limit_of_finite (P V B : ℕ → ℕ)
+    (finite : ∀ j, 8 ≤ P j →
+      let a := (V j : ℝ) / P j
+      let δ := (48 + 20 * (B j : ℝ)) / P j
+      3/2 ≤ a + δ/2 ∧ 1 + 1/(18*a+8) ≤ 36/35 + δ/100)
+    (large : Tendsto P atTop atTop)
+    (thin : Tendsto (fun j => (B j : ℝ) / P j) atTop (𝓝 0)) :
+    let a := fun j => (V j : ℝ) / P j
+    (∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop, 3/2 - ε ≤ a j) ∧
+      limsup (fun j => 1 + 1 / (18 * a j + 8)) atTop ≤ 36/35 := by
+  intro a
+  let δ := fun j => (48 + 20 * (B j : ℝ)) / P j
+  have grow : Tendsto (fun j => (P j : ℝ)) atTop atTop :=
+    tendsto_natCast_atTop_atTop.comp large
+  have vanish : Tendsto δ atTop (𝓝 0) := by
+    simpa only [δ, add_div, mul_div_assoc, mul_zero, add_zero] using
+      (grow.const_div_atTop 48).add (thin.const_mul 20)
+  have estimates : ∀ᶠ j in atTop,
+      3/2 ≤ a j + δ j/2 ∧ 1 + 1/(18*a j+8) ≤ 36/35 + δ j/100 := by
+    filter_upwards [large.eventually (eventually_ge_atTop 8)] with j hj
+    exact finite j hj
+  constructor
+  · intro ε hε
+    filter_upwards [estimates, vanish.eventually (gt_mem_nhds hε)] with j h hj
+    linarith [h.1, show δ j < ε from hj]
+  · have toCeiling : Tendsto (fun j => 36/35 + δ j/100) atTop (𝓝 (36/35)) := by
+      simpa using (tendsto_const_nhds (x := (36:ℝ)/35)).add (vanish.div_const 100)
+    have nn : ∀ᶠ j in atTop, 0 ≤ 1 + 1/(18 * a j + 8) := by
+      apply Eventually.of_forall
+      intro j
+      unfold a
+      positivity
+    exact (limsup_le_limsup (estimates.mono fun _ h => h.2)
+      (isBoundedUnder_of_eventually_ge nn).isCoboundedUnder_le
+      toCeiling.isBoundedUnder_le).trans_eq toCeiling.limsup_eq
+
 /-- The asymptotic conclusion of Theorem `thm:density`. -/
 theorem framework_limit (P N B : ℕ → ℕ)
     (E : ∀ j, Fin (P j) → Fin (P j) → ℕ)
@@ -295,32 +331,9 @@ theorem framework_limit (P N B : ℕ → ℕ)
     let a := fun j => ((P j + ∑ i, S j i : ℕ) : ℝ) / P j
     (∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop, 3/2 - ε ≤ a j) ∧
       limsup (fun j => 1 + 1 / (18 * a j + 8)) atTop ≤ 36/35 := by
-  intro a
-  let δ := fun j => (48 + 20 * (B j : ℝ)) / P j
-  have grow : Tendsto (fun j => (P j : ℝ)) atTop atTop :=
-    tendsto_natCast_atTop_atTop.comp large
-  have vanish : Tendsto δ atTop (𝓝 0) := by
-    simpa only [δ, add_div, mul_div_assoc, mul_zero, add_zero] using
-      (grow.const_div_atTop 48).add (thin.const_mul 20)
-  have estimates : ∀ᶠ j in atTop,
-      3/2 ≤ a j + δ j/2 ∧ 1 + 1/(18*a j+8) ≤ 36/35 + δ j/100 := by
-    filter_upwards [large.eventually (eventually_ge_atTop 8)] with j hj
-    exact (barrier (E j) (F j) (S j) (B j) hj (sym j) (row j) (capacity j)
-      (good j) (pack j)).2
-  constructor
-  · intro ε hε
-    filter_upwards [estimates, vanish.eventually (gt_mem_nhds hε)] with j h hj
-    linarith [h.1, show δ j < ε from hj]
-  · have toCeiling : Tendsto (fun j => 36/35 + δ j/100) atTop (𝓝 (36/35)) := by
-      simpa using (tendsto_const_nhds (x := (36:ℝ)/35)).add (vanish.div_const 100)
-    have nn : ∀ᶠ j in atTop, 0 ≤ 1 + 1/(18 * a j + 8) := by
-      apply Eventually.of_forall
-      intro j
-      unfold a
-      positivity
-    exact (limsup_le_limsup (estimates.mono fun _ h => h.2)
-      (isBoundedUnder_of_eventually_ge nn).isCoboundedUnder_le
-      toCeiling.isBoundedUnder_le).trans_eq toCeiling.limsup_eq
+  apply limit_of_finite P (fun j => P j + ∑ i, S j i) B _ large thin
+  exact fun j hj => (barrier (E j) (F j) (S j) (B j) hj (sym j) (row j) (capacity j)
+    (good j) (pack j)).2
 
 /-- The density required for a metric gap above one and a half percent. -/
 theorem gap_iff_density (a : ℝ) (ha : 0 ≤ a) :

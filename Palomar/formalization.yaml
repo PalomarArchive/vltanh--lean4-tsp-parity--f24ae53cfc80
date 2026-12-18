@@ -41,7 +41,7 @@ status:
     The star and mixed reductions give explicit integer distance tables,
     size bounds, tour and path gaps, and comparison tests. The mixed
     proof includes signing, packing, connection and decoding. The density
-    bound uses incidence tables for the contracted graph. The restricted
+    bound starts from the loopless variable graph. The restricted
     transfer assumes assignment and order maps and their cost bounds.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -66,9 +66,8 @@ automation:
 
 fidelity:
   divergences: >-
-    The restricted realizations, the matching specialization to the
-    three-port tree and the graph interpretation of contracted incidence
-    tables are on paper. Lean starts from the regular XOR promise.
+    The restricted realizations and the matching specialization to the
+    three-port tree are on paper. Lean starts from the regular XOR promise.
     The source hardness theorem and machine complexity are external.
 review:
   status: agent-reviewed
@@ -134,6 +133,16 @@ alignment:
       module: Palomar.Solution
       status: proved
       note: Finite density and factor bounds from the minority inequality and disjoint collision packing.
+    - source: "thm:density"
+      lean: TSP.Parity.PortGraph.graphBound
+      module: Palomar.Solution
+      status: proved
+      note: Finite density and factor bounds from cycle packing in the variable graph.
+    - source: "thm:density"
+      lean: TSP.Parity.PortGraph.graphCeiling
+      module: Palomar.Solution
+      status: proved
+      note: Sublinear vertex-disjoint cycle packing forces asymptotic density at least 3/2 and factor at most 36/35.
     - source: "prop:matching"
       lean: Dense.mixedGraph
       module: Palomar.Solution

@@ -65,6 +65,10 @@ import all TSP.Parity.Existence
 import all TSP.Parity.Formula
 import all TSP.Parity.Gap
 import all TSP.Parity.Graph
+import all TSP.Parity.GraphCycles
+import all TSP.Parity.GraphLabels
+import all TSP.Parity.GraphLimit
+import all TSP.Parity.GraphTable
 import all TSP.Parity.Groups
 import all TSP.Parity.Incidence
 import all TSP.Parity.Islands
@@ -77,6 +81,7 @@ import all TSP.Parity.Network
 import all TSP.Parity.Path
 import all TSP.Parity.Payment
 import all TSP.Parity.Poly
+import all TSP.Parity.PortGraph
 import all TSP.Parity.Product
 import all TSP.Parity.Projection
 import all TSP.Parity.Rate
@@ -120,6 +125,8 @@ meta def paperResults : List (String × Name) :=
    ("Mixture", ``TSP.Rates.mixture),
    ("Weighted mixture", ``TSP.Rates.weightedMixture),
    ("Matching", ``Dense.graph),
+   ("Graph barrier", ``TSP.Parity.PortGraph.finite_bound),
+   ("Graph limit", ``TSP.Parity.PortGraph.graph_limit),
    ("Asymptotic ceiling", ``TSP.Parity.framework_limit),
    ("Framework bound", ``TSP.Parity.barrier),
    ("Ceiling", ``TSP.Barrier.ceiling),
@@ -150,6 +157,8 @@ meta def solutionResults : List Name :=
    ``TSP.Barrier.strictBounds,
    ``TSP.Barrier.commonCeiling,
    ``TSP.Parity.frameworkBound,
+   ``TSP.Parity.PortGraph.graphBound,
+   ``TSP.Parity.PortGraph.graphCeiling,
    ``Dense.mixedGraph,
    ``Dense.Block.profileIdentity,
    ``Dense.Tree.mixedTours,

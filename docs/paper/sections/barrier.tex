@@ -16,19 +16,19 @@ cycles is \(o(P)\). With \(a=V/P\),
 \end{theorem}
 
 \sketch{thm:density}
-Delete the vertices carrying ports. Give one such vertex \(x\) and
-the remaining components adjacent to it bit one. If every other port
-vertex sees at most one edge from this region, we can match its port
-bit to that edge. This makes the labeling even. The port at \(x\)
-contributes a one without a mixed vertex, so more than half the ports
-must be one. Hence \(x\) touches a large component.
+Remove the port vertices. Group the rest into parts with no edges
+between parts and at least \(s-1\) edges in each part of size \(s\).
+Fix a port vertex \(x\). Give bit one to its incidences and to all
+edges of the parts it touches. If every other port vertex sees at most
+one such edge, match its port bit to that edge and set the rest to zero.
+The labeling is even. The one at \(x\) costs no mixed vertex, so more
+than half the ports must be one. Thus \(x\) touches a large part.
 
 A repeated hit gives a cycle. Take a maximum family of such collisions
-with disjoint supports. Its components, those touching its port
-vertices, and the large components together cover all but \(o(P)\)
-ports. There are only \(o(P)\) such components. A connected
-component of \(s\) vertices has at most \(2s+2\) edges to ports.
-Summing gives \(P\le2(V-P)+o(P)\).
+with disjoint supports. The parts touching their port vertices and the
+large parts cover all but \(o(P)\) ports. There are \(o(P)\) such parts,
+each with at most \(2s+2\) edges to ports. Summing gives
+\(P\le2(V-P)+o(P)\).
 
 \consequence{The price of consistency}
 The baseline is at least \(35/2-o(1)\) per row. Whether any family

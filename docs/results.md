@@ -13,7 +13,7 @@ The [manuscript](paper/main.pdf) uses the same minority inequality in different 
 | Joint real decay | [TSP.Mix.decay](../TSP/Parity/Product.lean) | The [homogeneous substitution](../TSP/Parity/Bridge.lean) bounds each maximum by a coefficient envelope. A weighted linear inequality and the logarithm bound control the product. |
 | Integer mixtures | [TSP.Rates.mixture and weightedMixture](../Palomar/Solution.lean) | Compare integer homogeneous polynomials for the specified mixtures. The weighted arithmetic and geometric mean argument uses Euclidean descent. |
 | Matching the blocks | [Dense.graph](../TSP/Parity/Mixture.lean) | [Boundary maxima](../TSP/Parity/Boundary.lean) and joint decay bound compatible bad pairs. The binomial tail after twice the mode is geometric. Counting disjoint sets uses the same random bijection. |
-| Structural density bound | [TSP.Parity.barrier and framework_limit](../TSP/Parity/Density.lean) | A local even labeling forces a repeated hit or a large component. A maximum packing of collisions bounds the number of exceptional ports. Count the marked components and their incidences. |
+| Structural density bound | [PortGraph.finite_bound and graph_limit](../TSP/Parity/GraphLimit.lean) | [Partition the graph](../TSP/Parity/PortGraph.lean), [lift the labelings](../TSP/Parity/GraphLabels.lean) and [find cycles in collision supports](../TSP/Parity/GraphCycles.lean). Apply the [incidence bound](../TSP/Parity/Density.lean). |
 | Common-weight ceiling | [TSP.Barrier.ceiling](../TSP/Parity/BarrierWeights.lean) | Evaluate the first listed option at the fixed cut. A lower bound in logarithmic coordinates rules out the offending slopes. |
 | Mixed labeling gap | [Dense.Bill.reduction](../TSP/Parity/Bill.lean) | Use the mixed matching. Constant assignments preserve the balanced XOR cost, and majority rounding loses at most the mixed count. |
 | Mixed metric reduction | [Dense.Tree.reduction](../TSP/Parity/TreeMetric.lean) | [Sign the tree edges](../TSP/Parity/TreeSigning.lean), [identify even labelings](../TSP/Parity/TreeLabels.lean) and [pack disjoint regions](../TSP/Parity/TreePacking.lean). Apply the network bounds to get tours and duplicate the hub for paths. |
@@ -34,14 +34,14 @@ The interval parameterization uses a nonnegative first coordinate and positive s
 
 ## Limits of the metric factor
 
-The [density theorem](paper/sections/barrier.tex) concerns the metric cost $9a+4$ and a source gap of half a failure per row. Lean takes the direct-edge multiplicities, the port-to-component multiplicities and the component sizes as inputs. It assumes the degree and capacity inequalities, the minority bound on even labelings constant on each portless component, and a bound $b$ on collisions with disjoint supports. For $P$ ports and $V$ vertices, it proves
+The [density theorem](paper/sections/barrier.tex) concerns the metric cost $9a+4$ and a source gap of half a failure per row. Take a loopless multigraph with four incidences per vertex satisfying the minority inequality on even labelings. Let $b$ bound the number of vertex-disjoint cycles, counting a parallel pair as a cycle. For $P\ge 8$ ports and $V$ vertices, Lean proves
 
 $$
 3P \le 2V+48+20b, \qquad
 R(V/P) \le \frac{36}{35} + \frac{48+20b}{100P}.
 $$
 
-The paper derives the incidence data by deleting port vertices. Each collision support contains a cycle, so a sublinear bound on vertex-disjoint cycles gives $b=o(P)$. For any sequence of such tables with $P$ tending to infinity, Lean proves the eventual density estimate and the upper limit of $36/35$ on the factor. The bound leaves open whether a graph family can approach $V/P=3/2$. It does not extend directly to weighted cut amplifiers.
+Delete the port vertices and partition the rest into sets of size $s$ spanning at least $s-1$ edges with no edges between sets. Every collision support contains at least as many edges as vertices, so it contains a cycle. For any sequence with $P$ tending to infinity and $b=o(P)$, Lean proves the eventual density estimate and the upper limit of $36/35$ on the factor. The bound leaves open whether a graph family can approach $V/P=3/2$. It does not extend directly to weighted cut amplifiers.
 
 For the particular trees with common weights, the cut at $79/80$ gives a stricter ceiling. The difference between $16443/16201\approx1.01493735$ and $96552/95131\approx1.01493730$ is exactly $81/1541217331$.
 
