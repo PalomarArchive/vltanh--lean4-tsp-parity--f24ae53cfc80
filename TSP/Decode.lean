@@ -98,10 +98,10 @@ theorem clause_bound (σ : X → Bool) (e : Clause X) :
   by_cases h : e.a.before = e.a.after σ
   · by_cases j : e.b.before = e.b.after σ
     · by_cases k : e.c.before = e.c.after σ
-      · simp [h, j, k]
-      · simp only [if_neg k]; by_cases hv : ((e.a.after σ).toNat + (e.b.after σ).toNat + (e.c.after σ).toNat) % 2 = 0 <;> simp only [hv, if_true, if_false] <;> omega
-    · simp only [if_neg j]; by_cases hv : ((e.a.after σ).toNat + (e.b.after σ).toNat + (e.c.after σ).toNat) % 2 = 0 <;> simp only [hv, if_true, if_false] <;> omega
-  · simp only [if_neg h]; by_cases hv : ((e.a.after σ).toNat + (e.b.after σ).toNat + (e.c.after σ).toNat) % 2 = 0 <;> simp only [hv, if_true, if_false] <;> omega
+      · simp [h, j, k]; exact Nat.le_refl _
+      · simp only [ite_eq_right k]; by_cases hv : ((e.a.after σ).toNat + (e.b.after σ).toNat + (e.c.after σ).toNat) % 2 = 0 <;> simp only [hv, ite_true, ite_false] <;> omega
+    · simp only [ite_eq_right j]; by_cases hv : ((e.a.after σ).toNat + (e.b.after σ).toNat + (e.c.after σ).toNat) % 2 = 0 <;> simp only [hv, ite_true, ite_false] <;> omega
+  · simp only [ite_eq_right h]; by_cases hv : ((e.a.after σ).toNat + (e.b.after σ).toNat + (e.c.after σ).toNat) % 2 = 0 <;> simp only [hv, ite_true, ite_false] <;> omega
 
 /-- Occurrences are matched bijectively up to reordering. In particular,
     duplicate clauses cannot share a port without a copy in the port list. -/

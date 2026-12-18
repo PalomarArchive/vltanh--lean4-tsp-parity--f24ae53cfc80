@@ -61,7 +61,7 @@ theorem Trace.upper {f : Family} {m u : Nat} (z : Trace f m u) :
   have hh := z.localBound
   have := z.connect
   cases f <;> simp only [Family.D, reduceCtorEq, false_or, or_false, true_or,
-    if_true, if_false] at * <;> omega
+    ite_true, ite_false] at * <;> omega
 
 theorem Trace.long_cost {f : Family} {m u : Nat} (z : Trace f m u) :
     z.g*z.longs.length ≤ 2*m := long_bound z.longs _ _ z.long z.capacity

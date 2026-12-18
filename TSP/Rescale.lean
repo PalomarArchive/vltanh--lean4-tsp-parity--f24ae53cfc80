@@ -90,11 +90,11 @@ theorem tour_lower {t : Target kind path} (ref : Tour t) :
     | false =>
       have h : js ≠ [] := by intro h; rw [h, List.length_nil] at len; omega
       have hb := along_lower t.g i i js nd (List.nodup_cons.mp nd).1 (.inr h)
-      simp only [Bool.false_eq_true, if_false]
+      simp only [Bool.false_eq_true, ite_false]
       omega
     | true =>
       have hb := along_open t.g i js nd
-      simp only [if_true]
+      simp only [ite_true]
       omega
 
 theorem unscale (q r c d : Nat) (solve : Solver kind path)
