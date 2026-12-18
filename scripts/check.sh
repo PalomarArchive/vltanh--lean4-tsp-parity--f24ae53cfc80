@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 python3 -I scripts/verify.py | diff -u scripts/verification.txt -
 python3 -I scripts/verify_more.py | diff -u scripts/verification_more.txt -
 python3 -I scripts/make_intervals.py | diff -u TSP/Intervals.lean -
-if grep -Enw 'sorry|admit|axiom|native_decide|implemented_by' TSP.lean TSP/*.lean; then
+if grep -Enw 'sorry|admit|axiom|native_decide|implemented_by' Solution.lean TSP.lean TSP/*.lean; then
   echo "Review proof placeholders or external computations." >&2
   exit 1
 fi

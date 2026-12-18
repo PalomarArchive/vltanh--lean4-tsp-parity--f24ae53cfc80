@@ -1,6 +1,12 @@
 name = "tsp"
 version = "0.1.0"
-defaultTargets = ["TSP"]
+defaultTargets = ["TSP", "Solution"]
 
 [[lean_lib]]
 name = "TSP"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
