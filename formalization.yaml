@@ -3,9 +3,9 @@ project:
   description: >-
     The weighted enumerators of a ten-vertex parity tree and a star of triples
     satisfy a uniform quadratic deficit on four rational intervals. The bounds
-    hold for every power and include the endpoint one. In a second result,
+    hold for every power and include the endpoint one. In two further results,
     explicit envelopes for four- and six-port blocks contract jointly in
-    the proportion seven to two over three intervals. Each selected theorem
+    the proportions 7 to 2 and 46 to 13. Each selected theorem
     is unconditional. The entry covers the polynomial inequalities. The
     profile lists are generated inside Lean. The probabilistic graph
     construction and complexity reduction are outside its scope.

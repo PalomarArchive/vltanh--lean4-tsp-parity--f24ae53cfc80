@@ -44,3 +44,5 @@ public import Solution
 #print axioms TSP.onePercent
 #print axioms TSP.Mix.compressedDecay
 #print axioms TSP.Mix.allSix
+#print axioms TSP.Mix.sharper
+#print axioms TSP.Rates.weightedMixture

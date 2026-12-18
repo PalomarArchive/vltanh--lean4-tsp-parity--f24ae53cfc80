@@ -80,10 +80,11 @@ structure Row where
   i : Nat
   a : Nat
   k : Nat
+  num : Nat
 
-def first : Row := ⟨0,9,20,1,0,5,2⟩
-def middle : Row := ⟨9,12,20,6,2,2,3⟩
-def last : Row := ⟨3,5,5,15,4,1,4⟩
+def first : Row := ⟨0,9,20,1,0,5,2,1⟩
+def middle : Row := ⟨9,12,20,6,2,2,3,1⟩
+def last : Row := ⟨3,5,5,15,4,1,4,1⟩
 
 def tr (r : Row) (p : Poly) := change r.den r.den r.lo r.hi p
 def powP (p : Poly) (n : Nat) := Nat.rec (motive := fun _ => Poly) [1] (fun _ q => mul p q) n
@@ -99,13 +100,13 @@ def upper (h : Nat) (r : Row) (f : Profile) : Poly :=
   let n1 := 3-cut
   let n := 10*h - n0*(2*h-u) - n1*u
   let z := r.c*r.a
-  let even := tr r (plus (mono n0 0 z) (mono n0 n0 3))
-  let odd := tr r (plus (mono n1 n1 z) (mono n1 (r.k-r.i+1-cut) 3))
+  let even := tr r (plus (mono n0 0 z) (mono n0 n0 (3*r.num)))
+  let odd := tr r (plus (mono n1 n1 z) (mono n1 (r.k-r.i+1-cut) (3*r.num)))
   let option (md : Nat × Nat) :=
     let m := md.1
     let d := md.2
     let e := shift h r + cut*u + r.k*m - r.i*m - r.k*d
-    let c := r.c^(nodes h-m)*r.a^(nodes h+d-m)
+    let c := r.num^m*r.c^(nodes h-m)*r.a^(nodes h+d-m)
     tr r (mono n e c)
   let best := f.2.2.foldr (fun md prev => List.zipWith Nat.max (option md) prev)
     (List.replicate (n+1) 0)
@@ -117,7 +118,7 @@ def top (h : Nat) (r : Row) : Poly :=
 
 def base (h : Nat) (r : Row) : Poly :=
   let e := shift h r - r.i*(h/2)
-  let c := (r.c*r.a)^(2*h+nodes h)/r.c^(h/2)
+  let c := r.num^(h/2)*((r.c*r.a)^(2*h+nodes h)/r.c^(h/2))
   tr r (mul (mono (4*h) e c) (binomial (3*h)))
 
 def rate (r : Row) (x y : Nat) : Prop :=

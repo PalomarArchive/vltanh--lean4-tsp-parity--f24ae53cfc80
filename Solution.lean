@@ -1,6 +1,6 @@
 module
 
-public import TSP.Profiles
+public import TSP.Weighted
 public import TSP.Quantitative
 
 @[expose] public section
@@ -60,6 +60,11 @@ def actualRate (r : Row) (x y : Nat) : Prop :=
     (ev x y (actualTop 4 r) ^ 7 * ev x y (actualTop 6 r) ^ 2)^n <
     (ev x y (base 4 r) ^ 7 * ev x y (base 6 r) ^ 2)^n
 
+def sharpRate (r : Row) (x y : Nat) : Prop :=
+  ∀ n : Nat, 0 < n →
+    (ev x y (actualTop 4 r) ^ 46 * ev x y (actualTop 6 r) ^ 13)^n <
+    (ev x y (base 4 r) ^ 46 * ev x y (base 6 r) ^ 13)^n
+
 end TSP.Mix
 
 namespace TSP.Rates
@@ -79,5 +84,26 @@ theorem mixture (x y : Nat) (hy : 0 < y) :
     rfl
   simp only [actualRate, h4, h6]
   exact compressedDecay x y hy
+
+
+/-- A second mixture uses 46 four-port and 13 six-port blocks.
+    The upper range is split at the rational point 19/20. -/
+theorem weightedMixture (x y : Nat) (hy : 0 < y) :
+    sharpRate first x y ∧ sharpRate middle x y ∧
+    sharpRate penultimate x y ∧ sharpRate endpoint x y := by
+  have h4 (r : Row) : actualTop 4 r = top 4 r := by
+    unfold actualTop
+    rw [allFour]
+    rfl
+  have h6 (r : Row) : actualTop 6 r = top 6 r := by
+    unfold actualTop
+    rw [allSix]
+    rfl
+  simp only [sharpRate, h4, h6]
+  obtain ⟨a,b,c,d⟩ := sharper x y hy
+  exact ⟨fun _ hn => Nat.pow_lt_pow_left a (Nat.ne_of_gt hn),
+    fun _ hn => Nat.pow_lt_pow_left b (Nat.ne_of_gt hn),
+    fun _ hn => Nat.pow_lt_pow_left c (Nat.ne_of_gt hn),
+    fun _ hn => Nat.pow_lt_pow_left d (Nat.ne_of_gt hn)⟩
 
 end TSP.Rates
