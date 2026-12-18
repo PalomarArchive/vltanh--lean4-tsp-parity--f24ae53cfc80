@@ -26,3 +26,7 @@ import TSP
 #print axioms TSP.Encode.Trace.scaled
 #print axioms TSP.Encode.beta_cost
 #print axioms TSP.Amp.choose_of_decay
+#print axioms TSP.Cert.treeLowMargin
+#print axioms TSP.Cert.treeHighMargin
+#print axioms TSP.Cert.starLowMargin
+#print axioms TSP.Cert.starHighMargin

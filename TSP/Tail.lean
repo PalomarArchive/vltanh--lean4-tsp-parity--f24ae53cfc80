@@ -9,9 +9,9 @@ def series (a : Nat) : Nat → Nat
   | 0 => 0
   | t+1 => (a+1)*series a t + (t+1)*a^(t+1)
 
-def partial (f : Nat → Nat) : Nat → Nat
+def sumTo (f : Nat → Nat) : Nat → Nat
   | 0 => 0
-  | t+1 => partial f t + f (t+1)
+  | t+1 => sumTo f t + f (t+1)
 
 /-- Numerator identity for the truncated arithmetico-geometric series.
     The second summand is the exact omitted tail. -/
@@ -24,23 +24,23 @@ theorem series_identity (a t : Nat) :
         (a+1)*((a*(t+1)+a*a)*a^t) := by
       rw [Nat.pow_succ]
       simp only [Nat.mul_add, Nat.add_mul, Nat.one_mul, Nat.mul_one]
-      ac_rfl
+      simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
     rw [series, Nat.add_assoc, step, ← Nat.mul_add, ih, Nat.pow_succ (a+1)]
     ac_rfl
 
 theorem tail (N c a t : Nat) (f : Nat → Nat)
     (bound : ∀ j, 1 ≤ j → j ≤ t → (N * f j)*(a+1)^j ≤ c*(j*a^j)) :
-    N * partial f t ≤ c*(a*(a+1)) := by
-  have major : (N*partial f t)*(a+1)^t ≤ c*series a t := by
+    N * sumTo f t ≤ c*(a*(a+1)) := by
+  have major : (N*sumTo f t)*(a+1)^t ≤ c*series a t := by
     induction t with
-    | zero => simp [partial, series]
+    | zero => simp [sumTo, series]
     | succ t ih =>
       have h0 := ih (fun j hj ht => bound j hj (by omega))
       have h1 := bound (t+1) (by omega) (by omega)
       have hc := Nat.add_le_add (Nat.mul_le_mul_left (a+1) h0) h1
-      rw [partial, Nat.mul_add N, Nat.add_mul, series, Nat.mul_add c]
-      have he : N * partial f t * (a+1)^(t+1) =
-          (a+1)*(N * partial f t * (a+1)^t) := by rw [Nat.pow_succ]; ac_rfl
+      rw [sumTo, Nat.mul_add N, Nat.add_mul, series, Nat.mul_add c]
+      have he : N * sumTo f t * (a+1)^(t+1) =
+          (a+1)*(N * sumTo f t * (a+1)^t) := by rw [Nat.pow_succ]; ac_rfl
       rw [he, Nat.mul_left_comm c (a+1)]
       exact hc
   have h := Nat.le_trans major (Nat.mul_le_mul_left c
@@ -56,7 +56,7 @@ theorem choose_of_decay {Ω : Type} (pool : List Ω) (G : Ω → Graph) (allBits
     (failCost : ∀ ω ∈ pool, ¬ (G ω).good allBits → 1 ≤ bad ω)
     (shortCost : ∀ ω ∈ pool, ¬ allowed ω → 1 ≤ short ω)
     (N c a t : Nat) (classes : Nat → Nat)
-    (partition : total bad pool ≤ partial classes t)
+    (partition : total bad pool ≤ sumTo classes t)
     (bound : ∀ j, 1 ≤ j → j ≤ t → (N * classes j)*(a+1)^j ≤ c*(j*a^j))
     (room : c*(a*(a+1)) + N*total short pool < N*pool.length) :
     ∃ ω ∈ pool, allowed ω ∧ (G ω).good allBits := by
