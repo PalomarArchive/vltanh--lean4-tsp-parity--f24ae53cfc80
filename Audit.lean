@@ -11,3 +11,5 @@ import TSP
 #print axioms TSP.Block.highTreeExpansion
 #print axioms TSP.Block.lowStarExpansion
 #print axioms TSP.Block.highStarExpansion
+#print axioms TSP.Ledger.sound
+#print axioms TSP.jump_score
