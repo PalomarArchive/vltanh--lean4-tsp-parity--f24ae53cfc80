@@ -280,3 +280,18 @@ theorem graphCeiling {V : ℕ → Type} [∀ j, Fintype (V j)] (G : ∀ j, PortG
       limsup (fun j => 1 + 1 / (18 * a j + 8)) atTop ≤ 36/35 := by
   exact graph_limit G B good bound large thin
 end TSP.Parity.PortGraph
+
+namespace Weighted
+open Journey Board
+variable {X : Type} {N : ℕ} [Fintype X] [DecidableEq X] {p q H U : ℕ}
+  {yes no : Prop} {d : X → X → ℕ} {x : X}
+theorem degreeThree (e : X ≃ Fin N) (hd : Metric d)
+    (gap0 : Separates p q H U yes no (Tour x) (fun o => fare d x o x)) (y : X) (ne : x ≠ y) :
+    let L := scale p H N
+    let D := distance e L d
+    let V := L*U + H*extra N
+    Realizes (Adj e) D ∧
+    Separates p q H V yes no (Tour (x,x)) (fun o => fare D (x,x) o (x,x)) ∧
+    Separates p q H V yes no (Path (x,x) (x,y)) (fun o => fare D (x,x) o (x,y)) := by
+  exact preserve e hd gap0 y ne
+end Weighted

@@ -170,7 +170,50 @@ has \(1421c\ge(96552r-128736)M\). Since \(95131p+1\le96552q\),
 \]
 Thus comparing \(1421qc\) with \(p(95131r+2845)M\) decides the
 promise. Lemma~\ref{lem:path} gives the same test for prescribed paths.
+For the degree bound apply Lemma~\ref{lem:split} to the tour test with
+\(H=1421\), \(U=(95131r+2845)M\), the hub as root and any row center
+as the second index of the last vertex.
 The template is fixed before the input, so the polynomial time bound
 and the source hardness theorem apply as for stars. In particular
 \(68\cdot95131<67\cdot96552\).
+\end{proof}
+
+\Needspace{12\baselineskip}
+\subsection*{Preserving the gap at degree three}
+Replace each city by a path, using the integer gap to pay for detours.
+
+\begin{lemma}\label{lem:split}
+Let \(d\) be an integer metric on \(N\ge2\) cities. Suppose a yes
+instance has a tour of cost \(c\) with \(Hc\le U\), and every tour
+in a no instance has \(pU<qHc\), for positive integers \(H,p,q\) and
+integer \(U\ge0\). Put
+\[
+ B=(N+1)((N+1)N+4N),\quad L=pHB+1,\quad U'=LU+HB .
+\]
+A simple graph of maximum degree three on \(N^2\) vertices with
+positive integer lengths gives the same guarantees with \(U'\)
+for both tours and paths with prescribed endpoints.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:split}]\leavevmode\phantomsection\label{proof:lem:split}
+Number the cities. Replace \(a\) by a unit path through \((a,i)\)
+in order of \(i\). For each pair \(a\ne b\) join \((a,b)\) to
+\((b,a)\) by an edge of length \(Ld(a,b)+2N\). Each position receives
+at most one such edge. Distances along a path are \(|i-j|\), and
+\[
+ D((a,i),(b,j))=Ld(a,b)+2N+|i-b|+|j-a|\qquad(a\ne b).
+\]
+These lengths are attained directly. They satisfy the triangle
+inequality by that for \(d\) and for the line, since a detour via
+a third path adds \(2N\), enough for both offsets.
+
+Start at \((x,x)\) and finish there or at \((x,y)\) with \(y\ne x\).
+Projection onto the first coordinate and shortcutting turn an order
+of cost \(c'\) into a tour of cost \(c\le c'/L\). Conversely, at
+each city \(a\) of a tour, visit its whole path from \((a,a)\) and
+return there for at most \((N+1)N\). Moving to the next city costs
+at most \(4N\) above the scaled cost, including the final move to
+either endpoint. Shortcutting with endpoints reserved gives
+\(c'\le Lc+B\), as needed in the yes case. In the no case
+\(qHc'\ge LqHc\ge L(pU+1)>pU'\).
 \end{proof}

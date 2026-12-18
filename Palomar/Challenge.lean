@@ -105,13 +105,9 @@ def uses (s : Bool) (t : Triple) (p : Bool) (u : Triple) (b : Bool) : ℕ :=
 def loadAt (T : Template k) (a : Label k) (v : V k) (b : Bool) :=
   uses (first T.signs v) (rest T.signs v) (first a v) (rest a v) b
 abbrev Link (k : ℕ) := Port k ⊕ (Bool × Fin k × I) ⊕ Stub k
-def src : Link k → V k
-  | .inl (b,i) => c b i
-  | .inr (.inl (b,i,_)) => c b i
-  | .inr (.inr e) => leaf true e
+def src : Link k → V k | .inl (b,i) => c b i | .inr (.inl (b,i,_)) => c b i | .inr (.inr e) => leaf true e
 def dst (T : Template k) : Link k → Option (V k)
-  | .inl _ => none
-  | .inr (.inl (b,i,j)) => some (b,i,some j)
+  | .inl _ => none | .inr (.inl (b,i,j)) => some (b,i,some j)
   | .inr (.inr e) => some (leaf false (T.π e))
 def chosen (T : Template k) (a : Label k) : Link k → Prop
   | .inl (b,i) => (T.signs b).port i = (a b).port i
@@ -137,8 +133,7 @@ structure Cut (n m k : ℕ) where
   (node : Fin n → V k → Bool → Bool) (literal : Fin m × I → Bool)
   (center : Fin m → Bool)
 def polarityAt (T : Template k) : Link k → Bool
-  | .inl (b,i) => (T.signs b).port i
-  | .inr (.inl (b,i,j)) => (T.signs b).spoke i j
+  | .inl (b,i) => (T.signs b).port i | .inr (.inl (b,i,j)) => (T.signs b).spoke i j
   | .inr (.inr e) => readBit (T.signs true).stub e
 def across (T : Template k) (F : Formula m n k) (z : Cut n m k) (x : Fin n) :
     Link k → Bool
@@ -235,13 +230,10 @@ structure Net (X E : Type) where (a b : E → X) (w : E → ℕ) (pos : ∀ e, 0
 def Metric (d : X → X → ℕ) : Prop := (∀ x y, d x y = 0 ↔ x = y) ∧ (∀ x y, d x y = d y x) ∧
   (∀ x y z, d x z ≤ d x y + d y z)
 def Tour (root : X) (l : List X) := l.Nodup ∧ root ∉ l ∧ ∀ x, x = root ∨ x ∈ l
-def fare (d : X → X → ℕ) (x : X) : List X → X → ℕ
-  | [], y => d x y
-  | v :: l, y => d x v + fare d v l y
+def fare (d : X → X → ℕ) (x : X) : List X → X → ℕ | [], y => d x y | v :: l, y => d x v + fare d v l y
 variable [DecidableEq X] [Fintype E]
 def offer (G : Net X E) (D : X → X → ℕ) (x y : X) : Option (E × Bool) → ℕ
-  | none => D x y
-  | some (e,true) => if x = G.a e then G.w e + D (G.b e) y else D x y
+  | none => D x y | some (e,true) => if x = G.a e then G.w e + D (G.b e) y else D x y
   | some (e,false) => if x = G.b e then G.w e + D (G.a e) y else D x y
 def distTable (G : Net X E) (cap : ℕ) : ℕ → X → X → ℕ
   | 0, x, y => if x = y then 0 else cap
@@ -280,17 +272,10 @@ def far (T : Template k) (F : Formula m n k) (x : Fin n) : Link k → Joint n m 
   | .inr (.inl (b,i,j)) => node x (b,i,some j) ((T.signs b).spoke i j)
   | .inr (.inr e) => node x (leaf false (T.π e)) (readBit (T.signs true).stub e)
 def pathStart : Bundle n m k → Joint n m k
-  | .inl (x,v,_) => node x v true
-  | .inr (.inl p) => literal p
-  | .inr (.inr i) => center i
+  | .inl (x,v,_) => node x v true | .inr (.inl p) => literal p | .inr (.inr i) => center i
 def pathEnd : Bundle n m k → Joint n m k
-  | .inl (x,v,_) => node x v false
-  | .inr (.inl p) => center p.1
-  | .inr (.inr _) => none
-def pathWeight : Bundle n m k → ℕ
-  | .inl _ => 2
-  | .inr (.inl _) => 1
-  | .inr (.inr _) => 2
+  | .inl (x,v,_) => node x v false | .inr (.inl p) => center p.1 | .inr (.inr _) => none
+def pathWeight : Bundle n m k → ℕ | .inl _ => 2 | .inr (.inl _) => 1 | .inr (.inr _) => 2
 theorem positive_weight (p : Bundle n m k) : 0 < pathWeight p := by
   rcases p with p|q|i <;> exact Nat.zero_lt_succ _
 def frame (T : Template k) (F : Formula m n k) (l : ℕ) :
@@ -327,9 +312,7 @@ end Star
 namespace Journey
 variable {X : Type}
 def terminal (d : X → X → ℕ) (root : X) : Option X → Option X → ℕ
-  | none, none => 0
-  | none, some y => max 1 (d root y)
-  | some x, none => max 1 (d x root)
+  | none, none => 0 | none, some y => max 1 (d root y) | some x, none => max 1 (d x root)
   | some x, some y => d x y
 def Path (s t : X) (order : List X) : Prop := s ≠ t ∧ order.Nodup ∧ s ∉ order ∧ t ∉ order ∧
     ∀ x, x = s ∨ x = t ∨ x ∈ order
@@ -345,9 +328,7 @@ def PathReduction (p q : ℕ) : Prop := ∃ l : ℕ, 3 ≤ l+1 ∧ p*(80*(l+1)+8
     ∀ D : ℕ, 0 < D → ∃ K : ℕ, ∀ t ≥ K, 0 < t ∧
       ∃ T : Template (2*(t*D)), MetricGap (D:=D) l t T ∧ Decides (D:=D) p q l t T ∧
       ∀ {m n : ℕ}, 0 < m → ∀ A : XOR m n D,
-        let r := l+1
-        let M := 4*t*m
-        let k := 2*(t*D)
+        let r := l+1; let M := 4*t*m; let k := 2*(t*D)
         let d := output T (balanceXOR A t) l
         let root := hubCity n M k l
         Fintype.card (Option (City n M k l)) = 2 + 28*r*M ∧
@@ -393,22 +374,13 @@ attribute [local instance high] Zero.ofOfNat0 instPowNat
 namespace TSP.Hom
 /-- Coefficients are in ascending powers of the numerator coordinate. -/
 abbrev Poly := List Nat
-def ev (x y : Nat) : Poly → Nat
-  | [] => 0
-  | a :: t => a * x ^ t.length + y * ev x y t
-def plus : Poly → Poly → Poly
-  | a :: p, b :: q => (a+b) :: plus p q
-  | _, _ => []
-def scale (a : Nat) : Poly → Poly
-  | [] => []
-  | b :: t => (a*b) :: scale a t
+def ev (x y : Nat) : Poly → Nat | [] => 0 | a :: t => a * x ^ t.length + y * ev x y t
+def plus : Poly → Poly → Poly | a :: p, b :: q => (a+b) :: plus p q | _, _ => []
+def scale (a : Nat) : Poly → Poly | [] => [] | b :: t => (a*b) :: scale a t
 def line (a b : Nat) (p : Poly) : Poly := plus (scale a (p ++ [0])) (0 :: scale b p)
-def lp (a b : Nat) : Nat → Poly
-  | 0 => [1]
-  | n+1 => line a b (lp a b n)
+def lp (a b : Nat) : Nat → Poly | 0 => [1] | n+1 => line a b (lp a b n)
 def change (c d a b : Nat) : Poly → Poly
-  | [] => []
-  | i :: t => plus (scale i (lp c d t.length)) (line a b (change c d a b t))
+  | [] => [] | i :: t => plus (scale i (lp c d t.length)) (line a b (change c d a b t))
 def times (b : Nat) (q : Poly) : Poly → Poly
   | [] => List.replicate q.length 0
   | a :: t => plus (scale a ((b :: q) ++ List.replicate t.length 0)) (0 :: times b q t)
@@ -509,13 +481,11 @@ def remove (r : Row) := if r.lo = 0 then 3 else 0
 def upper (h : Nat) (r : Row) (f : Profile) : Poly :=
   let u := f.1; let cut := remove r
   let n0 := r.k-r.i+2; let n1 := 3-cut
-  let n := 10*h - n0*(2*h-u) - n1*u
-  let z := r.c*r.a
+  let n := 10*h - n0*(2*h-u) - n1*u; let z := r.c*r.a
   let even := tr r (plus (mono n0 0 z) (mono n0 n0 (3*r.num)))
   let odd := tr r (plus (mono n1 n1 z) (mono n1 (r.k-r.i+1-cut) (3*r.num)))
   let option (md : Nat × Nat) :=
-    let m := md.1
-    let d := md.2
+    let m := md.1; let d := md.2
     let e := shift h r + cut*u + r.k*m - r.i*m - r.k*d
     let c := r.num^m*r.c^(nodes h-m)*r.a^(nodes h+d-m)
     tr r (mono n e c)
@@ -536,9 +506,7 @@ def sharpRate (r : Row) (x y : Nat) : Prop := ∀ n : Nat, 0 < n →
     (ev x y (base 4 r) ^ 46 * ev x y (base 6 r) ^ 13)^n
 /- The real evaluator has a separate auxiliary matcher from Hom.ev. -/
 set_option bootstrap.genMatcherCode false in
-def value (u v : ℝ) : Poly → ℝ
-  | [] => 0
-  | a :: t => a * u ^ t.length + v * value u v t
+def value (u v : ℝ) : Poly → ℝ | [] => 0 | a :: t => a * u ^ t.length + v * value u v t
 def realMargin (p r : Poly) (x y : ℝ) : Prop :=
   32 * (value x y p ^ 2 * x^2) + y^2 * value x y r < 32 * (value x y r * x^2) ∧
   ∀ j : ℕ, (32 * (value x y p ^ 2 * x^2))^j ≤ ((32*x^2-y^2)*value x y r)^j
@@ -730,9 +698,7 @@ inductive Model where | star | clique | cubic
 def Model.checkBase : Model → Nat | .cubic => 16 | _ => 6
 def Model.eqBase : Model → Nat | .star => 8 | .clique => 10 | .cubic => 16
 def Model.base (r : Model) (d : Density) := match r with
-  | .star => 6*d.A + 8*d.H
-  | .clique => 14*d.A + 12*d.H
-  | .cubic => 16*d.A + 16*d.H
+  | .star => 6*d.A + 8*d.H | .clique => 14*d.A + 12*d.H | .cubic => 16*d.A + 16*d.H
 def Model.lift (r : Model) (J m : Nat) := match r with | .clique => 8*J + 2*m | _ => 0
 structure Row (r : Model) where
   (e : Equation) (edges : Nat)
@@ -757,11 +723,8 @@ def Ledger.bill {r : Model} {w : Wiring X} {d : Density} (l : Ledger r w Y d) :=
 inductive Family where | metric | graphic | subcubic | two | twoSubcubic
   deriving DecidableEq
 def Family.base (f : Family) (d : Density) := match f with
-  | .metric => Model.star.base d
-  | .graphic => Model.clique.base d
-  | .subcubic => Model.cubic.base d
-  | .two => 402*d.H
-  | .twoSubcubic => 410*d.H
+  | .metric => Model.star.base d | .graphic => Model.clique.base d | .subcubic => Model.cubic.base d
+  | .two => 402*d.H | .twoSubcubic => 410*d.H
 structure Metric where
   (n : Nat) (size : 3 ≤ n) (d : Fin n → Fin n → Nat)
   (diag : ∀ i j, d i j = 0 ↔ i = j) (symm : ∀ i j, d i j = d j i)
@@ -772,10 +735,8 @@ def maxUnitDegree (g : Metric) (k : Nat) : Prop :=
   ∀ i, ((List.finRange g.n).filter (fun j => g.d i j == 1)).length ≤ k
 def two (g : Metric) : Prop := ∀ i j, g.d i j ≤ 2
 def fits (g : Metric) : Family → Prop
-  | .metric => True
-  | .graphic => g.graphic ∧ g.maxUnitDegree 4
-  | .subcubic => g.graphic ∧ g.maxUnitDegree 3
-  | .two => g.two ∧ g.maxUnitDegree 4
+  | .metric => True | .graphic => g.graphic ∧ g.maxUnitDegree 4
+  | .subcubic => g.graphic ∧ g.maxUnitDegree 3 | .two => g.two ∧ g.maxUnitDegree 4
   | .twoSubcubic => g.two ∧ g.maxUnitDegree 3
 def along (g : Metric) (finish : Option (Fin g.n)) :
     Fin g.n → List (Fin g.n) → Nat
@@ -948,23 +909,14 @@ def literal (p : Fin m × Star.I) : Joint n m V := some (.inr (.inl p))
 def center (i : Fin m) : Joint n m V := some (.inr (.inr i))
 def root : City n m l V := .inl none
 def beginAt (T : Signed G k) (x : Fin n) : E ⊕ P → Joint n m V
-  | .inl i => node x (G.left i) (T.sign (.inl i))
-  | .inr p => node x (G.port p) (T.sign (.inr p))
+  | .inl i => node x (G.left i) (T.sign (.inl i)) | .inr p => node x (G.port p) (T.sign (.inr p))
 def far (T : Signed G k) (F : Star.Formula m n k) (x : Fin n) : E ⊕ P → Joint n m V
-  | .inl i => node x (G.right i) (T.sign (.inl i))
-  | .inr p => literal (F.symm (x,T.slots.symm p))
+  | .inl i => node x (G.right i) (T.sign (.inl i)) | .inr p => literal (F.symm (x,T.slots.symm p))
 def pathStart : Bundle n m V → Joint n m V
-  | .inl (x,v,_) => node x v true
-  | .inr (.inl p) => literal p
-  | .inr (.inr i) => center i
+  | .inl (x,v,_) => node x v true | .inr (.inl p) => literal p | .inr (.inr i) => center i
 def pathEnd : Bundle n m V → Joint n m V
-  | .inl (x,v,_) => node x v false
-  | .inr (.inl p) => center p.1
-  | .inr (.inr _) => none
-def pathWeight : Bundle n m V → ℕ
-  | .inl _ => 2
-  | .inr (.inl _) => 1
-  | .inr (.inr _) => 2
+  | .inl (x,v,_) => node x v false | .inr (.inl p) => center p.1 | .inr (.inr _) => none
+def pathWeight : Bundle n m V → ℕ | .inl _ => 2 | .inr (.inl _) => 1 | .inr (.inr _) => 2
 def frame (T : Signed G k) (F : Star.Formula m n k) (l : ℕ) :
     Mesh (Joint n m V) (Rails n E P) (Bundle n m V) where
   rail := ⟨fun e => beginAt T e.1 e.2, fun e => far T F e.1 e.2,fun _ => 2*(l+1),
@@ -998,3 +950,29 @@ theorem mixedTours (p q : ℕ) (_hp : q ≤ p) (_hq : 0 < q) (ratio : 95131*p < 
     Board.Reduction p q 1421 95131 2845 := by sorry
 theorem ratio68 : Board.Reduction 68 67 1421 95131 2845 := by sorry
 end Dense.Tree
+
+namespace Weighted
+open Journey Board
+variable {X : Type} {N : ℕ} (e : X ≃ Fin N)
+def offset (x y : X) : ℕ := ((e x).val - (e y).val) + ((e y).val - (e x).val)
+def distance [DecidableEq X] (L : ℕ) (d : X → X → ℕ) (a b : X × X) : ℕ :=
+  L*d a.1 b.1 + if a.1 = b.1 then offset e a.2 b.2
+    else 2*N + offset e a.2 b.1 + offset e b.2 a.1
+def Adj (a b : X × X) : Prop :=
+  (a.1 = b.1 ∧ offset e a.2 b.2 = 1) ∨ (a.1 ≠ b.1 ∧ a.2 = b.1 ∧ b.2 = a.1)
+def Realizes {Y : Type} (A : Y → Y → Prop) (D : Y → Y → ℕ) : Prop :=
+  Metric D ∧ (∀ x, ¬A x x) ∧ (∀ x y, A x y → A y x) ∧
+    (∀ x, ∃ S : Finset Y, S.card ≤ 3 ∧ ∀ y, A x y → y ∈ S) ∧
+    ∀ x y, x ≠ y → ∃ z, A x z ∧ D x y = D x z + D z y
+def extra (n : ℕ) := (n+1)*((n+1)*n+4*n)
+def scale (p H N : ℕ) := p * (H * extra N) + 1
+variable [Fintype X] [DecidableEq X] {p q H U : ℕ} {yes no : Prop} {d : X → X → ℕ} {x : X}
+theorem degreeThree (e : X ≃ Fin N) (hd : Metric d)
+    (gap0 : Separates p q H U yes no (Tour x) (fun o => fare d x o x)) (y : X) (ne : x ≠ y) :
+    let L := scale p H N
+    let D := distance e L d
+    let V := L*U + H*extra N
+    Realizes (Adj e) D ∧
+    Separates p q H V yes no (Tour (x,x)) (fun o => fare D (x,x) o (x,x)) ∧
+    Separates p q H V yes no (Path (x,x) (x,y)) (fun o => fare D (x,x) o (x,y)) := by sorry
+end Weighted

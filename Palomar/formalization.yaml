@@ -6,9 +6,10 @@ project:
     Stars and mixed trees turn regular ternary XOR into integer metric
     tours and paths with prescribed endpoints. The cost tests apply
     below 81/80 and 96552/95131 respectively, including 68/67 for the
-    mixed trees. Graphic and two-distance bounds use a realization
-    hypothesis. The minority inequality and a sublinear collision
-    packing bound limit the asymptotic metric factor to 36/35.
+    mixed trees. Weighted graphs of maximum degree three preserve these
+    tests. Graphic and two-distance bounds use a realization hypothesis.
+    The minority inequality and sublinear vertex-disjoint cycle packing
+    limit the asymptotic metric factor to 36/35.
   authors:
     - The-Anh Vu-Le
   responsible_maintainers:
@@ -40,7 +41,8 @@ status:
   scope: >-
     The star and mixed reductions give explicit integer distance tables,
     size bounds, tour and path gaps, and comparison tests. The mixed
-    proof includes signing, packing, connection and decoding. The density
+    proof includes signing, packing, connection and decoding. An integer
+    scaling gives graphs of maximum degree three. The density
     bound starts from the loopless variable graph. The restricted
     transfer assumes assignment and order maps and their cost bounds.
   sorry_count: 0
@@ -66,8 +68,8 @@ automation:
 
 fidelity:
   divergences: >-
-    The restricted realizations and the matching specialization to the
-    three-port tree are on paper. Lean starts from the regular XOR promise.
+    The graphic and two-distance realizations and the three-port matching
+    argument are on paper. Lean starts from the regular XOR promise.
     The source hardness theorem and machine complexity are external.
 review:
   status: agent-reviewed
@@ -128,6 +130,11 @@ alignment:
       module: Palomar.Solution
       status: proved
       note: Obstruction for common weights.
+    - source: "lem:split"
+      lean: Weighted.degreeThree
+      module: Palomar.Solution
+      status: proved
+      note: An explicit integer metric on a simple graph of maximum degree three preserves the test for tours and prescribed paths.
     - source: "thm:density"
       lean: TSP.Parity.frameworkBound
       module: Palomar.Solution

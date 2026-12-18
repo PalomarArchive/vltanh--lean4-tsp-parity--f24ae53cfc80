@@ -6,7 +6,8 @@ without spending those savings?
 \begin{theorem}\label{thm:hardness}
 For every fixed \(1\le\rho<96552/95131\), approximating metric TSP
 within \(\rho\) is NP-hard for tours and for paths with prescribed
-endpoints. The distances can be positive integers off the diagonal.
+endpoints. This holds even for shortest-path distances in simple
+graphs of maximum degree three with positive integer edge lengths.
 \end{theorem}
 
 \sketch{thm:hardness}
@@ -16,11 +17,12 @@ there uses two rails of the chosen sign. Contracting the trees leaves
 a nonempty set of matching edges of even degree at each group.
 The packing bound makes the cost of joining these pieces negligible.
 Conversely, the tour gives an even labeling, so the mixed vertices
-pay for rounding. Copying the hub gives prescribed endpoints at the
-same cost.
+pay for rounding. Copying the hub gives prescribed endpoints.
+For degree three, replace each city by a path and attach each link
+to its own position. Scaling the link lengths absorbs the detours.
 
 \consequence{A simple factor}
 In particular, approximation within \(68/67\approx1.014925\) is
 NP-hard. The full threshold gives a gap of about \(1.4937\%\).
-Appendix~\ref{app:applications} treats bounded degree, graphic metrics
-and distances one and two.
+Appendix~\ref{app:applications} treats graphic metrics and distances
+one and two.

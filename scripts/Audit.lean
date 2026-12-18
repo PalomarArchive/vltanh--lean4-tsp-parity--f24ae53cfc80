@@ -99,6 +99,9 @@ import all TSP.Parity.TreeLabels
 import all TSP.Parity.TreeMetric
 import all TSP.Parity.TreePacking
 import all TSP.Parity.TreeSigning
+import all TSP.Parity.Weighted
+import all TSP.Parity.WeightedGap
+import all TSP.Parity.WeightedOrder
 import all TSP.Parity.Weights
 import all TSP.Problem
 import all TSP.Profiles
@@ -125,6 +128,8 @@ meta def paperResults : List (String × Name) :=
    ("Mixture", ``TSP.Rates.mixture),
    ("Weighted mixture", ``TSP.Rates.weightedMixture),
    ("Matching", ``Dense.graph),
+   ("Weighted graph", ``Weighted.preserve),
+   ("Weighted reduction", ``Dense.Tree.weighted),
    ("Graph barrier", ``TSP.Parity.PortGraph.finite_bound),
    ("Graph limit", ``TSP.Parity.PortGraph.graph_limit),
    ("Asymptotic ceiling", ``TSP.Parity.framework_limit),
@@ -156,6 +161,7 @@ meta def solutionResults : List Name :=
    ``TSP.Barrier.realDecay,
    ``TSP.Barrier.strictBounds,
    ``TSP.Barrier.commonCeiling,
+   ``Weighted.degreeThree,
    ``TSP.Parity.frameworkBound,
    ``TSP.Parity.PortGraph.graphBound,
    ``TSP.Parity.PortGraph.graphCeiling,

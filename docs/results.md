@@ -17,6 +17,7 @@ The [manuscript](paper/main.pdf) uses the same minority inequality in different 
 | Common-weight ceiling | [TSP.Barrier.ceiling](../TSP/Parity/BarrierWeights.lean) | Evaluate the first listed option at the fixed cut. A lower bound in logarithmic coordinates rules out the offending slopes. |
 | Mixed labeling gap | [Dense.Bill.reduction](../TSP/Parity/Bill.lean) | Use the mixed matching. Constant assignments preserve the balanced XOR cost, and majority rounding loses at most the mixed count. |
 | Mixed metric reduction | [Dense.Tree.reduction](../TSP/Parity/TreeMetric.lean) | [Sign the tree edges](../TSP/Parity/TreeSigning.lean), [identify even labelings](../TSP/Parity/TreeLabels.lean) and [pack disjoint regions](../TSP/Parity/TreePacking.lean). Apply the network bounds to get tours and duplicate the hub for paths. |
+| Weighted degree three | [Weighted.preserve and Dense.Tree.weighted](../TSP/Parity/WeightedGap.lean) | The [weighted path construction](../TSP/Parity/Weighted.lean) realizes the explicit distance formula. [Projection and shortcutting](../TSP/Parity/WeightedOrder.lean) give the cost comparison in each direction. |
 | Signed network | [Board.upper](../TSP/Parity/BoardUpper.lean), [Board.lower](../TSP/Parity/BoardLower.lean) | Join disconnected pieces by doubling exit rails. Recover a Boolean assignment using the parity of the expanded walk and the cost of isolated vertices. |
 | Conditional transfer | [TSP.Mixed.transfer](../TSP/Mixed.lean) | Bound the trace on yes instances. Charge failed rows and minority changes to a ledger or to jump deficits on no instances. |
 | Individual blocks | [TSP.Rates.uniformDecay and realUniformDecay](../Palomar/Solution.lean), [real interval proof](../TSP/Parity/RealIntervals.lean) | Reconstruct the tree and star recurrences, clear the interval substitution and check coefficient margins in the kernel. |
@@ -49,7 +50,7 @@ For the particular trees with common weights, the cut at $79/80$ gives a stricte
 
 The checker density $A/H=3a$ counts checker pairs per row. [TSP.Mixed.limits](../TSP/Mixed.lean) evaluates the cost formula for the star, the three-port tree and the mixed construction. For stars $A/H=12$, so the half-unit baselines for metric, graphic of maximum degree four and graphic of maximum degree three are $80$, $180$ and $208$. The factors are $81/80=1.0125$, $181/180\approx1.005556$ and $209/208\approx1.004808$.
 
-The [metric hardness theorem](paper/sections/applications.tex) concerns tours and paths with prescribed endpoints. [The application appendix](paper/appendices/applications.tex) gives the restricted variants. The two-distance proof uses the unrestricted minority inequality for stars because deleting length-two steps can leave odd degrees.
+The [metric hardness theorem](paper/sections/applications.tex) covers tours and paths with prescribed endpoints even for positive integer edge lengths in graphs of maximum degree three. [The application appendix](paper/appendices/applications.tex) gives the restricted variants. The two-distance proof uses the unrestricted minority inequality for stars because deleting length-two steps can leave odd degrees.
 
 ## From mixed labels to orders
 
