@@ -101,7 +101,7 @@ theorem large (h : s.No k) (t : Tour c.target) :
   have h1 : k*kind.D*(c.rate*s.m) = k*(c.rate*(kind.D*s.m)) := by ac_rfl
   rw [h1]
   rw [Nat.mul_left_comm c.rate k] at hl
-  rw [Nat.mul_left_comm c.rate k s.m] at hl
+  rw [Nat.mul_left_comm c.rate k (2*s.unsat z.w.decode)] at hl
   omega
 
 def accept (p q : Nat) (solve : Solver kind path) : Bool :=

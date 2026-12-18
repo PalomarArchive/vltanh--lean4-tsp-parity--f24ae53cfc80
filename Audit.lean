@@ -18,3 +18,5 @@ import TSP
 #print axioms TSP.subcubicTSP
 #print axioms TSP.oneTwoTSP
 #print axioms TSP.subcubicOneTwoTSP
+#print axioms TSP.Gadgets.checker_cover
+#print axioms TSP.Gadgets.equation_paths

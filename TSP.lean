@@ -6,3 +6,4 @@ import TSP.Block
 import TSP.Budget
 import TSP.Problem
 import TSP.Transfer
+import TSP.Gadgets
