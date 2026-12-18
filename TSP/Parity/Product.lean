@@ -20,7 +20,7 @@ theorem count_nonneg {x z v : ℝ} (hx : 0 < x) (hz : 0 < z) (hv : 1 ≤ v)
     rw [count, List.foldr_cons]
     exact add_nonneg (mul_nonneg (by positivity) (mx _)) ih
 
-/-- **Joint decay** (`thm:dense`). The weights can be chosen at every real cut. -/
+/-- **Joint decay** (`lem:dense`). The weights can be chosen at every real cut. -/
 theorem decay {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) :
     ∃ z v : ℝ, 0 < z ∧ 1 ≤ v ∧ z*v ≤ 1 ∧ z ≤ x^2 ∧
       R x 4 z v ^ 499 * R x 6 z v ^ 141 ≤ 1 - x^2/100000 := by

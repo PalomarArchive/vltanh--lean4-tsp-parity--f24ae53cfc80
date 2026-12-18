@@ -1,26 +1,15 @@
 \section{Introduction}
-In the metric traveling salesman problem (TSP) a tour visits every city
-once and returns to its start. Its cost is the sum of the distances
-traveled. A path visits every city once between prescribed endpoints.
-Our starting point is a question about reductions from parity
-equations. If a failed equation costs one extra unit, how cheaply can
-a tour encode a satisfied equation while keeping all occurrences of a
-variable consistent?
-
-We give a framework in which the choice of a graph for each variable
-determines this cost. Two conditions matter. The graph must charge
-enough for inconsistent values to pay for correcting them, and it must
-leave few closed pieces to join into a tour. The same conditions that
-make the reduction work impose a lower bound on its cost.
+A metric traveling salesman tour visits each city once and returns
+to its start. How much can we force a tour to pay for an unsatisfied
+equation? If one failure costs one extra unit, the answer depends on
+how cheaply we can encode a satisfied equation and keep its variables
+consistent across occurrences.
 
 \subsection*{Prior work}
 Karlin, Klein and Oveis Gharan \cite{kko} gave a randomized metric TSP
 algorithm with approximation ratio strictly below \(3/2\).
 On the hardness side, Papadimitriou and Yannakakis \cite{py} proved
 MAX SNP-hardness even when the only distances are one and two.
-An explicit hardness factor depends on how cheaply the reduction
-can enforce consistency. A large baseline dilutes the penalty for
-each failure.
 
 In the amplifier approach, each occurrence of a variable has its own
 copy. The weight of the cut between copies with opposite values
@@ -35,10 +24,7 @@ to a sparse system and redesigned the gadget for an equation, reporting
 Lavergne \cite{lav} reduced the average cost of an amplifier by varying
 the spacing of its contacts periodically. The resulting certificates
 give \(105/104\) for metric tours and prescribed paths and \(241/240\)
-for graphic TSP. The metric path argument duplicates a city, a device
-we use in Theorem~\ref{thm:path}. To compare the metric ratios,
-write \(105/104=(52+1/2)/52\). With the penalty normalized to one,
-our first target is to bring the baseline down to \(40\).
+for graphic TSP. Lemma~\ref{lem:path} uses the same hub duplication.
 
 For restricted metrics, Karpinski and Schmied \cite{ks} obtained
 \(685/684\) for subcubic graphic TSP and \(673/672\) for
@@ -48,11 +34,15 @@ and transferred the bound to the strengthened triangle inequality.
 Appendix~\ref{app:applications} treats these restrictions by varying the
 cost of a checker and the way a failed row is detected.
 
-\subsection*{The minority inequality}
-Our reduction assigns bits to edges. The tour pays
-for disagreements at vertices, which allows us to use the parity of
-its degrees when testing for consistency.
+\subsection*{The source gap}
+A regular ternary XOR instance has \(m\) equations over bits, with
+three slots per equation and \(D\) occurrences per variable. For every
+\(0<\epsilon<1/4\) there is a fixed \(D>0\) for which it is NP-hard to
+distinguish at most \(\epsilon m\) failures under some assignment from
+at least \((1/2-\epsilon)m\) failures under every assignment
+\cite[Theorem 1]{occ}, building on H{\aa}stad's gap theorem \cite{has}.
 
+\subsection*{Paying for consistency}
 Represent a variable by a graph with a half-edge, called a \emph{port},
 for each occurrence. Each vertex has four incidences. Give each edge
 and port a bit, shared by both ends of an edge. Call a vertex
@@ -65,61 +55,34 @@ Rounding to a majority value changes exactly the number of occurrences
 on the right. Each change can spoil at most one row. Thus a unit charge
 per mixed vertex pays for making the variable consistent.
 
+The other requirement is that the pieces of a consistent assignment
+can be joined into a tour at negligible cost. We control this cost
+by limiting the number of disjoint cycles in each variable graph.
+
 \subsection*{From density to hardness}
 Write \(a=V/P\) for the number of vertices per port. Each vertex
-requires a pair of checkers costing three units. The three occurrences
-in a row therefore cost \(9a\) for consistency, and the row itself
-costs four. The source gap approaches half a failure per row. When
-the cost of joining pieces is negligible, the limiting metric factor is
+requires a pair of checkers costing three units. A row has three
+occurrences, so consistency costs \(9a\) per row. Encoding the row
+itself costs four. The source gap approaches half a failure per row,
+giving the limiting factor
 \begin{equation}\label{eq:factor}
  R(a)=\frac{9a+4+1/2}{9a+4}=1+\frac{1}{18a+8}.
 \end{equation}
 
-Start with stars. Their four vertices per port give a baseline of
-\(40\), hence \(R(4)=81/80\). Theorems~\ref{thm:metric}
-and~\ref{thm:path} give the reduction for tours and paths with
-prescribed endpoints. Stars enforce the minority inequality on every
-labeling. A tour, however, induces an \emph{even} labeling, one with
-an even number of ones at each vertex. Testing only these labelings
-lets a tree with ten vertices serve three ports. Its baseline is
-\(34\), giving \(69/68\).
+\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Variable graph & \(a\) & Exact factor & Decimal & Gap \\
+\midrule
+Stars & \(4\) & \(81/80\) & 1.012500 & \(1.2500\%\)\\
+Three-port trees & \(10/3\) & \(69/68\) & 1.014706 & \(1.4706\%\)\\
+Mixed trees & \(9307/2842\) & \(96552/95131\) & 1.014937 & \(1.4937\%\)\\
+\bottomrule
+\end{tabular*}
 
-We can vary the density further. Write \(H_h\) for the tree with \(h\)
-ports in Figure~\ref{fig:trees}. A group of \(u\) copies of \(H_4\)
-and \(w\) of \(H_6\) has
-\[
-                  a(u,w)=\frac{13u+20w}{4u+6w}.
-\]
-Substituting in \eqref{eq:factor} gives the following factors.
-The last column shows the gap above one as a percentage.
-\[
-\begin{array}{lccc}
-\text{Variable graph} & a & R(a) & \text{Gap} \\ \hline
-\text{Stars} & 4 & 81/80=1.012500 & 1.2500\%\\
-\text{Three-port trees} & 10/3 & 69/68\approx1.014706 & 1.4706\%\\
-(u,w)=(499,141) & 9307/2842 & 96552/95131\approx1.014937 & 1.4937\%
-\end{array}
-\]
-For \((499,141)\), we count each string visible to the matching only
-once, using its most dangerous even completion. Theorem~\ref{thm:matching}
-constructs the graph. Theorem~\ref{thm:hardness} gives NP-hardness
-for every fixed \(1\le\rho<96552/95131\) for both metric problems.
-
-\subsection*{How far can this go?}
-Proposition~\ref{prop:barrier} bounds the gain from varying \(u,w\)
-with common weights. A different argument applies even if we change
-the blocks and the matching test entirely. Theorem~\ref{thm:density}
-shows that, if vertex-disjoint cycles number \(o(P)\), the minority
-inequality for even labelings forces \(a\ge3/2-o(1)\). Thus the
-framework has an asymptotic ceiling of \(36/35\approx1.028571\). The argument
-counts how many ports can share a connected region without creating
-a cheap inconsistent labeling.
-
-\subsection*{Source promise}
-A regular ternary XOR instance has \(m\) equations over bits, with
-three slots per equation and \(D\) occurrences per variable. For every
-\(0<\epsilon<1/4\) there is a fixed \(D>0\) for which it is NP-hard to
-distinguish at most \(\epsilon m\) failures under some assignment from
-at least \((1/2-\epsilon)m\) failures under every assignment
-\cite[Theorem 1]{occ}, building on H{\aa}stad's gap theorem \cite{has}.
-Regularity lets us use the same variable graph throughout an instance.
+\medskip
+The star construction gives the first gap for tours and prescribed
+paths (Theorem~\ref{thm:metric} and Lemma~\ref{lem:path}). The key to
+the larger gap is that tours induce only a restricted class of labelings.
+Testing just these lets us use fewer vertices (Theorem~\ref{thm:hardness}).
+Theorem~\ref{thm:density} bounds how far this saving can go.

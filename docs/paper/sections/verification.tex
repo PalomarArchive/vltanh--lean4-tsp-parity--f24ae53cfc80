@@ -1,17 +1,9 @@
-\Needspace{13\baselineskip}
 \subsection*{Scope of the Lean proofs}
 The \href{https://github.com/vltanh/lean4-tsp-approximation-hardness}{Lean development}
-proves Theorems~\ref{thm:metric} and~\ref{thm:path} through the
-distance table and the cost test. For the mixture it proves the
-boundary calculation, decay, matching, common-weight obstruction and
-labeling gap. It verifies Theorem~\ref{thm:density} for the incidence
-tables \(e,f\), the real inequalities of Lemma~\ref{lem:uniform}
-and the integer comparisons in Appendix~\ref{app:cert}. The paper
-interprets the tables by graph contraction and specializes the matching
-argument to the single tree.
-
-Theorem~\ref{thm:transfer} in Lean assumes a realization. The proof
-of Theorem~\ref{thm:hardness} in Appendix~\ref{app:applications}
-supplies it, including the component and degree bounds. That proof,
-the external XOR hardness theorem and the complexity arguments lie
-outside Lean.
+verifies the quantitative star reduction through tours and paths,
+the tree counts, the mixed matching and labeling gap, and the density
+bound for contracted incidence data. The transfer assumes a realization.
+Appendix~\ref{app:applications} constructs it on paper. The graph
+interpretation of the incidence data, the single-tree specialization of
+the matching argument, the XOR hardness theorem and the complexity
+arguments lie outside Lean.

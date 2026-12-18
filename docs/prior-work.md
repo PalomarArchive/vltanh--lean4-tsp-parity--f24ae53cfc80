@@ -15,7 +15,7 @@ Theorem 1 of [Chlebík and Chlebíková](https://eccc.weizmann.ac.il/report/2002
 | [Nagda, Raghavan and Thakurta, Section 4](https://arxiv.org/pdf/2509.18057v7#page=12) | $111/110$ | An equation gadget reduces the cost of representing a row of the sparse system. |
 | [Lavergne](https://github.com/latentspacetime/tsp-inapproximability/blob/main/paper/proof_body.tex) | $105/104$ | Varying the spacing of contacts periodically lowers the average cost of the amplifier. |
 
-The [parity construction](paper/sections/introduction.tex) assigns bits to edges. A mixed vertex pays for changing one minority occurrence. The [star bound](paper/sections/network.tex) uses this charge for every labeling. The [mixed construction](paper/sections/compressed.tex) counts only the even labelings that can arise from a tour.
+The [parity construction](paper/sections/introduction.tex) assigns bits to edges. A mixed vertex pays for changing one minority occurrence. The [star bound](paper/sections/stars.tex) uses this charge for every labeling. The [mixed construction](paper/sections/compressed.tex) counts only the even labelings that can arise from a tour.
 
 ## Restricted metrics
 

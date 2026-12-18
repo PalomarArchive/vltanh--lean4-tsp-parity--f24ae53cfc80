@@ -1,79 +1,42 @@
-\Needspace{10\baselineskip}
-\subsection*{A density bound independent of the block choice}
-How few vertices can serve \(P\) ports? We allow arbitrary loopless
-multigraphs with four incidences per vertex. We retain the minority
-inequality for even labelings and control the number of vertex-disjoint
-cycles.
+\Needspace{16\baselineskip}
+\subsection*{Changing the graph}
+Even if we abandon trees and random matching, we still need to pay for
+minority rounding and to limit the number of closed pieces. These
+requirements alone put a lower bound on the cost of consistency.
 
-Write \(P\ge8\) for the number of ports. They lie at distinct vertices.
-Indeed, setting just two ports at one vertex to one would give an even
-labeling with one mixed vertex and minority two. Call their vertices
-\emph{port vertices}. Delete them and index the remaining connected
-components by \(i\). A component of size \(s_i\) has at most \(2s_i+2\)
-edges to port vertices, since at least \(s_i-1\) edges are internal.
-
-The following incidence data suffice. Let \(e_{xy}=e_{yx}\) count
-direct edges between port vertices and \(f_{xi}\) edges from \(x\)
-to component \(i\). Thus
-\[
-   \sum_y e_{xy}+\sum_i f_{xi}=3,\qquad
-   c_i:=\sum_x f_{xi}\le 2s_i+2,\qquad V=P+\sum_i s_i .
-\]
-Test the minority inequality only on even labelings that give each
-component a single bit, including all its incident edges. The direct
-edges and the ports can take individual bits.
-
-Let \(N(x)=\{i:f_{xi}>0\}\). A \emph{collision} is a pair \(x\ne y\)
-such that
-\[
-                e_{xy}+\sum_{i\in N(x)} f_{yi}\ge2.
-\]
-Its support consists of \(x,y\) and the components in \(N(x)\).
-The support contains a cycle. In fact \(x\) and those components form
-a connected subgraph, and \(y\) sends at least two edges into it.
-A family of collisions with disjoint supports therefore gives a
-family of vertex-disjoint cycles of the same size.
-
-\Needspace{17\baselineskip}
 \begin{theorem}\label{thm:density}
-Suppose the incidence data above satisfy the restricted minority
-inequality, and every family of collisions with pairwise disjoint
-supports has size at most \(b\). Put \(a=V/P\) and
-\(\delta=(48+20b)/P\). Then
+Consider a sequence of loopless variable graphs with four incidences
+per vertex and \(P\to\infty\) ports. Suppose the minority inequality
+holds for every even labeling and the maximum number of vertex-disjoint
+cycles is \(o(P)\). With \(a=V/P\),
 \[
-   3P\le 2V+48+20b,\qquad
-   a\ge\frac32-\frac{\delta}{2},\qquad
-   R(a)\le\frac{36}{35}+\frac{\delta}{100}.
-\]
-In particular, along any sequence with \(P\to\infty\) and \(b=o(P)\),
-\[
-            a\ge\frac32-o(1),\qquad \limsup R(a)\le\boxed{\frac{36}{35}}\approx1.028571 .
+       a\ge\frac32-o(1),\qquad
+       \limsup R(a)\le\boxed{\frac{36}{35}}\approx1.028571 .
 \]
 \end{theorem}
 
 \sketch{thm:density}
-Give bit one to all incidences at \(x\) and to its neighboring
-components. If each other port vertex sees at most one such edge,
-copy that edge bit to its port and set the rest to zero. This gives
-an even labeling. The port at \(x\) contributes a one without paying
-for a mixed vertex, so more than half the ports must be one. This
-requires a large neighboring component. A maximum packing of collisions
-lets us charge almost every port to a short list of components, each
-serving at most two ports per vertex plus two more.
+Delete the vertices carrying ports. Give one such vertex \(x\) and
+the remaining components adjacent to it bit one. If every other port
+vertex sees at most one edge from this region, we can match its port
+bit to that edge. This makes the labeling even. The port at \(x\)
+contributes a one without a mixed vertex, so more than half the ports
+must be one. Hence \(x\) touches a large component.
+
+A repeated hit gives a cycle. Take a maximum family of such collisions
+with disjoint supports. Its components, those touching its port
+vertices, and the large components together cover all but \(o(P)\)
+ports. There are only \(o(P)\) such components. A connected
+component of \(s\) vertices has at most \(2s+2\) edges to ports.
+Summing gives \(P\le2(V-P)+o(P)\).
 
 \consequence{The price of consistency}
-The baseline per row is at least \(35/2-o(1)\) when the packing
-tolerance in Theorems~\ref{thm:star} and~\ref{thm:matching} tends to
-zero. Whether any family attains density \(3/2\) remains open.
+The baseline is at least \(35/2-o(1)\) per row. Whether any family
+attains density \(3/2\) remains open. Even eliminating consistency costs
+would give only \(9/8\) in \eqref{eq:factor}. Reaching \(4/3\) with the
+same source gap would require a baseline at most \(3/2\), less than the
+row cost alone.
 
-\subsection*{Beyond the parity framework}
-Even setting \(a=0\) in the cost formula gives only \(9/8=1.125\).
-Reaching \(4/3\) with the same penalty and source gap would require a
-baseline at most \(3/2\), less than the row cost alone.
-
-Theorem~\ref{thm:density} constrains reductions using this parity
-test and cost formula. In a weighted cut amplifier, making a region
-monochromatic charges the edges leaving that region. Our proof instead
-uses the uncharged port at its center and counts the mixed vertices on
-its boundary. Can one obtain a comparable lower bound on the cost of
-consistency for weighted cut amplifiers?
+Our proof uses the uncharged port at the center of a region. Can one
+obtain a comparable bound for amplifiers that charge the total weight
+of the edges leaving the region?

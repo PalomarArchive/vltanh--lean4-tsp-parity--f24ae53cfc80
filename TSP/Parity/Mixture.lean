@@ -70,7 +70,7 @@ theorem good_of_avoids {π : Pairing k} (safe : Avoids π bad) : Good π := by
   exact safe (flip s) (flip t) (fun i => congrArg Bool.not (ok i))
     (by omega) ⟨a,b,by omega,by omega⟩
 
-/-- **Matching the blocks** (`thm:matching`). The same bijection works for
+/-- **Matching the blocks** (`prop:matching`). The same bijection works for
     all even completions and for every packing of the specified edge sets. -/
 theorem graph (B : ℕ) : ∃ K : ℕ, ∀ k ≥ K, ∃ π : Pairing k, Good π ∧ Thin π B := by
   obtain ⟨K,h⟩ := existence B

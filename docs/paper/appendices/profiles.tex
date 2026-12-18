@@ -1,6 +1,28 @@
 \section{Even completions and the product estimate}\label{app:profiles}
-Use the blocks, bits and weights of Section~\ref{compressed}. Let \(a_h\)
-count the vertices above the leaves, so \(a_4=5\) and \(a_6=8\).
+In Figure~\ref{fig:trees} an arm carries a port, two leaves and an
+edge to a hub. The \(h\) arms of \(H_h\) meet one hub for \(h=4\)
+or split equally between adjacent hubs for \(h=6\). Although \(H_4\)
+is cheaper, its count is too large near a balanced cut. We will let
+\(H_6\) compensate for that excess.
+
+For a string of socket bits let \(j\) be the number of ones. An even
+completion with \(M\) mixed vertices and \(d\) one-ports has weight
+\(x^jz^Mv^d\). Keep the maximum over the completions of each string.
+
+For \(0<zv\le1\le v\), write the weight as
+\(x^j(zv)^M v^{d-M}\). We may discard a pair
+\((M,d)\) if another has smaller or equal \(M\) and larger or equal
+\(d-M\), with at least one strict inequality. For arbitrary positive
+weights let \(W_h\) sum the maxima over the retained pairs, one
+maximum per string. The normalized sum is
+\[
+                 R_h=\frac{W_h}{(zv)^{h/2}(1+x^2)^{3h}} .
+\]
+The first factor in the denominator accounts for half the ports.
+The second accounts for half the sockets, since matching pairs the
+two banks.
+
+Let \(a_h\) count the vertices above the leaves, so \(a_4=5\) and \(a_6=8\).
 
 Parity forces the bit from each leaf to its arm. Summing over the possible
 triples of socket bits gives \(L_0=1+3zx^2\) for bit zero and
@@ -24,7 +46,17 @@ Add weights \(w\) for equal \((u,F)\). Define
 For \(0<zv\le1\le v\), \(W_h\) equals the sum of boundary weights
 since the maximum is attained and \(z^m v^d=(zv)^m v^{d-m}\) cannot decrease under dominance.
 
-\begin{proof}[Proof of Theorem~\ref{thm:dense}]\leavevmode\phantomsection\label{proof:thm:dense}
+The weights must give decay for the product even near a balanced cut,
+where \(R_4\) alone can exceed one.
+
+\begin{lemma}\label{lem:dense}
+For each real \(0<x\le1\) there are \(0<z\le x^2,\ zv\le1\le v\) with
+\[
+ R_4^{499}R_6^{141}\le1-x^2/100000 .
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:dense}]\leavevmode\phantomsection\label{proof:lem:dense}
 Take \(zv=N/(Cx^i)\), \(v=A/x^k\) as follows, using \(s,f\)
 to clear powers of \(x\).
 \[

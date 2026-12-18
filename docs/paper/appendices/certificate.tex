@@ -19,26 +19,6 @@ For \((u,w)=(7,2)\) or \((46,13)\), use the indicated substitutions. For all int
 \]
 \end{lemma}
 
-\sketch{lem:mixtures}
-For \((7,2)\), group the factors as five copies of \(P_4\) and two
-of \(P_4P_6\), and compare each with its denominator. For \((46,13)\),
-a weighted arithmetic mean bounds the product. Euclid's algorithm
-on the exponents gives a proof using only integers.
-
-\consequence{Comparison of costs}
-The strict comparison alone does not quantify the margin as \(x\to0\).
-For reference, the conditional factors from Section~\ref{sec:transfer}
-are
-\[
-\begin{array}{lcc}
-(u,w)&(7,2)&(46,13)\\ \hline
-A/H &393/40&1287/131\\
-\text{Metric}&1359/1339\approx1.01493652&8901/8770\approx1.01493729\\
-\text{Graphic, degree }\le4&3011/2991\approx1.00668673&19721/19590\approx1.00668709\\
-\text{Graphic, degree }\le3&871/866\approx1.00577367&22819/22688\approx1.00577398
-\end{array}
-\]
-
 \begin{proof}[Proof of Lemma~\ref{lem:mixtures}]\leavevmode\phantomsection\label{proof:lem:mixtures}
 The lower rows give \(P_h\prec Q_h\). For the single upper row
 \(10000P_4\prec10535Q_4\) and \(10000P_4P_6\prec8775Q_4Q_6\).
@@ -55,3 +35,17 @@ Indeed if \(X,Y\le T\) the conclusion is immediate. Otherwise they straddle
 \(X,X+Y-T\). Take \(X=KbP_4Q_6,\ Y=KaP_6Q_4,\ T=abQ_4Q_6\).
 Cancel the positive common factors and use \(a^{46}b^{13}<K^{59}\).
 \end{proof}
+
+\subsection*{Comparison of costs}
+The strict comparison alone does not quantify the margin as \(x\to0\).
+For reference, the conditional factors from Section~\ref{sec:transfer}
+are
+\[
+\begin{array}{lcc}
+(u,w)&(7,2)&(46,13)\\ \hline
+A/H &393/40&1287/131\\
+\text{Metric}&1359/1339\approx1.01493652&8901/8770\approx1.01493729\\
+\text{Graphic, degree }\le4&3011/2991\approx1.00668673&19721/19590\approx1.00668709\\
+\text{Graphic, degree }\le3&871/866\approx1.00577367&22819/22688\approx1.00577398
+\end{array}
+\]

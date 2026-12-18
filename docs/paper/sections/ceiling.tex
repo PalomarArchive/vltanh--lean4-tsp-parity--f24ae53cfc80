@@ -1,36 +1,13 @@
-\Needspace{19\baselineskip}
+\Needspace{20\baselineskip}
 \section{Limits of the parity framework}\label{sec:limits}
-
-\subsection*{What can common weights certify?}
-Increasing the proportion of \(H_4\) lowers the baseline. A single
-cut can rule out such an improvement if every choice of the common
-weights \(z,v\) makes the product too large there.
-
-\begin{proposition}\label{prop:barrier}
-At \(x=79/80\), for every \(z,v>0\), the normalized profile maxima satisfy
+\subsection*{Changing the proportions}
+Can we reach a gap above \(1.5\%\) simply by using more copies of
+\(H_4\)? By \eqref{eq:factor} this would require \(a<88/27\), or
+\(u>12w\). Yet a single cut forces \(24u<85w\) when both trees
+use the same weights (Proposition~\ref{prop:barrier}). The resulting
+ceiling exceeds the factor of our mixture by less than \(6\cdot10^{-8}\).
 \[
-  R_4>1,\qquad R_4^{85}R_6^{24}>1.
+ \underbrace{\frac{96552}{95131}}_{\text{mixed trees}}\approx1.01493730,
+ \qquad
+ \underbrace{\frac{16443}{16201}}_{\text{common-weight ceiling}}\approx1.01493735 .
 \]
-Consequently, for \(u,w\in\mathbb N\), if \(u+w>0\) and \(R_4^uR_6^w\le1\) at this cut, then
-\[
-  24u<85w,\qquad
-  R(a(u,w))<\frac{16443}{16201}.
-\]
-\end{proposition}
-
-\sketch{prop:barrier}
-Keep just one term from each maximum to obtain a lower bound.
-In logarithmic coordinates the logarithm of the resulting positive
-sum of monomials is convex. Supporting planes evaluated near its
-minimum cover all choices of the weights. The resulting strict bounds
-exclude \(24u\ge85w\) by factoring the \(24\)th power of the product.
-
-\consequence{Scope of the ceiling}
-The mixture nearly reaches the ceiling, as the decimal values show.
-\[
-   \frac{96552}{95131}\approx1.01493730,\qquad
-   \frac{16443}{16201}\approx1.01493735 .
-\]
-For a gap above \(1.5\%\), \eqref{eq:factor} requires
-\(a<88/27\), or \(u>12w\). This contradicts \(24u<85w\).
-Changing the proportions alone cannot reach that gap with this test.

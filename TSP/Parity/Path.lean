@@ -140,7 +140,7 @@ namespace Star
 open Journey
 set_option synthInstance.maxSize 2048
 
-/-- **Prescribed endpoints** (`thm:path`). The duplicate hub preserves
+/-- **Prescribed endpoints** (`lem:path`). The duplicate hub preserves
     every tour fare, hence both gap bounds and the comparison test. -/
 theorem path_reduction (p q : ℕ) (hp : q ≤ p) (hq : 0 < q) (ratio : 80*p < 81*q) :
     PathReduction p q := by

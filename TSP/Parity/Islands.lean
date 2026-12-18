@@ -164,7 +164,7 @@ theorem rich_pairing (hk : 0 < k) (hl : 18*B ≤ k)
   rw [mul_add] at z
   exact ⟨π,good,connected good,sparse_of_brief (by omega),thin_of_amount (by omega)⟩
 
-/-- **Star pairing** (`thm:star`). The same pairing controls labelings and disjoint packings. -/
+/-- **Star pairing** (`lem:star`). The same pairing controls labelings and disjoint packings. -/
 theorem rich (B : ℕ) : ∃ K : ℕ, ∀ k ≥ K, ∃ π : Pairing k,
     Good π ∧ Connected π ∧ Sparse π B ∧ Thin π B := by
   obtain ⟨K,hK⟩ := exists_nat_gt (8*budget + 2*(B:ℝ)*(C (18*B) + scaleBound (18*B)))

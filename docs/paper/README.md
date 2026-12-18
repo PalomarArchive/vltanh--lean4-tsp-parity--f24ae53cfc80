@@ -9,10 +9,10 @@ In the PDF, the page number beside a proof sketch leads to the full argument. Th
 | Topic | Main text | Detailed argument |
 | --- | --- | --- |
 | Background and source promise | [Introduction](sections/introduction.tex) | [Prior work](../prior-work.md) |
-| The star bound | [Pairing](sections/stars.tex) and [metric costs](sections/network.tex) | [Random pairing](appendices/stars.tex) and [network construction](appendices/network.tex) |
+| The star bound | [Star construction](sections/stars.tex) | [Random pairing](appendices/stars.tex) and [network construction](appendices/network.tex) |
 | Three-port tree | [Single tree](sections/tree.tex) | [Labeling count](appendices/tree.tex) |
-| Mixed trees | [Counting](sections/compressed.tex), [mixture](sections/mixture.tex), [matching](sections/dense.tex) and [labeling](sections/bill.tex) | [Profiles](appendices/profiles.tex) and [labeling gap](appendices/matching.tex) |
-| Transfer to tours and paths | [Cost test](sections/transfer.tex) and [applications](sections/applications.tex) | [Realizations](appendices/transfer.tex) and [target graphs and restricted metrics](appendices/applications.tex) |
+| Mixed trees | [Mixing trees and rounding](sections/compressed.tex) | [Profiles](appendices/profiles.tex) and [labeling gap](appendices/matching.tex) |
+| Transfer to tours and paths | [Comparing metrics](sections/transfer.tex) and [applications](sections/applications.tex) | [Realizations](appendices/transfer.tex) and [target graphs and restricted metrics](appendices/applications.tex) |
 | Common-weight test | [Ceiling](sections/ceiling.tex) | [Fixed cut](appendices/ceiling.tex) |
 | Framework limit | [Density bound](sections/barrier.tex) | [Counting ports](appendices/barrier.tex) |
 

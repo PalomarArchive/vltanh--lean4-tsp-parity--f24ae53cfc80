@@ -3,8 +3,9 @@
 Figure~\ref{fig:block} gives the tree for \(J/m=10\).
 Its spine is \(A_1,C_1,A_2,C_2,A_3\). The tree has ten vertices,
 three ports and nineteen sockets.
-For even completions let \(W\) sum \(x^jv^d z^M\) as in
-Section~\ref{sec:density}. For binary-indexed vectors put
+Let \(W\) sum \(x^jv^d z^M\) over even completions, where \(j\)
+counts sockets carrying one, \(d\) counts ports carrying one and
+\(M\) counts mixed vertices. For binary-indexed vectors put
 \[
  T(U,V,B)_h=\sum_{h+i+j+l\ {\rm even}}
        U_iV_jB_l\,z^{[h+i+j+l=2]} .
@@ -29,6 +30,19 @@ The rows for Lemma~\ref{lem:uniform} use the following polynomials.
 \end{array}\)
 \end{table}
 
+For each row of Table~\ref{tab:individual}, \(P^2/H\) is the normalized
+squared count. The row specifies an interval \((a/c,b/c]\) and
+degrees \(n,2n\) for \(P,H\). Put \(X=c(U+V)\), \(Y=aU+bV\),
+\(\widehat P=X^n P(Y/X)\) and \(\widehat H=X^{2n} H(Y/X)\).
+
+\begin{lemma}\label{lem:uniform}
+For each row and real numbers \(U\ge0,V>0\),
+\[
+ 32X^2\widehat P^2+Y^2\widehat H < 32X^2\widehat H,\qquad
+ (32X^2\widehat P^2)^j\le ((32X^2-Y^2)\widehat H)^j\quad(j\in\mathbb N).
+\]
+\end{lemma}
+
 \begin{proof}[Proof of Lemma~\ref{lem:uniform}]\leavevmode\phantomsection\label{proof:lem:uniform}
 For the tree, clear the vertex weights with the pairs \((10,x^2)\)
 or \((17,1)\), and the ports with \((x^2,10)\) or \((x^4,1)\).
@@ -45,7 +59,7 @@ subtraction.
 Taking \(U,V\) with \(Y/X=x\) in the appropriate interval gives
 \(W^2/((zv)^3(1+x^2)^{19})\le1-x^2/32\). Using a sum over completions
 in place of their maximum only increases the bound. The proof of
-Theorem~\ref{thm:matching} applies with a tree per group, replacing
+Proposition~\ref{prop:matching} applies with a tree per group, replacing
 \(17052\) by \(19\), \(2842\) by \(3\), and the factor \(x^2\) by
 \(O(x^2)\). Indeed \(0<zv\le1\le v\) and \(z\le x^2\) in both intervals.
 To realize this choice in Appendix~\ref{app:applications}, take \(K\)

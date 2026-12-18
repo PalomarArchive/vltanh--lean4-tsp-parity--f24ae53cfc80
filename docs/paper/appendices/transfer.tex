@@ -64,7 +64,22 @@ D &\text{Base}&\text{Degree condition}&\text{Row payment}\\ \hline
 \(d_c\), the number of rows with even \(h\) at most \(d_e+d_s\),
 and \(d_c+d_e+d_s\le 2j\).
 
-\begin{proof}[Proof of Theorem~\ref{thm:transfer}]\leavevmode\phantomsection\label{proof:thm:transfer}
+\subsection*{The comparison test}
+The precision must absorb both the price of connecting pieces and the loss in decoding.
+
+\begin{proposition}\label{prop:transfer}
+For nonnegative integers \(p,q\) with \(pD<q(D+H)\), set
+\(k=2H(p+q)+1\). Given a realization at precision \(k\), suppose an
+order \(o\) satisfies \(qC(o)\le pC(o')\) for every order \(o'\).
+The test
+\[
+ qkH C(o)\le p(kD+2H)m
+\]
+accepts if some assignment has \(42k u\le m\), and rejects if every
+assignment has \(42k u+m\ge21km\).
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:transfer}]\leavevmode\phantomsection\label{proof:prop:transfer}
 Since \(\lambda+4\nu\le42\), the trace gives an order with
 \(HC\le Dm+42Hu+Hm/k\). The yes promise and the approximation
 inequality imply acceptance.

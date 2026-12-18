@@ -1,7 +1,7 @@
 \documentclass[reqno]{amsart}
 
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amssymb,mathtools,graphicx,microtype,needspace}
+\usepackage{lmodern,amssymb,mathtools,graphicx,microtype,needspace,booktabs,multirow}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
 \hypersetup{pdftitle={A parity framework for approximation hardness in TSP},
@@ -25,31 +25,23 @@
 
 \begin{document}
 \begin{abstract}
-We give a parity framework for proving hardness of approximation
-for the metric traveling salesman problem. Each occurrence of a
-Boolean variable is a port of a graph. A tour induces edge bits,
-and each vertex incident to both bits pays for one change in rounding
-to a consistent assignment. With \(a\) vertices per port, the limiting
-metric factor is \(R(a)=1+1/(18a+8)\). Pairing stars gives
-\(81/80=1.0125\). A tree with three ports gives \(69/68\approx1.014706\),
-and mixing trees gives \(96552/95131\approx1.014937\) for tours
-and paths with prescribed endpoints.
-We prove a converse. Under the minority inequality and a sublinear
-bound on vertex-disjoint cycles, \(a\ge3/2-o(1)\), so the asymptotic factor
-is at most \(36/35\approx1.028571\). Lean verifies the star reduction through tours
-and paths, the mixed construction through its labeling gap, and the
-density bound for the contracted incidence data.
+We reduce ternary XOR to metric TSP by representing each variable
+by a graph. A tour labels its edges by bits. Each vertex that sees
+both bits pays for correcting one inconsistent occurrence.
+With \(a\) vertices per occurrence the limiting hardness factor is
+\(1+1/(18a+8)\). Stars give \(81/80=1.0125\), a single tree gives
+\(69/68\approx1.014706\), and mixed trees give
+\(96552/95131\approx1.014937\) for tours and paths with prescribed
+endpoints. Under the minority inequality and a sublinear bound on
+vertex-disjoint cycles, \(a\ge3/2-o(1)\). This limits the framework
+to \(36/35\approx1.028571\) asymptotically.
 \end{abstract}
 \maketitle
 
 \input{sections/introduction}
 \input{sections/stars}
-\input{sections/network}
 \input{sections/tree}
 \input{sections/compressed}
-\input{sections/mixture}
-\input{sections/dense}
-\input{sections/bill}
 \input{sections/transfer}
 \input{sections/applications}
 \input{sections/ceiling}
@@ -68,5 +60,6 @@ density bound for the contracted incidence data.
 \input{appendices/ceiling}
 \input{appendices/barrier}
 \input{appendices/certificate}
+\clearpage
 \input{references}
 \end{document}

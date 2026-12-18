@@ -1,6 +1,8 @@
 \section{Network construction and metric costs}\label{app:network}
 
 \subsection*{Balancing}
+Write \(e(a)\) for the number of equations missed by assignment \(a\)
+on \(n\) variables. We will use \(M=4tm\) signed rows.
 Make \(t\) copies of each row with right hand side \(b\) for each choice of
 literal signs \((x,y,b\oplus x\oplus y)\), where \(x,y\) range over bits.
 A literal is true when its variable equals its sign. Since
@@ -14,7 +16,7 @@ odd-parity tests is \(u(a)=4t e(a)\). A balanced wiring is any bijection
 of the \(3M\) slots with \(k\) occurrences per variable and polarity.
 
 \subsection*{Signing the template}
-Take the matching of Theorem~\ref{thm:star} with packing parameter \(r\)
+Take the matching of Lemma~\ref{lem:star} with packing parameter \(r\)
 and sufficiently large even \(k\). Within each bank, pair the last two sockets
 of each leaf, pair the first sockets of the first two leaves of each star,
 and pair the remaining sockets arbitrarily. The matching induces a bipartite
@@ -39,6 +41,19 @@ There are \(J=8kn=12M\) checker pairs, \(17kn\) rails and
 \(2J+4M=28M\) subdivided paths. Counting the hub, path ends and interior
 vertices gives \(1+28rM\) cities. The number of roads \(E\) satisfies
 \(2E=(51+56r)M\).
+
+A connected spanning multiset of roads with even degrees admits an
+Euler tour. Its cost tracks the number of failed rows as follows.
+
+\begin{lemma}\label{lem:network}
+Let \(r,b\ge1\) be integers. Use any balanced wiring with \(M\) rows
+and a template signed as above. Under the packing bound \(k/b\) of
+Lemma~\ref{lem:star} for edge sets with no star of degree one, each
+assignment \(a\) yields a connected spanning even multiset of roads of
+cost at most \(r(80M+2u(a)+6M/b)\). Under the minority inequality,
+every connected spanning even multiset of cost \(c\) yields an assignment
+with \(r(80M+2u(a))\le c+106M\).
+\end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem:network}]\leavevmode\phantomsection\label{proof:lem:network}
 Write each rail multiplicity as a bit plus twice a nonnegative integer.
@@ -107,9 +122,30 @@ Every failed row had even \(h\) or a changed literal.
 Hence \(B\ge 6J+8M+2u(a)\), as required.
 \end{proof}
 
+\subsection*{Quantitative form of Theorem~\ref{thm:metric}}
+Write \(\rho=p/q\) for integers \(0<q\le p\) with \(80p<81q\).
+There is an integer
+\(r\ge3\) with \(p(80r+8)+108q<81rq\) such that for each \(D>0\) and
+every sufficiently large integer \(t\), a fixed signed template gives the
+following reduction for all inputs. Put \(M=4tm\). The output is a symmetric
+integer metric on \(1+28rM\) cities with these guarantees.
+\[
+\begin{array}{ll}
+ \exists a,\ r e(a)\le m & \text{some tour costs at most }(80r+8)M,\\
+ \forall a,\ rm\le 2r e(a)+2m & \text{every tour costs at least }(81r-108)M.
+\end{array}
+\]
+For \(m>0\), a \(p/q\)-approximate tour of cost \(c\) distinguishes the
+promises by testing \(qc\le p(80r+8)M\). In particular this holds for \(99/98\).
+The distance table uses at most
+\[
+ (82r+6)(1+28r)^2(52+56r)(M+1)^4
+\]
+candidate values in its updates.
+
 \begin{proof}[Proof of Theorem~\ref{thm:metric}]\leavevmode\phantomsection\label{proof:thm:metric}
 Take \(r=8p+108q+3\). The separation follows from \(80p+1\le81q\).
-For any \(D>0\) and sufficiently large \(t\), Theorem~\ref{thm:star}
+For any \(D>0\) and sufficiently large \(t\), Lemma~\ref{lem:star}
 gives the required template at \(k=2tD\). Taking \(b=r\) and substituting
 the balanced scores in Lemma~\ref{lem:network}
 gives the stated bounds for connected spanning even multisets. In particular
@@ -140,10 +176,20 @@ Thus the final table is exact. The stated estimate follows by bounding
 In the yes case the approximation guarantee gives \(qc\le p(80r+8)M\).
 In the no case separation and \(M>0\) give the strict reverse inequality.
 The same comparison works directly for multisets. Finally \(80\cdot99<
-81\cdot98\).
+81\cdot98\). Taking \(\epsilon=1/r\) and \(T=(80r+8)M\) gives the
+stated separation.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:path}]\leavevmode\phantomsection\label{proof:thm:path}
+\subsection*{Prescribed endpoints}
+We can force the final step of a path to cost exactly as much as the
+return to the hub.
+
+\begin{lemma}\label{lem:path}
+For \(m>0\), the template and bounds of Theorem~\ref{thm:metric} apply
+to Hamiltonian paths with prescribed endpoints on \(2+28rM\) cities.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:path}]\leavevmode\phantomsection\label{proof:lem:path}
 Add a terminal \(s\) to the metric \(d\) of Theorem~\ref{thm:metric}
 with hub \(o\), setting
 \(d(s,x)=d(x,s)=\max\{1,d(o,x)\}\) for each original city \(x\).

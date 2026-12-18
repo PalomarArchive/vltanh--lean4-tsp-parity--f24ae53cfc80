@@ -1,6 +1,19 @@
 \section{The random star pairing}\label{app:star}
 
-\begin{proof}[Proof of Theorem~\ref{thm:star}]\leavevmode\phantomsection\label{proof:thm:star}
+We use the pairing from Section~\ref{sec:network}. A closed trail
+in the contracted graph meets each star that it visits at least twice.
+The same count controls any matching-edge set with this property.
+
+\begin{lemma}\label{lem:star}
+For every integer \(B\ge0\) and every sufficiently large \(k\), a connected
+pairing exists with the minority inequality for every labeling. After
+contracting each star, every family of edge-disjoint nonempty closed
+trails has size at most \(k/B\) when \(B>0\). More generally, any
+packing of disjoint nonempty matching-edge sets, each having no vertex
+of degree one after contraction, satisfies \(B|\mathcal P|\le k\).
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:star}]\leavevmode\phantomsection\label{proof:lem:star}
 For one star let \(t\) count nonconstant socket triples, \(a\) indicate
 the absence of an all-zero triple and \(c\) indicate the presence of
 both constant triples. With port bit \(p\) and mixed count \(M_0\),

@@ -1,39 +1,30 @@
-\subsection*{Mixing trees}
-To lower \(a(u,w)\) we would like to increase the share of
-four-port trees. The matching test must control the product of the
-counts for all the blocks in a group.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{blocks.pdf}
-\caption{Blocks before matching. A tipped edge is a port. Each leaf
-has three free sockets. The trees \(H_4\) and \(H_6\) use \(13/4\)
-and \(20/6\) vertices per port.}
-\label{fig:trees}
-\end{figure}
-
-\subsection*{What the matching sees}\label{compressed}
-In Figure~\ref{fig:trees} an arm carries a port, two leaves and an
-edge to a hub. The \(h\) arms of \(H_h\) meet one hub for \(h=4\)
-or split equally between adjacent hubs for \(h=6\). Although \(H_4\)
-is cheaper, its count is too large near a balanced cut. We will let
-\(H_6\) compensate for that excess.
-
-A matching sees only the string of bits on the \(6h\) sockets.
-Counting every way to complete the same string can overestimate
-the chance of a violation. For each string keep only the largest
-weight \(x^jz^Mv^d\) among its even completions. When \(0<zv\le1\le v\), the factor
-\((zv)^M v^{d-M}\) is largest when \(M\) is small and the
-excess \(d-M\) is large. These are the dangerous completions.
-
-Let \(W_h\) sum these maxima over the strings. We may discard a pair
-\((M,d)\) if another has smaller or equal \(M\) and larger or equal
-\(d-M\), with at least one strict inequality. For arbitrary positive
-weights use the same retained pairs to define \(W_h\). The normalized
-sum is
+\subsection*{Mixing trees}\label{compressed}
+The four-port tree \(H_4\) in Figure~\ref{fig:trees} costs even less
+per occurrence, but its count is too large near a balanced cut.
+The six-port tree \(H_6\) can compensate for that excess. With \(u\)
+copies of \(H_4\) and \(w\) of \(H_6\), the density is
 \[
-                 R_h=\frac{W_h}{(zv)^{h/2}(1+x^2)^{3h}} .
+                    a(u,w)=\frac{13u+20w}{4u+6w}.
 \]
-The first factor in the denominator accounts for half the ports.
-The second accounts for half the sockets, since matching pairs the
-two banks. Appendix~\ref{app:profiles} gives the finite computation.
+
+A matching sees only the bits at the free sockets. Many even
+labelings can give the same socket string. Counting them separately
+overestimates the chance of a violation. For each string we therefore
+keep only the completion of largest weight, favoring many one-ports
+and few mixed vertices.
+
+Lemma~\ref{lem:dense} bounds the product of these counts for
+\((u,w)=(499,141)\). Each group has \(9307\) vertices and \(2842\)
+ports. Proposition~\ref{prop:matching} gives a
+matching with the minority and cycle bounds. In particular, giving
+different bits to different components would violate the minority
+inequality, so the graph is connected.
+
+\subsection*{The gap before joining}
+A consistent assignment pays the baseline plus one per failure.
+For arbitrary even labels we pay one per mixed vertex and one per
+failed row. The minority inequality lets us round to a consistent
+assignment without increasing that bill (Lemma~\ref{lem:bill}).
+This gives \(R(9307/2842)=96552/95131\approx1.014937\) for the
+labeling problem. To obtain the same gap for TSP we have to connect
+the pieces.

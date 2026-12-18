@@ -1,13 +1,27 @@
 \section{From socket strings to the labeling gap}\label{app:matching}
 
-\begin{proof}[Proof of Theorem~\ref{thm:matching}]\leavevmode\phantomsection\label{proof:thm:matching}
+Form a group of \(499\) blocks \(H_4\) and \(141\) blocks \(H_6\).
+Match the \(N=17052k\) sockets of \(k\) groups per bank by a
+bijection. As \(x\) tends to zero the decay weakens. Can we still
+exclude violations with very few ones?
+
+\begin{proposition}\label{prop:matching}
+For every nonnegative integer \(B\) and all sufficiently large \(k\),
+there is a matching with the following properties.
+Every even labeling with \(d\) one-ports and \(M\) mixed vertices
+satisfies \(M\ge\min(d,5684k-d)\). If \(\mathcal P\) is a family of
+pairwise disjoint nonempty sets of matching edges, each meeting every
+group either zero or at least twice, then \(B|\mathcal P|\le k\).
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:matching}]\leavevmode\phantomsection\label{proof:prop:matching}
 Choose a uniform bijection. Compatible strings have the same number \(j\) of one-sockets in each bank. Complementing every bit
 preserves evenness, the minority and the mixed count, so a violation
 would give one with \(2j\le N\). Call a pair of strings bad if it has an
 even completion with \(M<d\) and \(M<2842k\). This includes every
 violation. Let \(A_j\) count bad pairs with \(j\) ones on each side.
 
-For \(0<x\le1\) choose \(z,v\) by Theorem~\ref{thm:dense}. A bad pair
+For \(0<x\le1\) choose \(z,v\) by Lemma~\ref{lem:dense}. A bad pair
 has a completion with
 \[
  z^M v^d=(zv)^M v^{d-M}\ge (zv)^{2842k-1}v=(zv)^{2842k}/z .
@@ -57,8 +71,43 @@ Larger members contribute at most \(k/2\) by disjointness and
 \(N=17052k\).
 \end{proof}
 
+Every component contains a block and hence ports. Coloring components
+differently would give a nonconstant port labeling without a mixed
+vertex, so the graph is connected. Contracting each group sends a
+cycle to a nonempty closed trail of matching edges, since the blocks
+are trees. Thus the packing bound controls edge-disjoint cycles.
+
+\subsection*{The gap before joining components}\label{sec:bill}
+First charge only for local choices. Balance as in
+Appendix~\ref{app:network} with \(t=1421s\), \(M=4tm\) and \(k=sD\)
+groups per bank per variable. Map each variable's signed slots
+bijectively to its \(5684k\) ports. Choose a bit per matching edge
+and an even mask on the edges from arms to hubs in each block.
+Parity fixes the other bits. Select a slot if its port bit equals its sign.
+
+With \(J=18614kn\) vertices, \(X\) mixed vertices and \(Y\) rows
+having an even number of selected slots, the cost in half-units is
+\[
+                         C=6J+8M+2(X+Y).
+\]
+We compare this cost with the best Boolean assignment.
+
+\begin{lemma}\label{lem:bill}
+For integers \(0<q\le p\) with \(95131p<96552q\), there exists \(r>0\)
+such that for each \(D>0\) and all sufficiently large \(s\), a fixed
+matching and port bijection work for every input. They give the bounds
+\[
+\begin{array}{ll}
+ \exists a,\ r e(a)\le m & \text{some labeling has }1421rC\le(95131r+2842)M,\\
+ \forall a,\ rm\le2r e(a)+2m & \text{every labeling has }1421rC+2842M\ge96552rM.
+\end{array}
+\]
+For \(m>0\) the test \(1421qrC\le p(95131r+2842)M\) distinguishes the
+promises given a \(p/q\)-approximate labeling.
+\end{lemma}
+
 \begin{proof}[Proof of Lemma~\ref{lem:bill}]\leavevmode\phantomsection\label{proof:lem:bill}
-Put \(r=2842(p+q)+1\). Theorem~\ref{thm:matching} with \(B=r\)
+Put \(r=2842(p+q)+1\). Proposition~\ref{prop:matching} with \(B=r\)
 gives the matching. Choose any port bijection. Constant bits throughout
 each variable give \(X=0\) and \(Y=4t e(a)\) for assignment \(a\).
 Conversely, rounding to each variable's majority port bit, with ties

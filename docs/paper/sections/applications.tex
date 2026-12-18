@@ -1,8 +1,7 @@
 \Needspace{17\baselineskip}
 \subsection*{Joining the pieces without losing the gap}\label{sec:applications}
-With \((u,w)=(499,141)\), the cost of consistency falls. Can a
-tour connect the pieces left by an assignment cheaply enough to
-preserve the entire gain?
+A connected variable graph can still leave closed cycles of selected
+rails. We must show that joining them costs arbitrarily little per row.
 
 \begin{theorem}\label{thm:hardness}
 For every fixed \(1\le\rho<96552/95131\), approximating metric TSP
@@ -19,10 +18,10 @@ variable graph or a long cycle through rows. The packing bound controls
 the former and the total length controls the latter. This makes joining
 cheap. In reverse, each mixed checker and each failed row forces an
 extra payment. These estimates give the realization required by
-Theorem~\ref{thm:transfer}.
+Proposition~\ref{prop:transfer}.
 
 \consequence{The metric gap}
 The gap rises from \(1.25\%\) for stars to approximately \(1.4937\%\)
 for the mixture. Prescribing endpoints changes the cost by a bounded
-amount. Appendix~\ref{app:applications} treats unweighted graphs and
+amount. Appendix~\ref{app:applications} treats graphic metrics and
 metrics with two distances.

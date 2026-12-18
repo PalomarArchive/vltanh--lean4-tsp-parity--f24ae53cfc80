@@ -27,7 +27,7 @@ theorem checker_count {d : Density} {a b m J groups : Nat}
     _ = d.H * (3*(13*a + 20*b)) * m := by ac_rfl
     _ = (4*a + 6*b) * (d.A*m) := by rw [← ratio]; ac_rfl
 
-/-- **Theorem** (`thm:transfer`). For a supplied realization, a sufficiently
+/-- **Proposition** (`prop:transfer`). For a supplied realization, a sufficiently
     cheap order decides the signed XOR promise by a single cost comparison. -/
 theorem transfer (d : Density) (f : Family) (path : Bool) (p q : Nat)
     (ratio : p * f.base d < q * (f.base d + d.H)) {X : Type} (s : Source X)

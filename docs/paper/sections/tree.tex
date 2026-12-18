@@ -1,16 +1,18 @@
+\Needspace{21\baselineskip}
 \section{Reducing the cost per occurrence}\label{sec:density}
-
-The decoding step of Lemma~\ref{lem:network} gives a reason to use
-fewer vertices. Even degrees force an even number of rails of odd
-multiplicity at each checker pair. Normalizing their bits by sign
-complements exactly two incidences, so the labeling is even. How many
-checker pairs can we save by testing only even labelings?
+The previous count rules out many labelings that a tour could never
+produce. At each checker pair an even number of rails have odd
+multiplicity. Normalizing by sign complements exactly two incidences.
+Thus the resulting bits form an \emph{even labeling}, with an even
+number of ones at every vertex.
 
 \subsection*{A three-port tree}
-The tree in Figure~\ref{fig:block} needs ten checker pairs per row,
-compared with twelve for the star. For a labeling with \(j\) ones at
-the free sockets, \(d\) one-ports and \(M\) mixed vertices, use weight
-\(x^j v^d z^M\). Summing over even labelings suffices for this tree.
+Testing the minority inequality only on even labelings lets the tree
+in Figure~\ref{fig:block} serve three ports with ten vertices. At
+each leaf the socket bits determine the bit on the edge to its parent.
+Working up the tree gives the count needed for a random matching
+(Lemma~\ref{lem:uniform}). The baseline falls to \(34\), giving
+\(R(10/3)=69/68\approx1.014706\).
 
 \begin{figure}[htbp]
 \centering
@@ -18,27 +20,3 @@ the free sockets, \(d\) one-ports and \(M\) mixed vertices, use weight
 \caption{The single tree with a port at each of the vertices \(A_i\). Green half-edges are sockets.}
 \label{fig:block}
 \end{figure}
-
-For each row of Table~\ref{tab:individual}, \(P^2/H\) is the normalized
-squared count. The row specifies an interval \((a/c,b/c]\) and
-degrees \(n,2n\) for \(P,H\). Put \(X=c(U+V)\), \(Y=aU+bV\),
-\(\widehat P=X^n P(Y/X)\) and \(\widehat H=X^{2n} H(Y/X)\).
-
-\begin{lemma}\label{lem:uniform}
-For each row and real numbers \(U\ge0,V>0\),
-\[
- 32X^2\widehat P^2+Y^2\widehat H < 32X^2\widehat H,\qquad
- (32X^2\widehat P^2)^j\le ((32X^2-Y^2)\widehat H)^j\quad(j\in\mathbb N).
-\]
-\end{lemma}
-
-\sketch{lem:uniform}
-Eliminate the leaves first, keeping a sum for each possible bit on
-the edge to the parent. After the interval substitution, the difference
-has nonnegative coefficients and a positive pure power of \(V\).
-
-\consequence{A single tree}
-The normalized squared count is at most \(1-x^2/32\) at \(x=Y/X\).
-This suffices for the matching argument in Appendix~\ref{app:tree}.
-The checker pairs cost \(30\) per row, so the total baseline is \(34\)
-and \(R(10/3)=69/68\).

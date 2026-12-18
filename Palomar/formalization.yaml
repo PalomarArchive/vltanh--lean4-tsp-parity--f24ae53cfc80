@@ -84,7 +84,7 @@ review:
 alignment:
   namespace: TSP
   statements:
-    - source: "thm:star"
+    - source: "lem:star"
       lean: Star.arbitrarilyLarge
       module: Palomar.Solution
       status: proved
@@ -114,12 +114,12 @@ alignment:
       module: Palomar.Solution
       status: proved
       note: Specialization to 99/98.
-    - source: "thm:path"
+    - source: "lem:path"
       lean: Star.pathTSP
       module: Palomar.Solution
       status: proved
       note: A terminal duplicating the hub preserves costs.
-    - source: "thm:dense"
+    - source: "lem:dense"
       lean: TSP.Barrier.realDecay
       module: Palomar.Solution
       status: proved
@@ -139,7 +139,7 @@ alignment:
       module: Palomar.Solution
       status: proved
       note: Finite density and factor bounds from the minority inequality and disjoint collision packing.
-    - source: "thm:matching"
+    - source: "prop:matching"
       lean: Dense.mixedGraph
       module: Palomar.Solution
       status: proved
@@ -174,7 +174,7 @@ alignment:
       module: Palomar.Solution
       status: proved
       note: The mixture with multiplicities 46 and 13.
-    - source: "thm:transfer"
+    - source: "prop:transfer"
       lean: TSP.Mixed.decision
       module: Palomar.Solution
       status: proved

@@ -1,36 +1,58 @@
+\Needspace{20\baselineskip}
 \section{The star construction}\label{sec:network}
+A star has a port at its center and three leaves, each with three free
+sockets. Place \(k\) stars on each side and match their \(9k\) sockets
+by a bijection. This gives \(8k\) vertices and \(2k\) ports. Parallel
+edges are allowed.
 
-\subsection*{Choosing a variable graph}
-A single star has a center with a port and three leaves, each with
-three free sockets. Take a left and a right bank of \(k\) stars each.
-A bijection between their \(N=9k\) sockets per bank gives a graph on
-\(8k\) vertices with \(2k\) ports. Parallel edges are allowed.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{blocks.pdf}
+\caption{Blocks before matching. A tipped edge is a port. Each leaf
+has three free sockets. The trees \(H_4\) and \(H_6\) use \(13/4\)
+and \(20/6\) vertices per port.}
+\label{fig:trees}
+\end{figure}
 
-The minority inequality controls the cost of decoding a tour. Building
-a tour poses a different problem. Even a consistent assignment can
-leave cycles of selected edges with no way out to a row. We want
-few such pieces so that joining them costs little.
+Why can a random pairing work? A nonconstant triple of socket bits
+forces a mixed leaf. This limits the number of strings that could
+violate the minority inequality. Two given strings with \(j\) ones
+each agree across a random pairing with probability \(1/\binom{9k}{j}\).
+Lemma~\ref{lem:star} uses this count to find a pairing that enforces
+the inequality and leaves few disjoint cycles.
 
-\Needspace{13\baselineskip}
-\begin{theorem}\label{thm:star}
-For every integer \(B\ge0\) and every sufficiently large \(k\), a connected
-pairing exists with the minority inequality for every labeling. After
-contracting each star, every family of edge-disjoint nonempty closed
-trails has size at most \(k/B\) when \(B>0\). More generally, any
-packing of disjoint nonempty matching-edge sets, each having no vertex
-of degree one after contraction, satisfies \(B|\mathcal P|\le k\).
+The star uses four vertices per port. Thus a row costs \(36\) for
+consistency and four for the equation. We want a tour to pay this
+baseline of \(40\) plus one for every failed row, up to a vanishing
+error per row.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:metric}
+Fix a rational \(1\le\rho<81/80\). There is an \(\epsilon>0\) such
+that for every fixed occurrence count \(D>0\) the star construction
+maps a nonempty regular XOR instance to an integer metric and a
+threshold \(T\) in polynomial time. If some assignment misses at most
+\(\epsilon m\) rows, a tour costs at most \(T\). If every assignment
+misses at least \((1/2-\epsilon)m\) rows, every tour costs more than
+\(\rho T\).
 \end{theorem}
 
-\sketch{thm:star}
-A nonconstant triple of socket bits forces a mixed leaf. This observation
-bounds the number of boundary strings that could violate the inequality.
-A random matching preserves a given pair with \(j\) ones per bank with
-probability \(1/\binom Nj\). Summing the weighted counts makes the
-expected number of surviving violations tend to zero. In the same
-matching, the expected number of short closed sets stays bounded.
-Long disjoint ones are few because only \(9k\) matching edges are available.
+\sketch{thm:metric}
+Copy each equation with the signings that preserve its truth value.
+Each variable occurs equally often with each sign. Replace each graph
+vertex by a pair of checkers, one per sign. The edges and ports become
+roads called rails. A common hub connects the rows. Select the rails
+of the assigned sign and double enough extra rails to join the closed
+pieces. Shortcut an Euler tour in the shortest path metric.
 
-\consequence{Cost of joining pieces}
-We can choose \(B\) as large as needed before fixing the star graph.
-A bounded cost per closed piece then adds arbitrarily little per port,
-while the minority inequality still holds for every labeling.
+Conversely, expand each tour step along a shortest path. Give each rail
+its sign if used an odd number of times and the opposite sign otherwise.
+Lemma~\ref{lem:network} shows that each mixed pair pays the same
+surcharge as a failed row. Majority rounding therefore fits the budget.
+
+\consequence{Tours and paths}
+Testing whether a \(\rho\)-approximate tour costs at most \(\rho T\)
+separates the source promises. Copying the hub as the second endpoint
+of a path preserves the tour cost (Lemma~\ref{lem:path}). Both problems
+are NP-hard to approximate for every fixed \(1\le\rho<81/80\),
+since we can round the factor up to a rational below \(81/80\).

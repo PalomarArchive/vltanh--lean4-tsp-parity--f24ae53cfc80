@@ -1,9 +1,48 @@
 \Needspace{10\baselineskip}
 \section{Counting ports after contraction}\label{app:barrier}
 
+Write \(P\ge8\) for the number of ports. They lie at distinct vertices.
+Indeed, setting just two ports at one vertex to one would give an even
+labeling with one mixed vertex and minority two. Call their vertices
+\emph{port vertices}. Delete them and index the remaining connected
+components by \(i\). A component of size \(s_i\) has at most \(2s_i+2\)
+edges to port vertices, since at least \(s_i-1\) edges are internal.
+
+The following incidence data suffice. Let \(e_{xy}=e_{yx}\) count
+direct edges between port vertices and \(f_{xi}\) edges from \(x\)
+to component \(i\). Thus
+\[
+   \sum_y e_{xy}+\sum_i f_{xi}=3,\qquad
+   c_i:=\sum_x f_{xi}\le 2s_i+2,\qquad V=P+\sum_i s_i .
+\]
+Test the minority inequality only on even labelings that give each
+component a single bit, including all its incident edges. The direct
+edges and the ports can take individual bits.
+
+Let \(N(x)=\{i:f_{xi}>0\}\). A \emph{collision} is a pair \(x\ne y\)
+such that
+\[
+                e_{xy}+\sum_{i\in N(x)} f_{yi}\ge2.
+\]
+Its support consists of \(x,y\) and the components in \(N(x)\).
+The support contains a cycle. In fact \(x\) and those components form
+a connected subgraph, and \(y\) sends at least two edges into it.
+A family of collisions with disjoint supports therefore gives a
+family of vertex-disjoint cycles of the same size.
+
+We prove a finite version of Theorem~\ref{thm:density} for these
+incidence data. Suppose the restricted minority inequality holds and every family of collisions
+with disjoint supports has size at most \(b\).
+Put \(a=V/P\) and \(\delta=(48+20b)/P\). Then
+\[
+   3P\le 2V+48+20b,\qquad
+   a\ge\frac32-\frac{\delta}{2},\qquad
+   R(a)\le\frac{36}{35}+\frac{\delta}{100}.
+\]
+
 \begin{proof}[Proof of Theorem~\ref{thm:density}]\leavevmode\phantomsection\label{proof:thm:density}
 Call a component \(i\) large if \(8c_i>P\).
-There are at most three incidences per port vertex, so the total
+Each port vertex has three ordinary edge incidences, so the total
 \(\sum_i c_i\) is at most \(3P\). Hence at most \(24\) components are large.
 
 Fix \(x\) with no large neighbor. Write

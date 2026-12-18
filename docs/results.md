@@ -47,7 +47,7 @@ For the particular trees with common weights, the cut at $79/80$ gives a stricte
 
 The checker density $A/H=3a$ counts checker pairs per row. [TSP.Mixed.limits](../TSP/Mixed.lean) evaluates the cost formula for the star, the three-port tree and the mixed construction. For stars $A/H=12$, so the half-unit baselines for metric, graphic of maximum degree four and graphic of maximum degree three are $80$, $180$ and $208$. The factors are $81/80=1.0125$, $181/180\approx1.005556$ and $209/208\approx1.004808$.
 
-Theorem 4.2 concerns metric tours and paths with prescribed endpoints. [The application appendix](paper/appendices/applications.tex) gives the restricted variants. The two-distance proof uses the unrestricted minority inequality for stars because deleting length-two steps can leave odd degrees.
+The [metric hardness theorem](paper/sections/applications.tex) concerns tours and paths with prescribed endpoints. [The application appendix](paper/appendices/applications.tex) gives the restricted variants. The two-distance proof uses the unrestricted minority inequality for stars because deleting length-two steps can leave odd degrees.
 
 ## Scope of the mixed reduction
 

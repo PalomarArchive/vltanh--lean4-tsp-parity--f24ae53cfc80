@@ -1,7 +1,10 @@
 \section{Constructing the target instances}\label{app:applications}
 
 \subsection*{Restricted metrics}\label{app:variants}
-The same construction works with other local costs. For tours and
+In a weighted graph we can split a vertex of degree four by inserting
+an arbitrarily cheap edge. In an unweighted graph this edge costs a
+full unit. To enforce degree three we use a different checker with
+distinct rail terminals. For tours and
 paths with prescribed endpoints, approximation at any fixed factor
 at least one and strictly below the indicated threshold is NP-hard.
 For distances one and two, degree counts neighbors at distance one.
@@ -28,14 +31,14 @@ row consumes a deficit at a row vertex or on its stem.
 \Needspace{9\baselineskip}
 \begin{proof}[Proof of Theorem~\ref{thm:hardness}]\leavevmode\phantomsection\label{proof:thm:hardness}
 We prove the restricted bounds at the same time by verifying the
-hypotheses of Theorem~\ref{thm:transfer}.
+hypotheses of Proposition~\ref{prop:transfer}.
 Here \(m\) counts the balanced rows. Use the balancing of
-Section~\ref{sec:network} with an even repetition count and pair
+Appendix~\ref{app:network} with an even repetition count and pair
 identical copies. Each variable has \(K\) slots of each sign,
 \(2Kn=3m\). Choose \(K\) an arbitrarily large multiple of \(4D_0\)
 and \(2842\), where \(D_0\) is the source occurrence count.
-Use Theorem~\ref{thm:matching} with \(K/2842\) groups per bank for
-the weighted and graphic cases, and Theorem~\ref{thm:star} with \(K\)
+Use Proposition~\ref{prop:matching} with \(K/2842\) groups per bank for
+the weighted and graphic cases, and Lemma~\ref{lem:star} with \(K\)
 stars per bank for two distances. Thus \(J/m=27921/2842\) or \(12\),
 respectively. The weighted and graphic constructions can equally use
 stars with \(J/m=12\), or the tree of Appendix~\ref{app:tree} with
@@ -214,7 +217,7 @@ above, since the tour has no proper cycle. Thus every mixed checker
 uses a deficit. A row with even \(h\) either has a deficit or omits its
 stem link by parity. Each omitted link consumes a separate deficit
 at its middle. This is the jump certificate, using the unrestricted
-minority bound of Theorem~\ref{thm:star}. Closing a path costs at most
+minority bound of Lemma~\ref{lem:star}. Closing a path costs at most
 two. To prescribe endpoints, remove them from a tour by shortcutting,
 break the remaining order and reattach them for at most four.
 
@@ -223,7 +226,7 @@ Fix a rational factor strictly below the chosen limit. For the
 strengthened inequality first choose a rational \(\beta'\le\beta\)
 close enough to retain the strict gap, then use the transformed
 \(p',q'\) from Appendix~\ref{app:transfer}. Use precision
-\(k\) from Theorem~\ref{thm:transfer}. Take \(\epsilon\le1/(42k)\).
+\(k\) from Proposition~\ref{prop:transfer}. Take \(\epsilon\le1/(42k)\).
 Choose \(B,g,L\) large and rational \(\xi\) small, then \(K\) large.
 Since \(n/m=3/(2K)\),
 \[

@@ -1,55 +1,45 @@
+\Needspace{29\baselineskip}
 \section{Transferring the gap to tours}\label{sec:transfer}
+The transfer requires a construction in each direction. From an
+assignment we need an order with a bound on the cost of joining its
+pieces. From any order we need to recover an assignment whose failures
+are paid for by the excess cost. We call these maps and their cost
+bounds a \emph{realization}.
 
-Can we connect the pieces cheaply and still decode a tour that visits
-them in an unexpected order?
+\subsection*{Comparing metrics}
+Measure cost in half-units. At checker density \(A/H=3a\), write
+\(D/H\) for the baseline per row. A gap of half a failure per row
+is one half-unit, so a realization gives the factor \(1+H/D\)
+(Proposition~\ref{prop:transfer}). Stars, three-port trees and mixed
+trees use \(12\), \(10\) and \(27921/2842\) checker pairs per row,
+respectively.
 
-Let \(m>0\) count signed rows, \(u\) the number failed by an assignment
-and \(A/H\) the checker density, with \(A\ge0,H>0\) integers.
-In this section \(D/H\) denotes the baseline cost per row, so
-\(D=6A+8H\) in the metric
-case. An order \(o\) is a tour or a path with prescribed endpoints,
-and \(C(o)\) is its cost times a fixed positive scale factor.
-
-A \emph{realization} at precision \(k\) (Appendix~\ref{app:transfer})
-supplies an integer metric. It sends each assignment to an order with
-bounds on the costs of its pieces and their connections. From each
-order it reads selected occurrences and accounts for their cost by
-local payments or by counting steps of length two.
-
-\begin{theorem}\label{thm:transfer}
-For nonnegative integers \(p,q\) with \(pD<q(D+H)\), set
-\(k=2H(p+q)+1\). Given a realization at precision \(k\), suppose an
-order \(o\) satisfies \(qC(o)\le pC(o')\) for every order \(o'\).
-The test
-\[
- qkH C(o)\le p(kD+2H)m
-\]
-accepts if some assignment has \(42k u\le m\), and rejects if every
-assignment has \(42k u+m\ge21km\).
-\end{theorem}
-
-\sketch{thm:transfer}
-Building the order costs at most \(Dm/H+42u+m/k\), including joins.
-In the other direction, round each variable to its majority value.
-A failed row either had even selected count or contained a slot changed by
-rounding. Charging for both gives \(C(o)\ge Dm/H+2u-m/k\) for the
-decoded assignment. The choice of \(k\) makes the errors smaller
-than the margin in \(pD<q(D+H)\).
-
-\consequence{Comparing metrics}
-At checker density \(A/H=3a\), the factor is \(1+H/D\).
-The rows below use \(D=6A+8H,\ 14A+12H,\ 16A+16H\), respectively.
-A graphic metric uses shortest paths in an unweighted graph.
-Each factor assumes the corresponding realization.
-\[
-\begin{array}{lccc}
- &\text{Stars}&\text{Three-port trees}&\text{Mixed trees}\\ \hline
- A/H &12&10&27921/2842\\[3pt]
- \text{Metric}&81/80&69/68&96552/95131\\
- &1.012500&\approx1.014706&\approx1.014937\\[3pt]
- \text{Graphic, degree }\le4 &181/180&153/152&30560/30357\\
- &\approx1.005556&\approx1.006579&\approx1.006687\\[3pt]
- \text{Graphic, degree }\le3 &209/208&177/176&247525/246104\\
- &\approx1.004808&\approx1.005682&\approx1.005774
-\end{array}
-\]
+In graphic TSP the distances are shortest path lengths in an unweighted
+graph of maximum degree~\(\Delta\). Expanding tour steps and shortcutting
+repeated visits give the same optimum as a shortest closed walk visiting
+every vertex. For \(\Delta\le2\) the graph is a path or a cycle. Double
+each path edge or go once around the cycle to get an optimal walk.
+At degree three, the first degree that permits branching, the hardness
+gap already reaches about \(0.5774\%\).
+\par\medskip
+{\centering\small
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lclrr@{}}
+\toprule
+Metric & \(D\) & Variable graph & Exact factor & Decimal \\
+\midrule
+\multirow{3}{*}{General} & \multirow{3}{*}{\(6A+8H\)} & Stars & \(81/80\) & \(1.012500\) \\
+ & & Three-port trees & \(69/68\) & \(1.014706\) \\
+ & & Mixed trees & \(96552/95131\) & \(1.014937\) \\
+\midrule[.3pt]
+\multirow{3}{*}{Graphic, \(\Delta\le4\)} & \multirow{3}{*}{\(14A+12H\)} & Stars & \(181/180\) & \(1.005556\) \\
+ & & Three-port trees & \(153/152\) & \(1.006579\) \\
+ & & Mixed trees & \(30560/30357\) & \(1.006687\) \\
+\midrule[.3pt]
+\multirow{3}{*}{Graphic, \(\Delta\le3\)} & \multirow{3}{*}{\(16A+16H\)} & Stars & \(209/208\) & \(1.004808\) \\
+ & & Three-port trees & \(177/176\) & \(1.005682\) \\
+ & & Mixed trees & \(247525/246104\) & \(1.005774\) \\
+\bottomrule
+\end{tabular*}\par}
+\medskip
