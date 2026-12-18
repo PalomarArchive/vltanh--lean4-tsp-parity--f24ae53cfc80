@@ -59,7 +59,8 @@ jobs:
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $header"
           python - <<'PY'
           import json, os, pathlib
-          opts = {"comparator_config_path": "comparator.json"}
+          opts = {"comparator_config_path": "comparator.json",
+                  "authorization_relationship": "I have approval from a responsible author or maintainer"}
           inputs = dict(repository=os.environ["GITHUB_REPOSITORY"], commit=os.environ["GITHUB_SHA"],
                         request_id="preflight001", mode="preflight", options=json.dumps(opts),
                         execution_profile=os.environ["PALOMAR_EXECUTION_PROFILE"],

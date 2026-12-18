@@ -28,3 +28,5 @@ automation:
         kernel reduction for finite comparisons.
 review:
   status: unchecked
+repository:
+  role: substantive-development
