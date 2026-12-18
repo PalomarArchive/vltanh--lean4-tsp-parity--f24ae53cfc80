@@ -8,7 +8,9 @@ project:
     factor from one up to but excluding 81/80. Mixing trees raises the
     limiting factor for the labeling problem to 96552/95131. A transfer
     theorem gives bounds for metric, graphic and two-distance costs
-    given a realization of the labels by tours or paths.
+    given a realization of the labels by tours or paths. The minority
+    inequality and a sublinear collision packing bound limit the
+    asymptotic metric factor of the framework to 36/35.
   authors:
     - The-Anh Vu-Le
   responsible_maintainers:
@@ -41,7 +43,8 @@ status:
     The star construction gives an integer metric, a cost comparison
     and a bound on distance-table updates. For mixed blocks Lean proves
     the boundary identity, matching existence, disjoint packings, the
-    common-weight ceiling and a labeling gap. The transfer theorem assumes
+    common-weight ceiling and a labeling gap. The density bound uses
+    incidence tables for the contracted graph. The transfer theorem assumes
     assignment and order maps, component bounds and decoding costs.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -69,9 +72,9 @@ fidelity:
     The paper constructs tours and paths for mixed blocks and proves the
     component and degree bounds that supply the transfer hypotheses.
     Lean treats mixed matchings as boundary strings with even masks.
-    The single-tree certificate uses integer homogeneous coordinates in
-    Lean and extends to real arguments on paper. The external XOR hardness
-    theorem and the polynomial-time interpretation are outside Lean.
+    The paper specializes the matching argument to the single tree and
+    interprets the incidence tables by graph contraction. The external
+    XOR hardness theorem and polynomial running time are outside Lean.
 review:
   status: agent-reviewed
   reviewers:
@@ -131,6 +134,11 @@ alignment:
       module: Palomar.Solution
       status: proved
       note: Obstruction for common weights.
+    - source: "thm:density"
+      lean: TSP.Parity.frameworkBound
+      module: Palomar.Solution
+      status: proved
+      note: Finite density and factor bounds from the minority inequality and disjoint collision packing.
     - source: "thm:matching"
       lean: Dense.mixedGraph
       module: Palomar.Solution
@@ -151,6 +159,11 @@ alignment:
       module: Palomar.Solution
       status: proved
       note: Quantitative tree and star comparisons and powers.
+    - source: "lem:uniform"
+      lean: TSP.Rates.realUniformDecay
+      module: Palomar.Solution
+      status: proved
+      note: Real interval estimates for the tree and the star, including all powers.
     - source: "lem:mixtures"
       lean: TSP.Rates.mixture
       module: Palomar.Solution

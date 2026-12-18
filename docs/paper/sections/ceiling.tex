@@ -1,4 +1,7 @@
-\subsection*{How much can the mixture improve?}
+\Needspace{19\baselineskip}
+\section{Limits of the parity framework}\label{sec:limits}
+
+\subsection*{What can common weights certify?}
 Increasing the proportion of \(H_4\) lowers the baseline. A single
 cut can rule out such an improvement if every choice of the common
 weights \(z,v\) makes the product too large there.
@@ -8,10 +11,10 @@ At \(x=79/80\), for every \(z,v>0\), the normalized profile maxima satisfy
 \[
   R_4>1,\qquad R_4^{85}R_6^{24}>1.
 \]
-Consequently, for \(a,c\in\mathbb N\), if \(a+c>0\) and \(R_4^aR_6^c\le1\) at this cut, then
+Consequently, for \(u,w\in\mathbb N\), if \(u+w>0\) and \(R_4^uR_6^w\le1\) at this cut, then
 \[
-  24a<85c,\qquad
-  1+\frac{1}{2(4+9(13a+20c)/(4a+6c))}<\frac{16443}{16201}.
+  24u<85w,\qquad
+  R(a(u,w))<\frac{16443}{16201}.
 \]
 \end{proposition}
 
@@ -20,9 +23,10 @@ Keep just one term from each maximum to obtain a lower bound.
 In logarithmic coordinates the logarithm of the resulting positive
 sum of monomials is convex. Supporting planes evaluated near its
 minimum cover all choices of the weights. The resulting strict bounds
-exclude \(24a\ge85c\) by factoring the \(24\)th power of the product.
+exclude \(24u\ge85w\) by factoring the \(24\)th power of the product.
 
 \consequence{Scope of the ceiling}
 The ceiling exceeds \(96552/95131\) by exactly \(81/1541217331\).
-Any improvement beyond it requires a different
-test, different blocks or a different cost formula.
+For a gap above \(1.5\%\), \eqref{eq:factor} requires
+\(a<88/27\), or \(u>12w\). This contradicts \(24u<85w\).
+Changing the proportions alone cannot reach that gap with this test.

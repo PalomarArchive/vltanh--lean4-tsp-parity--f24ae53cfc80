@@ -1,17 +1,7 @@
-\section{Reducing the cost per occurrence}\label{sec:density}
-
-Why use four vertices per port? If a block has \(V\) vertices and
-\(P\) ports, three occurrences per row require \(3V/P\) checker pairs
-per row. Keeping the row cost and the failure penalty fixed gives the
-limiting factor
-\[
-                 1+\frac{1}{2(4+9V/P)} .
-\]
-A smaller \(V/P\) gives a larger gap. The opportunity comes from
-the decoding step of Lemma~\ref{lem:network}. Even degrees force an
-even number of rails of odd multiplicity at each checker pair.
-Normalizing their bits by sign complements exactly two incidences, so
-the labeling is even. We can restrict the minority test accordingly.
+\subsection*{Mixing trees}
+To lower \(a(u,w)\) we would like to increase the share of
+four-port trees. The matching test must control the product of the
+counts for all the blocks in a group.
 
 \begin{figure}[htbp]
 \centering
@@ -30,11 +20,9 @@ is cheaper, its count is too large near a balanced cut. We will let
 \(H_6\) compensate for that excess.
 
 A matching sees only the string of bits on the \(6h\) sockets.
-Counting every way to complete the same string would overestimate
-the chance of a violation. Instead, for a string with \(j\) ones,
-give each even completion weight \(x^jz^Mv^d\), where \(M\) counts
-mixed vertices and \(d\) counts ports carrying one. Keep the largest
-weight. Indeed, when \(0<zv\le1\le v\), the factor
+Counting every way to complete the same string can overestimate
+the chance of a violation. For each string keep only the largest
+weight \(x^jz^Mv^d\) among its even completions. When \(0<zv\le1\le v\), the factor
 \((zv)^M v^{d-M}\) is largest when \(M\) is small and the
 excess \(d-M\) is large. These are the dangerous completions.
 
@@ -49,23 +37,3 @@ sum is
 The first factor in the denominator accounts for half the ports.
 The second accounts for half the sockets, since matching pairs the
 two banks. Appendix~\ref{app:profiles} gives the finite computation.
-
-\begin{theorem}\label{thm:dense}
-For each real \(0<x\le1\) there are \(0<z\le x^2,\ zv\le1\le v\) with
-\[
- R_4^{499}R_6^{141}\le1-x^2/100000 .
-\]
-\end{theorem}
-
-\sketch{thm:dense}
-Parity fixes the bit leaving each leaf. Enumerate the remaining choices
-at the hubs and bound the resulting maxima coefficient by coefficient
-on intervals of \(x\). For small \(x\) both ratios are below one.
-Near a balanced cut, apply \(\log t\le t-1\) to a weighted linear
-bound on the rescaled ratios. This controls the product even where
-\(R_4>1\).
-
-\consequence{A block mixture}
-Take \(499\) copies of \(H_4\) and \(141\) of \(H_6\) as a group.
-Its \(9307\) vertices serve \(2842\) ports. Every further copy of the
-group multiplies the normalized count by at most \(1-x^2/100000\).

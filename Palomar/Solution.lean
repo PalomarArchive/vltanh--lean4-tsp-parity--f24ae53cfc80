@@ -136,6 +136,21 @@ theorem uniformDecay (u v : Nat) (hv : 0 < v) :
   · simpa only [Nat.zero_mul, Nat.zero_add] using starLowMargin u v hv
   · exact starHighMargin u v hv
 
+open TSP.Mix
+
+/-- Lemma `lem:uniform`. The same interval comparisons at real coordinates. -/
+theorem realUniformDecay (u v : ℝ) (hu : 0 ≤ u) (hv : 0 < v) :
+    realMargin low (scale (10^20) (binomial 19) ++ List.replicate 18 0) (2*u+2*v) v ∧
+    realMargin high (List.replicate 10 0 ++ scale (17^17) (binomial 19) ++
+      List.replicate 10 0) (2*u+2*v) (u+2*v) ∧
+    realMargin (star true) (scale 256 (binomial 9) ++ List.replicate 10 0) (5*u+5*v) (3*v) ∧
+    realMargin (star false) (scale (32^5) (binomial 9)) (5*u+5*v) (3*u+5*v) := by
+  have hl : low = treeLowP := by unfold low; rw [lowTreeExpansion]; rfl
+  have hh : high = treeHighP := by unfold high; rw [highTreeExpansion]; rfl
+  rw [hl, hh, lowStarExpansion, highStarExpansion,
+    ← rhsTrees.1, ← rhsTrees.2, ← rhsStars.1, ← rhsStars.2]
+  exact realIntervals u v hu hv
+
 end TSP.Rates
 
 namespace TSP.Mix
@@ -219,3 +234,19 @@ theorem ratios :
     limit .dense .subcubic 247525 246104 := by
   exact limits
 end TSP.Mixed
+
+open Finset
+namespace TSP.Parity
+variable {p n : ℕ} (e : Fin p → Fin p → ℕ) (f : Fin p → Fin n → ℕ)
+
+theorem frameworkBound (s : Fin n → ℕ) (b : ℕ) (hp : 8 ≤ p)
+    (sym : ∀ x y, e x y = e y x)
+    (row : ∀ x, (∑ y, e x y) + ∑ i, f x i = 3)
+    (capacity : ∀ i, (∑ x, f x i) ≤ 2 * s i + 2)
+    (good : Minority e f) (pack : ∀ Q, Packing e f Q → #Q ≤ b) :
+    let a := ((p + ∑ i, s i : ℕ) : ℝ) / p
+    let δ := (48 + 20 * (b : ℝ)) / p
+    3 * p ≤ 2 * (p + ∑ i, s i) + 48 + 20 * b ∧
+      3/2 ≤ a + δ/2 ∧ 1 + 1/(18*a+8) ≤ 36/35 + δ/100 := by
+  exact barrier e f s b hp sym row capacity good pack
+end TSP.Parity

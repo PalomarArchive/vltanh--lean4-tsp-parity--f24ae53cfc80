@@ -1,48 +1,16 @@
-\section{Comparing block choices}\label{sec:comparisons}
-
-How much of the gain comes from enforcing evenness alone? Consider
-the tree in Figure~\ref{fig:block}. Its ten vertices serve three ports,
-so it needs ten checker pairs per row. Here the sum over all even
-completions is already small enough. We can compare it with the star
-by the same integer calculation.
-
-For each row of Table~\ref{tab:individual}, \(P^2/H\) is the normalized
-squared count. The row specifies an interval \((a/c,b/c]\) and
-degrees \(n,2n\) for \(P,H\). Put \(X=c(U+V)\), \(Y=aU+bV\),
-\(\widehat P=X^n P(Y/X)\) and \(\widehat H=X^{2n} H(Y/X)\).
-
-\begin{lemma}\label{lem:uniform}
-For each row and integers \(U\ge0,V>0\),
-\[
- 32X^2\widehat P^2+Y^2\widehat H < 32X^2\widehat H,\qquad
- (32X^2\widehat P^2)^j\le ((32X^2-Y^2)\widehat H)^j\quad(j\ge0).
-\]
-\end{lemma}
-
-\sketch{lem:uniform}
-Eliminate the leaves first, keeping a sum for each possible bit on
-the edge to the parent. After the interval substitution, the difference
-has nonnegative coefficients and a positive pure power of \(V\).
-
-\consequence{A single tree}
-The coefficient signs work over the reals too. The normalized squared
-count is at most \(1-x^2/32\) at \(x=Y/X\). Thus the matching argument
-applies with this tree alone, giving a candidate metric ratio of
-\(69/68\).
-
-\subsection*{Smaller mixtures}
-Can a short list of blocks approach the full gain? In the interval
+\subsection*{Integer comparisons}
+Which proportions work? In the interval
 calculation of Appendix~\ref{app:profiles}, \(P_h\) bounds the
 weighted count from above after clearing denominators and \(Q_h\)
 is its normalizing factor. Their ratio bounds \(R_h\).
 
 \Needspace{11\baselineskip}
 \begin{lemma}\label{lem:mixtures}
-For \((p,q)=(7,2)\) or \((46,13)\), take the corresponding interval
+For \((u,w)=(7,2)\) or \((46,13)\), take the corresponding interval
 substitutions of Appendix~\ref{app:cert}. For all integers
 \(U\ge0,V>0\) and \(j>0\),
 \[
-                  (P_4^p P_6^q)^j < (Q_4^p Q_6^q)^j .
+                  (P_4^u P_6^w)^j < (Q_4^u Q_6^w)^j .
 \]
 \end{lemma}
 
@@ -53,6 +21,32 @@ a weighted arithmetic mean bounds the product. Euclid's algorithm
 on the exponents gives a proof using only integers.
 
 \consequence{The gain from mixing}
-These mixtures give metric ratios \(1359/1339\) and \(8901/8770\).
-The latter is close to \(96552/95131\). To turn any such calculation
-into a tour bound we need to relate the baseline to an actual graph.
+The corresponding baselines give factors \(1359/1339\) and
+\(8901/8770\). To prove a matching exists for an even larger share
+of \(H_4\), we quantify the decay for every real \(x\).
+
+\Needspace{13\baselineskip}
+\subsection*{The joint estimate}
+The exponents \(499,141\) give a larger ratio of four-port to
+six-port trees than \(46,13\), since \(499\cdot13-46\cdot141=1\).
+How much decay survives this change?
+
+\begin{theorem}\label{thm:dense}
+For each real \(0<x\le1\) there are \(0<z\le x^2,\ zv\le1\le v\) with
+\[
+ R_4^{499}R_6^{141}\le1-x^2/100000 .
+\]
+\end{theorem}
+
+\sketch{thm:dense}
+Parity fixes the bit leaving each leaf. Enumerate the remaining choices
+at the hubs and bound the resulting maxima coefficient by coefficient
+on intervals of \(x\). For small \(x\) both ratios are below one.
+Near a balanced cut, apply \(\log t\le t-1\) to a weighted linear
+bound on the rescaled ratios. This controls the product even where
+\(R_4>1\).
+
+\consequence{A block mixture}
+Take \(499\) copies of \(H_4\) and \(141\) of \(H_6\) as a group.
+Its \(9307\) vertices serve \(2842\) ports. Every further copy of the
+group multiplies the normalized count by at most \(1-x^2/100000\).

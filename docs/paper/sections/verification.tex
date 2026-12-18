@@ -1,10 +1,14 @@
+\Needspace{13\baselineskip}
 \subsection*{Scope of the Lean proofs}
 The \href{https://github.com/vltanh/lean4-tsp-approximation-hardness}{Lean development}
 proves Theorems~\ref{thm:metric} and~\ref{thm:path} through the
 distance table and the cost test. For the mixture it proves the
 boundary calculation, decay, matching, common-weight obstruction and
-labeling gap. The integer comparisons in Section~\ref{sec:comparisons}
-are formalized. The real extension for the single tree is on paper.
+labeling gap. It verifies Theorem~\ref{thm:density} for the incidence
+tables \(e,f\), the real inequalities of Lemma~\ref{lem:uniform}
+and the integer comparisons of Lemma~\ref{lem:mixtures}. The paper
+interprets the tables by graph contraction and specializes the matching
+argument to the single tree.
 
 Theorem~\ref{thm:transfer} in Lean assumes a realization. The proof
 of Theorem~\ref{thm:hardness} in Appendix~\ref{app:applications}

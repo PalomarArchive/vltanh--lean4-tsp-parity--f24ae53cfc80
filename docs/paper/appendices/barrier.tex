@@ -1,0 +1,50 @@
+\Needspace{10\baselineskip}
+\section{Counting ports after contraction}\label{app:barrier}
+
+\begin{proof}[Proof of Theorem~\ref{thm:density}]\leavevmode\phantomsection\label{proof:thm:density}
+Call a component \(i\) large if \(8c_i>P\).
+There are at most three incidences per port vertex, so the total
+\(\sum_i c_i\) is at most \(3P\). Hence at most \(24\) components are large.
+
+Fix \(x\) with no large neighbor. Write
+\(h_y=e_{xy}+\sum_{i\in N(x)} f_{yi}\).
+We claim \(h_y\ge2\) for some \(y\ne x\). Otherwise give bit one to
+the direct edges at \(x\), to the components in \(N(x)\), and to the
+port at \(x\). Give port \(y\ne x\) the bit \(h_y\), and set all
+remaining bits to zero. Vertex \(x\) sees four ones and each other
+port vertex sees \(2h_y\). All vertices without ports are monochromatic.
+The number \(d\) of one-ports satisfies
+\[
+  8d\le 8+8\sum_y e_{xy}+8\sum_{i\in N(x)}c_i
+     \le 8+P\Bigl(\sum_y e_{xy}+|N(x)|\Bigr)
+     \le 8+3P\le4P .
+\]
+Thus the minority is \(d\), but just \(d-1\) vertices are mixed.
+
+Take a maximum family of collisions with disjoint supports. Let \(H\)
+consist of their port endpoints, so \(|H|\le2b\). Mark every large
+component and every component incident to \(H\). The set \(K\) of
+marked components has size at most \(24+3|H|\).
+
+Every port vertex \(x\) outside \(H\) and its direct neighbors meets
+a marked component. Otherwise the claim gives a collision \((x,y)\).
+Since \(y\) is adjacent to \(x\) or to a component touching \(x\),
+it too lies outside \(H\). All the components touching \(x\) avoid
+the chosen supports, so we could add \((x,y)\), a contradiction.
+Counting the exceptional port vertices and the marked incidences gives
+\[
+  P\le4|H|+\sum_{i\in K}c_i
+    \le 4|H|+2(V-P)+2|K|
+    \le 2(V-P)+48+20b .
+\]
+This proves the density bound. For \(D=18a+8\) we have
+\(D\ge35-9\delta\) and \(D\ge26\), since \(V\ge P\). Hence
+\[
+ R(a)-\frac{36}{35}=\frac{35-D}{35D}
+       \le\frac{9\delta}{35\cdot26}\le\frac{\delta}{100}.
+\]
+If \(P\to\infty\) and \(b/P\to0\), then
+\(\delta=48/P+20b/P\to0\). The density estimate gives
+\(a\ge3/2-\epsilon\) eventually for every \(\epsilon>0\).
+Taking the upper limit in the last display proves the factor bound.
+\end{proof}

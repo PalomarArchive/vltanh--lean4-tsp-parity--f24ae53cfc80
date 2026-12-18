@@ -22,7 +22,6 @@ assignment traces and order readouts. Source hardness is external.
 
 @[expose] public section
 set_option synthInstance.maxSize 2048
-
 noncomputable section
 open Finset
 
@@ -36,7 +35,6 @@ abbrev Stub (k : ℕ) := Fin k × I × I
 abbrev Pairing (k : ℕ) := Equiv.Perm (Stub k)
 def readBit {k : ℕ} (s : Bank k) (e : Stub k) := s e.1 e.2.1 e.2.2
 def agrees {k : ℕ} (π : Pairing k) (s t : Bank k) := ∀ e, readBit s e = readBit t (π e)
-
 section
 variable {k n : ℕ}
 structure Side (k : ℕ) where (port : Fin k → Bool) (spoke : Fin k → Triple) (stub : Bank k)
@@ -224,7 +222,6 @@ def locateSlot (D t : ℕ) : Fin D × Fin t × Bool ≃ Fin (2*(t*D)) :=
     finProdFinEquiv)).trans (finProdFinEquiv.trans (finCongr (show D*(t*2) = 2*(t*D) by ring)))
 def pattern (b x y : Bool) (j : I) := if j = 0 then x else if j = 1 then y else b ^^ x ^^ y
 def leftOver (x y : Bool) (j : I) := if j = 0 then y else x
-
 theorem patterns : ∀ (b x y z w : Bool) (j : I),
     pattern b x y j = pattern b z w j → leftOver x y j = leftOver z w j →
     x = z ∧ y = w := by
@@ -245,7 +242,6 @@ def wire (A : XOR m n D) (t : ℕ) (p : Fin (4*t*m) × I) :
   let x := A.occ (q.1,p.2)
   (x.1,pattern (A.rhs q.1) q.2.2.1 q.2.2.2 p.2,
     locateSlot D t (x.2,q.2.1,leftOver q.2.2.1 q.2.2.2 p.2))
-
 theorem wire_injective (A : XOR m n D) (t : ℕ) : Function.Injective (wire A t) := by
   rintro ⟨i,j⟩ ⟨u,v⟩ h
   unfold wire at h
@@ -267,7 +263,6 @@ end Star
 
 /-! ## Integer distances, tours and paths -/
 namespace Journey
-
 section
 variable {X E : Type}
 structure Net (X E : Type) where (a b : E → X) (w : E → ℕ) (pos : ∀ e, 0 < w e)
@@ -302,10 +297,8 @@ def subdivide (M : Mesh X R B) (l : ℕ) : Net (Site X B l) (Segment R B l) wher
   w := Sum.elim M.rail.w (fun p => M.path.w p.1)
   pos := by rintro (e|⟨b,i⟩); exact M.rail.pos e; exact M.path.pos b
 end Journey
-
 namespace Star
 open Journey
-
 section
 variable {k n m l D : ℕ}
 abbrev Rails (n k : ℕ) := Fin n × Link k
@@ -333,7 +326,6 @@ def pathWeight : Bundle n m k → ℕ
   | .inl _ => 2
   | .inr (.inl _) => 1
   | .inr (.inr _) => 2
-
 theorem positive_weight (p : Bundle n m k) : 0 < pathWeight p := by
   rcases p with p|q|i <;> exact Nat.zero_lt_succ _
 def frame (T : Template k) (F : Formula m n k) (l : ℕ) :
@@ -380,7 +372,6 @@ def Reduction (p q : ℕ) :=
       ∃ T : Template (2*(t*D)), MetricGap (D:=D) l t T ∧ Decides (D:=D) p q l t T
 end
 end Star
-
 namespace Journey
 variable {X : Type}
 def terminal (d : X → X → ℕ) (root : X) : Option X → Option X → ℕ
@@ -400,7 +391,6 @@ def PathGap (p q r M : ℕ) (yes no : Prop) (d : X → X → ℕ) (s t : X) : Pr
     (yes → q * fare d s o t ≤ p * ((80*r+8)*M)) ∧
     (no → p * ((80*r+8)*M) < q * fare d s o t)
 end Journey
-
 namespace Star
 open Journey
 def PathReduction (p q : ℕ) : Prop :=
@@ -420,15 +410,12 @@ end Star
 
 namespace Star
 variable {k m n r : ℕ}
-
 theorem arbitrarilyLarge (B : ℕ) : ∃ K : ℕ, ∀ k ≥ K, ∃ π : Pairing k,
     Good π ∧ Connected π ∧ Sparse π B ∧ Thin π B := by sorry
-
 theorem unboundedGap (p q : ℕ) (_hp : q ≤ p) (hq : 0 < q) (ratio : 80*p < 81*q) :
     ∃ r : ℕ, 3 ≤ r ∧ p*(80*r+8) + 108*q < q*(81*r) ∧
       ∃ K : ℕ, ∀ l ≥ K, ∃ T : Template (2*l),
         Good T.π ∧ Connected T.π ∧ Sparse T.π r ∧ Thin T.π r ∧ Gap T r := by sorry
-
 theorem xorGap (p q : ℕ) (hp : q ≤ p) (hq : 0 < q) (ratio : 80*p < 81*q) :
     ∃ r : ℕ, 3 ≤ r ∧ p*(80*r+8) + 108*q < q*(81*r) ∧
     ∀ D : ℕ, 0 < D → ∃ t : ℕ, 0 < t ∧ ∃ T : Template (2*(t*D)),
@@ -440,7 +427,6 @@ theorem xorGap (p q : ℕ) (hp : q ≤ p) (hq : 0 < q) (ratio : 80*p < 81*q) :
       ((∀ d, r*m ≤ 2*r*errors A d + 2*m) → ∀ w : Flow n (4*t*m) (2*(t*D)) r,
         EvenFlow T (balanceXOR A t) w → Spanning T (balanceXOR A t) w →
         81*r*(4*t*m) ≤ networkCost T (balanceXOR A t) w + 108*(4*t*m)) := by sorry
-
 theorem compareCost {T : Template k} {p q : ℕ} (_hq : 0 < q)
     (sep : p*(80*r+8) + 108*q < q*(81*r)) (gap : Gap T r)
     (hm : 0 < m) (F : Formula m n k) (w : Flow n m k r)
@@ -449,12 +435,9 @@ theorem compareCost {T : Template k} {p q : ℕ} (_hq : 0 < q)
       q * networkCost T F w ≤ p * networkCost T F u) :
     (Yes r F → q * networkCost T F w ≤ p * ((80*r+8)*m)) ∧
     (No r F → p * ((80*r+8)*m) < q * networkCost T F w) := by sorry
-
 theorem metricTSP (p q : ℕ) (hp : q ≤ p) (hq : 0 < q) (ratio : 80*p < 81*q) :
     Reduction p q := by sorry
-
 theorem ratio99 : Reduction 99 98 := by sorry
-
 theorem pathTSP (p q : ℕ) (hp : q ≤ p) (hq : 0 < q) (ratio : 80*p < 81*q) :
     PathReduction p q := by sorry
 end Star
@@ -486,7 +469,6 @@ def times (b : Nat) (q : Poly) : Poly → Poly
   | [] => List.replicate q.length 0
   | a :: t => plus (scale a ((b :: q) ++ List.replicate t.length 0)) (0 :: times b q t)
 end TSP.Hom
-
 namespace TSP.Block
 open TSP.Hom
 def mul (p q : Poly) : Poly := List.casesOn q [] (fun a t => times a t p)
@@ -529,7 +511,6 @@ def star (low : Bool) : Poly :=
     (List.replicate (if low then 15 else 10) 0)
 def binomial (n : Nat) : Poly := Nat.rec (motive := fun _ => Poly) [1] (fun _ q => mul q [1,0,1]) n
 end TSP.Block
-
 namespace TSP.Rates
 open TSP.Hom TSP.Block
 def low := (lowTree.drop 6).take 29
@@ -537,7 +518,6 @@ def high := (highTree.drop 1).take 30
 def decay (p r : Poly) (x y : Nat) : Prop :=
   32 * (ev x y p ^ 2 * x^2) + y^2 * ev x y r < 32 * (ev x y r * x^2) ∧
   ∀ n : Nat, (32 * (ev x y p ^ 2 * x^2))^n ≤ ((32*x^2-y^2)*ev x y r)^n
-
 theorem uniformDecay (u v : Nat) (hv : 0 < v) :
     decay low (scale (10^20) (binomial 19) ++ List.replicate 18 0) (2*u+2*v) v ∧
     decay high (List.replicate 10 0 ++ scale (17^17) (binomial 19) ++
@@ -621,14 +601,25 @@ def sharpRate (r : Row) (x y : Nat) : Prop :=
   ∀ n : Nat, 0 < n →
     (ev x y (actualTop 4 r) ^ 46 * ev x y (actualTop 6 r) ^ 13)^n <
     (ev x y (base 4 r) ^ 46 * ev x y (base 6 r) ^ 13)^n
+/- The real evaluator has a separate auxiliary matcher from Hom.ev. -/
+set_option bootstrap.genMatcherCode false in
+def value (u v : ℝ) : Poly → ℝ
+  | [] => 0
+  | a :: t => a * u ^ t.length + v * value u v t
+def realMargin (p r : Poly) (x y : ℝ) : Prop :=
+  32 * (value x y p ^ 2 * x^2) + y^2 * value x y r < 32 * (value x y r * x^2) ∧
+  ∀ j : ℕ, (32 * (value x y p ^ 2 * x^2))^j ≤ ((32*x^2-y^2)*value x y r)^j
 end TSP.Mix
-
 namespace TSP.Rates
-open TSP.Mix
-
+open TSP.Mix TSP.Hom TSP.Block
+theorem realUniformDecay (u v : ℝ) (hu : 0 ≤ u) (hv : 0 < v) :
+    realMargin low (scale (10^20) (binomial 19) ++ List.replicate 18 0) (2*u+2*v) v ∧
+    realMargin high (List.replicate 10 0 ++ scale (17^17) (binomial 19) ++
+      List.replicate 10 0) (2*u+2*v) (u+2*v) ∧
+    realMargin (star true) (scale 256 (binomial 9) ++ List.replicate 10 0) (5*u+5*v) (3*v) ∧
+    realMargin (star false) (scale (32^5) (binomial 9)) (5*u+5*v) (3*u+5*v) := by sorry
 theorem mixture (x y : Nat) (hy : 0 < y) :
     actualRate first x y ∧ actualRate middle x y ∧ actualRate last x y := by sorry
-
 theorem weightedMixture (x y : Nat) (hy : 0 < y) :
     sharpRate first x y ∧ sharpRate middle x y ∧
     sharpRate penultimate x y ∧ sharpRate endpoint x y := by sorry
@@ -646,7 +637,6 @@ def R (x : ℝ) (h : ℕ) (z v : ℝ) := count h x z v (enumerate h) / ((1+x^2)^
 def limit (a c : ℕ) : ℝ := 1 + 1 / (2*(4+9*(13*(a:ℝ)+20*c)/(4*a+6*c)))
 end TSP.Barrier
 open TSP.Mix TSP.Barrier
-
 namespace Dense.Block
 abbrev Leaf := Fin 3 → Bool
 abbrev Arm := Bool → Leaf
@@ -664,7 +654,6 @@ def ports (s : Bits h) (es : List ℕ) := (assignment h (counts s) es).2
 def value (x z v : ℝ) (s : Bits h) :=
   x^ones s * z^splits s * maximum z v ((masks h).map (assignment h (counts s)))
 end Dense.Block
-
 namespace Dense
 abbrev Stub (k : ℕ) := Fin k × Fin 17052
 abbrev Bank (k : ℕ) := Stub k → Bool
@@ -711,16 +700,12 @@ def Good (π : Pairing k) : Prop :=
     let d := ports s e + ports t f
     min d (5684*k-d) ≤ mixed s e + mixed t f
 end Dense
-
 namespace TSP.Barrier
-
 theorem realDecay {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) :
     ∃ z v : ℝ, 0 < z ∧ 1 ≤ v ∧ z*v ≤ 1 ∧ z ≤ x^2 ∧
       R x 4 z v ^ 499 * R x 6 z v ^ 141 ≤ 1 - x^2/100000 := by sorry
-
 theorem strictBounds {z v : ℝ} (hz : 0 < z) (hv : 0 < v) :
     1 < R (79/80) 4 z v ∧ 1 < R (79/80) 4 z v ^ 85 * R (79/80) 6 z v ^ 24 := by sorry
-
 theorem commonCeiling {z v : ℝ} (hz : 0 < z) (hv : 0 < v)
     {a c : ℕ} (h : 0 < a+c)
     (test : R (79/80) 4 z v ^ a * R (79/80) 6 z v ^ c ≤ 1) :
@@ -728,10 +713,8 @@ theorem commonCeiling {z v : ℝ} (hz : 0 < z) (hv : 0 < v)
 end TSP.Barrier
 
 namespace Dense
-
 theorem mixedGraph (B : ℕ) : ∃ K : ℕ, ∀ k ≥ K, ∃ π : Pairing k, Good π ∧ Thin π B := by sorry
 end Dense
-
 namespace Dense.Bill
 set_option maxHeartbeats 3000000
 variable {k h M m n a D : ℕ} {π : Pairing k}
@@ -772,17 +755,13 @@ def Gap (p q r t : ℕ) (π : Pairing k) (A : Star.XOR m n D)
     ((∃ d, r*Star.errors A d ≤ m) → q*(1421*r*C w) ≤ p*((95131*r+2842)*M)) ∧
     ((∀ d, r*m ≤ 2*r*Star.errors A d + 2*m) → p*((95131*r+2842)*M) < q*(1421*r*C w)))
 end Dense.Bill
-
 namespace Dense.Block
 open TSP.Mix TSP.Barrier
-
 theorem profileIdentity {h : ℕ} {x z v : ℝ}
     (hx : 0 < x) (hz : 0 < z) (hv : 1 ≤ v) (hb : z*v ≤ 1) :
     (∑ s : Bits h, value x z v s) = count h x z v (enumerate h) := by sorry
 end Dense.Block
-
 namespace Dense.Bill
-
 theorem billGap (p q : ℕ) (_hp : q ≤ p) (_hq : 0 < q) (ratio : 95131*p < 96552*q) :
     ∃ r : ℕ, 0 < r ∧ p*(95131*r+2842)+2842*q < q*(96552*r) ∧
     ∀ D : ℕ, 0 < D → ∃ K : ℕ, ∀ s ≥ K, 0 < s ∧
@@ -823,7 +802,6 @@ structure Equation where
   hs : 1 ≤ s
   ht : s ≤ 2
   parity : (h + s) % 2 = 0
-
 /-- Checker count per equation is A/H. -/
 structure Density where (A H : Nat) (pos : 0 < H)
 def Density.tree : Density := ⟨10, 1, by decide⟩
@@ -879,7 +857,6 @@ structure Metric where
   diag : ∀ i j, d i j = 0 ↔ i = j
   symm : ∀ i j, d i j = d j i
   triangle : ∀ i j k, d i k ≤ d i j + d j k
-
 namespace Metric
 def graphic (g : Metric) : Prop := ∀ i j, i ≠ j → ∃ z, g.d i z = 1 ∧ g.d i j = 1 + g.d z j
 def maxUnitDegree (g : Metric) (k : Nat) : Prop :=
@@ -913,7 +890,6 @@ def Tour.cost {t : Target kind path} (walk : Tour t) : Nat :=
   | [] => 0
   | i :: tail => t.g.along (if path then none else some i) i tail
 structure Source (X : Type) where (eqs : List (Clause X)) (nonempty : 0 < eqs.length)
-
 namespace Source
 def m (s : Source X) := s.eqs.length
 def unsat (s : Source X) (σ : X → Bool) := total (Clause.bad (Lit.after σ)) s.eqs
@@ -974,14 +950,12 @@ end TSP
 namespace TSP.Mixed
 def limit (d : Density) (f : Family) (p q : Nat) : Prop :=
   0 < f.base d ∧ q * (f.base d + d.H) = p * f.base d
-
 theorem decision (d : Density) (f : Family) (path : Bool) (p q : Nat)
     (ratio : p * f.base d < q * (f.base d + d.H)) {X : Type} (s : Source X)
     (g : Realization s f path (precision p q d) d) (o : Tour g.target)
     (approx : ∀ u : Tour g.target, q * o.cost ≤ p * u.cost) :
     (s.Yes (precision p q d) → g.accept p q o = true) ∧
     (s.No (precision p q d) → g.accept p q o = false) := by sorry
-
 theorem ratios :
     limit .tree .metric 69 68 ∧ limit .tree .graphic 153 152 ∧
     limit .tree .subcubic 177 176 ∧ limit .tree .two 403 402 ∧
@@ -993,3 +967,34 @@ theorem ratios :
     limit .dense .metric 96552 95131 ∧ limit .dense .graphic 30560 30357 ∧
     limit .dense .subcubic 247525 246104 := by sorry
 end TSP.Mixed
+
+/-! ## The density bound for the parity framework -/
+namespace TSP.Parity
+variable {p n : ℕ} (e : Fin p → Fin p → ℕ) (f : Fin p → Fin n → ℕ)
+
+def Minority : Prop :=
+  ∀ (t : Fin p → Fin p → ℕ) (S : Finset (Fin n)) (l : Fin p → ℕ),
+    (∀ x y, t x y = t y x) → (∀ x y, t x y ≤ e x y) → (∀ x, l x ≤ 1) →
+    let w := fun x => l x + ((∑ y, t x y) + ∑ i ∈ S, f x i)
+    (∀ x, Even (w x)) →
+    min (∑ x, l x) (p - ∑ x, l x) ≤ #{x | w x = 2}
+
+def touch (x : Fin p) := univ.filter fun i => 0 < f x i
+def boundary (x y : Fin p) := e x y + ∑ i ∈ touch f x, f y i
+def ends (a : Fin p × Fin p) : Finset (Fin p) := {a.1, a.2}
+
+def Packing (Q : Finset (Fin p × Fin p)) : Prop :=
+  (∀ a ∈ Q, a.1 ≠ a.2 ∧ 2 ≤ boundary e f a.1 a.2) ∧
+  (Q : Set _).Pairwise fun a b =>
+    Disjoint (ends a) (ends b) ∧ Disjoint (touch f a.1) (touch f b.1)
+
+theorem frameworkBound (s : Fin n → ℕ) (b : ℕ) (hp : 8 ≤ p)
+    (sym : ∀ x y, e x y = e y x)
+    (row : ∀ x, (∑ y, e x y) + ∑ i, f x i = 3)
+    (capacity : ∀ i, (∑ x, f x i) ≤ 2 * s i + 2)
+    (good : Minority e f) (pack : ∀ Q, Packing e f Q → #Q ≤ b) :
+    let a := ((p + ∑ i, s i : ℕ) : ℝ) / p
+    let δ := (48 + 20 * (b : ℝ)) / p
+    3 * p ≤ 2 * (p + ∑ i, s i) + 48 + 20 * b ∧
+      3/2 ≤ a + δ/2 ∧ 1 + 1/(18*a+8) ≤ 36/35 + δ/100 := by sorry
+end TSP.Parity

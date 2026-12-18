@@ -25,40 +25,47 @@
 
 \begin{document}
 \begin{abstract}
-We give a reduction from regular ternary XOR to symmetric metric TSP
-using a graph that charges each minority occurrence of a variable to a
-vertex incident to both bits. Pairing stars gives hardness below
-\(81/80\) for tours and for paths with prescribed endpoints.
-Restricting the count to even labelings allows a denser graph.
-We weight each boundary string by its best completion and obtain
-\(96552/95131\) by mixing trees. We bound the improvement possible
-with common weights and give variants for graphic and two-distance
-metrics. The Lean proofs cover the star reduction through tours and
-paths, and the mixed construction through its labeling gap.
+We give a parity framework for proving hardness of approximation
+for the metric traveling salesman problem. Each occurrence of a
+Boolean variable is a port of a graph. A tour induces edge bits,
+and each vertex incident to both bits pays for one change in rounding
+to a consistent assignment. With \(a\) vertices per port, the limiting
+metric factor is \(R(a)=1+1/(18a+8)\). Pairing stars gives \(81/80\).
+A tree with three ports gives \(69/68\), and mixing trees gives
+\(96552/95131\) for tours and paths with prescribed endpoints.
+We prove a converse. Under the minority inequality and a sublinear
+bound on vertex-disjoint cycles, \(a\ge3/2-o(1)\), so the asymptotic factor
+is at most \(36/35\). Lean verifies the star reduction through tours
+and paths, the mixed construction through its labeling gap, and the
+density bound for the contracted incidence data.
 \end{abstract}
 \maketitle
 
 \input{sections/introduction}
 \input{sections/stars}
 \input{sections/network}
+\input{sections/tree}
 \input{sections/compressed}
+\input{sections/comparisons}
 \input{sections/dense}
 \input{sections/bill}
-\input{sections/ceiling}
-\input{sections/comparisons}
 \input{sections/transfer}
 \input{sections/applications}
+\input{sections/ceiling}
+\input{sections/barrier}
 \input{sections/verification}
 
 \clearpage
 \appendix
 \input{appendices/stars}
 \input{appendices/network}
+\input{appendices/tree}
+\input{appendices/certificate}
 \input{appendices/profiles}
 \input{appendices/matching}
-\input{appendices/ceiling}
-\input{appendices/certificate}
 \input{appendices/transfer}
 \input{appendices/applications}
+\input{appendices/ceiling}
+\input{appendices/barrier}
 \input{references}
 \end{document}

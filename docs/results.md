@@ -13,10 +13,11 @@ The [manuscript](paper/main.pdf) uses the same minority inequality in different 
 | Joint real decay | [TSP.Mix.decay](../TSP/Parity/Product.lean) | The [homogeneous substitution](../TSP/Parity/Bridge.lean) bounds each maximum by a coefficient envelope. A weighted linear inequality and the logarithm bound control the product. |
 | Integer mixtures | [TSP.Rates.mixture and weightedMixture](../Palomar/Solution.lean) | Compare integer homogeneous polynomials for the specified mixtures. The weighted arithmetic and geometric mean argument uses Euclidean descent. |
 | Matching the blocks | [Dense.graph](../TSP/Parity/Mixture.lean) | [Boundary maxima](../TSP/Parity/Boundary.lean) and joint decay bound compatible bad pairs. The binomial tail after twice the mode is geometric. Counting disjoint sets uses the same random bijection. |
+| Structural density bound | [TSP.Parity.barrier and framework_limit](../TSP/Parity/Density.lean) | A local even labeling forces a repeated hit or a large component. A maximum packing of collisions bounds the number of exceptional ports. Count the marked components and their incidences. |
 | Common-weight ceiling | [TSP.Barrier.ceiling](../TSP/Parity/BarrierWeights.lean) | Evaluate the first listed option at the fixed cut. A lower bound in logarithmic coordinates rules out the offending slopes. |
 | Mixed labeling gap | [Dense.Bill.reduction](../TSP/Parity/Bill.lean) | Use the mixed matching. Constant assignments preserve the balanced XOR cost, and majority rounding loses at most the mixed count. |
 | Conditional transfer | [TSP.Mixed.transfer](../TSP/Mixed.lean) | Bound the trace on yes instances. Charge failed rows and minority changes to a ledger or to jump deficits on no instances. |
-| Individual blocks | [TSP.Rates.uniformDecay](../Palomar/Solution.lean) | Reconstruct the tree and star recurrences, clear the interval substitution and check coefficient margins in the kernel. |
+| Individual blocks | [TSP.Rates.uniformDecay and realUniformDecay](../Palomar/Solution.lean), [real interval proof](../TSP/Parity/RealIntervals.lean) | Reconstruct the tree and star recurrences, clear the interval substitution and check coefficient margins in the kernel. |
 | Hardness applications | [Mathematical proof](paper/appendices/applications.tex) | The pairing, network and transfer arguments require the realization and complexity steps below. |
 
 ## Reading the statements
@@ -27,7 +28,20 @@ For the star, a tour omits the base city from the list and pays the last return.
 
 In the mixed model a boundary string records a bit per matched socket. The leaf bits follow from parity. The even mask at the hubs fixes the remaining bits, including the central edge in the six-port block. The Lean pairing result uses this representation. The connectivity and cycle statements following the matching theorem in the paper interpret the encoded graph by contracting its blocks.
 
-The integer parameterization uses a nonnegative first coordinate and positive second coordinate. The right endpoint is included and the shared endpoint belongs to the interval on its left. Real decay for the 499 and 141 mixture has a direct Lean proof. The appendix uses a real extension of the integer single-tree calculation and a separate specialization of the matching proof on paper.
+The interval parameterization uses a nonnegative first coordinate and positive second coordinate. The right endpoint is included and the shared endpoint belongs to the interval on its left. The tree and star estimates use the same coefficient comparison over the integers and the reals. The specialization of the matching argument to the three-port tree is on paper. For the 499 and 141 mixture, Lean proves the real decay estimate and constructs a matching.
+
+## Limits of the metric factor
+
+The [density theorem](paper/sections/barrier.tex) concerns the metric cost $9a+4$ and a source gap of half a failure per row. Lean takes the direct-edge multiplicities, the port-to-component multiplicities and the component sizes as inputs. It assumes the degree and capacity inequalities, the minority bound on even labelings constant on each portless component, and a bound $b$ on collisions with disjoint supports. For $P$ ports and $V$ vertices, it proves
+
+$$
+3P \le 2V+48+20b, \qquad
+R(V/P) \le \frac{36}{35} + \frac{48+20b}{100P}.
+$$
+
+The paper derives the incidence data by deleting port vertices. Each collision support contains a cycle, so a sublinear bound on vertex-disjoint cycles gives $b=o(P)$. For any sequence of such tables with $P$ tending to infinity, Lean proves the eventual density estimate and the upper limit of $36/35$ on the factor. The bound leaves open whether a graph family can approach $V/P=3/2$. It does not extend directly to weighted cut amplifiers.
+
+For the particular trees with common weights, the cut at $79/80$ gives a stricter ceiling. The difference between $16443/16201$ and $96552/95131$ is exactly $81/1541217331$.
 
 ## Scope of the mixed reduction
 
@@ -35,8 +49,6 @@ The integer parameterization uses a nonnegative first coordinate and positive se
 * A [realization](../TSP/Defs.lean) must produce a metric, an order for each assignment, a trace with joining and rounding bounds, and a readout for every order. The full application needs the sign paths, the choice of paired occurrence slots, the global component count and their connection to the costs of actual tours. The graphic and degree restrictions, path modifications and jump accounting must hold for these same target graphs.
 * [Local covers](../TSP/Gadgets.lean), [decoding](../TSP/Decode.lean), [cost arithmetic](../TSP/Budget.lean) and [affine rescaling](../TSP/Rescale.lean) supply parts of this proof. [TSP.Mixed.limits](../TSP/Mixed.lean) is a statement about the ratios of baselines. A baseline identity does not prove that its realization exists.
 * [TSP.transfer](../TSP/Transfer.lean) makes exclusion relative to a source hardness predicate and the efficiency of the composed decision procedure. Lean does not establish NP-hardness of regular XOR or polynomial running time in a machine model. These complexity steps apply to the star case as well.
-
-At the common-weight ceiling the remaining numerical distance from the mixed labeling ratio is exactly 81/1541217331. The obstruction applies to the stated rate test at 79/80. It places no bound on unrelated approximation reductions.
 
 ## Checks and comparison with the paper
 

@@ -1,0 +1,54 @@
+\section{Counting labelings of a tree}\label{app:tree}
+
+Figure~\ref{fig:block} gives the tree for \(J/m=10\).
+Its spine is \(A_1,C_1,A_2,C_2,A_3\). The tree has ten vertices,
+three ports and nineteen sockets.
+For even completions let \(W\) sum \(x^jv^d z^M\) as in
+Section~\ref{sec:density}. For binary-indexed vectors put
+\[
+ T(U,V,B)_h=\sum_{h+i+j+l\ {\rm even}}
+       U_iV_jB_l\,z^{[h+i+j+l=2]} .
+\]
+With \(X=(1,x),\,P=(1,v)\), eliminate the leaves first. This gives
+\[
+ L=T(X,X,X),\quad E=T(L,L,P),\quad C=T(E,X,X),\quad W=C\cdot T(C,L,P).
+\]
+Take \((v,z)=(10/x^2,x^2/10)\) up to \(1/2\), then \((x^{-4},1/17)\).
+
+Let \(W_*\) denote the weighted sum \(W\) for the star in Appendix~\ref{app:star}.
+The rows for Lemma~\ref{lem:uniform} use the following polynomials.
+\begin{table}[htbp]
+\caption{Homogeneous comparisons for the single tree and the star.}\label{tab:individual}
+\centering
+\(\begin{array}{crll}
+(c,a,b)&n&P&H\\ \hline
+(2,0,1)&28&10^{10}W&10^{20}(1+x^2)^{19}\\
+(2,1,2)&29&17^{10}x^{11}W&17^{17}x^{10}(1+x^2)^{19}\\
+(5,0,3)&14&16W_*&256(1+x^2)^9\\
+(5,3,5)&9&32^3 x^3 W_*&32^5(1+x^2)^9
+\end{array}\)
+\end{table}
+
+\begin{proof}[Proof of Lemma~\ref{lem:uniform}]\leavevmode\phantomsection\label{proof:lem:uniform}
+For the tree, clear the vertex weights with the pairs \((10,x^2)\)
+or \((17,1)\), and the ports with \((x^2,10)\) or \((x^4,1)\).
+The recurrence gives \(x^6 P\) or \(xP\), respectively. For the star
+sum over the three triple counts with their binomial multiplicities.
+Expand by convolution, replacing each \(x^i\) at degree \(d\) by
+\(c^{d-i}(U+V)^{d-i}(aU+bV)^i\).
+The difference in the first inequality has positive coefficients
+except at indices \(0,1\) of \(V\) in the rows with \(a=0\), where
+they vanish. The pure \(V\) term gives strictness. Take powers after
+subtraction.
+\end{proof}
+
+Taking \(U,V\) with \(Y/X=x\) in the appropriate interval gives
+\(W^2/((zv)^3(1+x^2)^{19})\le1-x^2/32\). Using a sum over completions
+in place of their maximum only increases the bound. The proof of
+Theorem~\ref{thm:matching} applies with a tree per group, replacing
+\(17052\) by \(19\), \(2842\) by \(3\), and the factor \(x^2\) by
+\(O(x^2)\). Indeed \(0<zv\le1\le v\) and \(z\le x^2\) in both intervals.
+To realize this choice in Appendix~\ref{app:applications}, take \(K\)
+divisible by three and use \(K/3\) trees per bank. Each bank has \(K\)
+ports, the signing and cycle arguments apply to these trees, and
+\(J/m=10\) in the metric cost calculation.

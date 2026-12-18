@@ -48,6 +48,7 @@ import all TSP.Parity.DenseIslands
 import all TSP.Parity.DenseMode
 import all TSP.Parity.DenseMoment
 import all TSP.Parity.DenseSpec
+import all TSP.Parity.Density
 import all TSP.Parity.Distances
 import all TSP.Parity.Envelope
 import all TSP.Parity.EnvelopeTests
@@ -72,6 +73,7 @@ import all TSP.Parity.Product
 import all TSP.Parity.Projection
 import all TSP.Parity.Rate
 import all TSP.Parity.Readback
+import all TSP.Parity.RealIntervals
 import all TSP.Parity.Reduction
 import all TSP.Parity.Routes
 import all TSP.Parity.Shortcut
@@ -105,13 +107,17 @@ meta def paperResults : List (String × Name) :=
    ("Mixture", ``TSP.Rates.mixture),
    ("Weighted mixture", ``TSP.Rates.weightedMixture),
    ("Matching", ``Dense.graph),
+   ("Asymptotic ceiling", ``TSP.Parity.framework_limit),
+   ("Framework bound", ``TSP.Parity.barrier),
    ("Ceiling", ``TSP.Barrier.ceiling),
    ("Labeling gap", ``Dense.Bill.reduction),
    ("Transfer", ``TSP.Mixed.transfer),
+   ("Real intervals", ``TSP.Rates.realUniformDecay),
    ("Individual blocks", ``TSP.Rates.uniformDecay)]
 
 meta def solutionResults : List Name :=
   [``TSP.Rates.uniformDecay,
+   ``TSP.Rates.realUniformDecay,
    ``TSP.Rates.mixture,
    ``TSP.Rates.weightedMixture,
    ``TSP.Mixed.decision,
@@ -126,6 +132,7 @@ meta def solutionResults : List Name :=
    ``TSP.Barrier.realDecay,
    ``TSP.Barrier.strictBounds,
    ``TSP.Barrier.commonCeiling,
+   ``TSP.Parity.frameworkBound,
    ``Dense.mixedGraph,
    ``Dense.Block.profileIdentity,
    ``Dense.Bill.billGap]

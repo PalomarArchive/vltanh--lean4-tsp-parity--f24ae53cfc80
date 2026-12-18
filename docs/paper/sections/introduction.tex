@@ -2,18 +2,16 @@
 In the metric traveling salesman problem (TSP) a tour visits every city
 once and returns to its start. Its cost is the sum of the distances
 traveled. A path visits every city once between prescribed endpoints.
-For either problem, approximation within any fixed factor
-\(1\le\rho<81/80\) is NP-hard, even for integer distances.
+Our starting point is a question about reductions from parity
+equations. If a failed equation costs one extra unit, how cheaply can
+a tour encode a satisfied equation while keeping all occurrences of a
+variable consistent?
 
-Where does \(81/80\) come from? Suppose a system of parity equations
-costs \(40\) per row to encode, and a tour pays one extra unit for
-each failed row. If almost satisfiable systems are hard to distinguish
-from those in which every assignment misses nearly half the rows,
-the limiting cost ratio is
-\[
-                     \frac{40+1/2}{40}=\frac{81}{80}.
-\]
-What if the tour uses different values of the same variable in different rows?
+We give a framework in which the choice of a graph for each variable
+determines this cost. Two conditions matter. The graph must charge
+enough for inconsistent values to pay for correcting them, and it must
+leave few closed pieces to join into a tour. The same conditions that
+make the reduction work impose a lower bound on its cost.
 
 \subsection*{Prior work}
 Karlin, Klein and Oveis Gharan \cite{kko} gave a randomized metric TSP
@@ -67,12 +65,57 @@ Rounding to a majority value changes exactly the number of occurrences
 on the right. Each change can spoil at most one row. Thus a unit charge
 per mixed vertex pays for making the variable consistent.
 
-The stars of Section~\ref{sec:network} enforce the inequality for every
-labeling. They account for \(36\) of the \(40\) units per row.
-Section~\ref{sec:density} reduces this cost by testing only \emph{even}
-labelings, in which every vertex sees an even number of ones. Counting
-each pattern visible to a matching just once lets us use denser trees
-and reach \(96552/95131\).
+\subsection*{From density to hardness}
+Write \(a=V/P\) for the number of vertices per port. Each vertex
+requires a pair of checkers costing three units. The three occurrences
+in a row therefore cost \(9a\) for consistency, and the row itself
+costs four. The source gap approaches half a failure per row. When
+the cost of joining pieces is negligible, the limiting metric factor is
+\begin{equation}\label{eq:factor}
+ R(a)=\frac{9a+4+1/2}{9a+4}=1+\frac{1}{18a+8}.
+\end{equation}
+
+Start with stars. Their four vertices per port give a baseline of
+\(40\), hence \(R(4)=81/80\). Theorems~\ref{thm:metric}
+and~\ref{thm:path} give the reduction for tours and paths with
+prescribed endpoints. Stars enforce the minority inequality on every
+labeling. A tour, however, induces an \emph{even} labeling, one with
+an even number of ones at each vertex. Testing only these labelings
+lets a tree with ten vertices serve three ports. Its baseline is
+\(34\), giving \(69/68\).
+
+We can vary the density further. Write \(H_h\) for the tree with \(h\)
+ports in Figure~\ref{fig:trees}. A group of \(u\) copies of \(H_4\)
+and \(w\) of \(H_6\) has
+\[
+                  a(u,w)=\frac{13u+20w}{4u+6w}.
+\]
+The table gives the factors from \eqref{eq:factor}. The combinatorial
+question is which choices admit a matching with both required properties.
+\[
+\begin{array}{lcc}
+\text{Variable graph} & a & R(a) \\ \hline
+\text{Stars} & 4 & 81/80\\
+\text{Three-port trees} & 10/3 & 69/68\\
+(u,w)=(7,2) & 131/40 & 1359/1339\\
+(u,w)=(46,13) & 429/131 & 8901/8770\\
+(u,w)=(499,141) & 9307/2842 & 96552/95131
+\end{array}
+\]
+For \((499,141)\), we count each string visible to the matching only
+once, using its most dangerous even completion. Theorem~\ref{thm:matching}
+constructs the graph. Theorem~\ref{thm:hardness} gives NP-hardness
+for every fixed \(1\le\rho<96552/95131\) for both metric problems.
+
+\subsection*{How far can this go?}
+Proposition~\ref{prop:barrier} bounds the gain from varying \(u,w\)
+with common weights. A different argument applies even if we change
+the blocks and the matching test entirely. Theorem~\ref{thm:density}
+shows that, if vertex-disjoint cycles number \(o(P)\), the minority
+inequality for even labelings forces \(a\ge3/2-o(1)\). Thus the
+framework has an asymptotic ceiling of \(36/35\). The argument
+counts how many ports can share a connected region without creating
+a cheap inconsistent labeling.
 
 \subsection*{Source promise}
 A regular ternary XOR instance has \(m\) equations over bits, with

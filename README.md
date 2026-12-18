@@ -2,7 +2,15 @@
 
 [![Lean Action CI](https://github.com/vltanh/lean4-tsp-approximation-hardness/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-tsp-approximation-hardness/actions/workflows/lean.yml?query=branch%3Amain)
 
-How much does a tour have to pay when occurrences of the same Boolean variable disagree? Pairing stars gives a reduction from regular ternary XOR to the metric traveling salesman problem (TSP). Lean proves the gap for tours and paths with prescribed endpoints at every rational factor from $1$ up to but excluding **$81/80$**. Mixing trees raises the threshold to **$96552/95131$** for a labeling problem. The manuscript gives the construction that realizes this stronger bound by tours. [Manuscript (PDF)](docs/paper/main.pdf) · [Manuscript source](docs/paper/) · [Regular XOR promise](https://eccc.weizmann.ac.il/report/2002/073/)
+How much does a tour have to pay when occurrences of a Boolean variable disagree? The reduction from regular ternary XOR to metric TSP represents each variable by a graph. Its density $a$ is the number of vertices per occurrence. The limiting factor is
+
+$$
+R(a)=1+\frac{1}{18a+8}.
+$$
+
+Stars give **$81/80$**, a three-port tree gives **$69/68$**, and mixing trees gives **$96552/95131$**. The minority inequality and a sublinear bound on vertex-disjoint cycles limit the framework to **$36/35$** asymptotically. The optimal density is open.
+
+[Manuscript (PDF)](docs/paper/main.pdf) · [Manuscript source](docs/paper/) · [Regular XOR promise](https://eccc.weizmann.ac.il/report/2002/073/)
 
 ![A star with a port at its center, a four-port tree with one hub, and a six-port tree with adjacent hubs. Each leaf has three free sockets.](docs/figures/blocks.svg)
 
@@ -32,30 +40,38 @@ The Challenge states the bounds independently of the proof library. The Solution
 | `TSP.Barrier.realDecay`, `Dense.mixedGraph` | Joint decay for $499$ four-port trees and $141$ six-port trees yields a pairing with the even minority inequality and a bound on disjoint edge sets. |
 | `Dense.Bill.billGap` | The labeling cost separates the XOR promises below $96552/95131$. |
 | `TSP.Barrier.strictBounds`, `TSP.Barrier.commonCeiling` | At $x=79/80$ the common-weight test forces the metric threshold below $16443/16201$. |
-| `TSP.Rates.uniformDecay`, `TSP.Rates.mixture`, `TSP.Rates.weightedMixture` | Integer polynomial inequalities certify individual blocks and additional mixtures. |
+| `TSP.Rates.uniformDecay`, `TSP.Rates.realUniformDecay` | Homogeneous polynomial comparisons for a single tree and a star at integer and real coordinates. |
+| `TSP.Rates.mixture`, `TSP.Rates.weightedMixture` | Integer polynomial inequalities for the smaller mixtures. |
+| `TSP.Parity.frameworkBound` | For $P$ ports, $V$ vertices and disjoint collision packing bounded by $b$, the incidence conditions imply $3P \le 2V+48+20b$. |
 | `TSP.Mixed.decision`, `TSP.Mixed.ratios` | Given a realization, a cost test transfers the promise to metric, graphic and two-distance instances at the corresponding ratios. |
 
-For the mixed construction, the Lean proof stops before joining components into tours. The [application proof](docs/paper/appendices/applications.tex) supplies the realization. The NP-hardness interpretation uses the external XOR theorem and polynomial-time arguments on paper.
+Lean proves the star reduction through tours and prescribed paths. For the single tree it checks the interval estimates. For the mixture it proves the matching and labeling gap. The [application proof](docs/paper/appendices/applications.tex) supplies the tour realization for the mixture. The NP-hardness interpretation uses the external XOR theorem and polynomial-time arguments on paper.
 
 ## Proof outline
 
 With $m$ balanced rows and $J$ checkers the baseline is $3J+4m$. Each mixed vertex pays for one change during majority rounding. Each failed row costs one more unit. Stars use $J=12m$, so the limiting costs per row are $40$ and $40+1/2$. Their ratio is $81/80$.
 
-A block with $V$ vertices and $P$ ports uses $3V/P$ checkers per row. The limiting factor becomes
+Each balanced row uses three occurrences. If $a=V/P$, the consistency cost is $9a$ per row, so the baseline is $9a+4$. A group with $u$ four-port trees and $w$ six-port trees has $a=(13u+20w)/(4u+6w)$.
 
-$$
-1+\frac{1}{2(4+9V/P)}.
-$$
+| Graph | Vertices per port | Metric factor |
+| --- | --- | --- |
+| Star | $4$ | $81/80$ |
+| Three-port tree | $10/3$ | $69/68$ |
+| $(u,w)=(7,2)$ | $131/40$ | $1359/1339$ |
+| $(u,w)=(46,13)$ | $429/131$ | $8901/8770$ |
+| $(u,w)=(499,141)$ | $9307/2842$ | $96552/95131$ |
 
-The four-port tree is the cheapest of the pictured blocks, but its weighted count is too large near a balanced cut. Multiplying the block counts before estimating them lets the six-port tree offset this excess. The mixture uses $9307$ vertices for $2842$ ports, giving $96552/95131$.
+The common-weight test requires $24u<85w$. A gap above $1.5\%$ would require $u>12w$. Other choices of graph face a [structural bound](docs/paper/sections/barrier.tex). A port with only small neighboring components either forces a cycle or gives an even labeling that violates the minority inequality. Counting the components needed to serve the ports yields $a\ge 3/2-o(1)$ when every family of vertex-disjoint cycles has size $o(P)$.
 
 | Stage | Lean |
 | --- | --- |
 | Pair stars and balance occurrences | [Islands](TSP/Parity/Islands.lean), [Source](TSP/Parity/Source.lean) |
 | Build a connected flow and decode it | [Lift](TSP/Parity/Lift.lean), [Projection](TSP/Parity/Projection.lean) |
 | Compute distances and compare orders | [Reduction](TSP/Parity/Reduction.lean), [Decision](TSP/Parity/Decision.lean), [Path](TSP/Parity/Path.lean) |
+| Check the tree and star estimates over the reals | [RealIntervals](TSP/Parity/RealIntervals.lean) |
 | Count even completions and prove decay | [Boundary](TSP/Parity/Boundary.lean), [Product](TSP/Parity/Product.lean) |
 | Match trees, round labels and bound the ratio | [Mixture](TSP/Parity/Mixture.lean), [Bill](TSP/Parity/Bill.lean), [BarrierWeights](TSP/Parity/BarrierWeights.lean) |
+| Bound the density and metric factor | [Density](TSP/Parity/Density.lean) |
 | Transfer costs given a realization | [Decode](TSP/Decode.lean), [Mixed](TSP/Mixed.lean) |
 
 ## Prior work
