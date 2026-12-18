@@ -1,4 +1,8 @@
-import TSP.Completeness
+module
+
+public import TSP.Completeness
+
+@[expose] public section
 
 /-! Link a trace for each assignment and a projected ledger for each tour
 to the approximation-to-decision theorem. The hypotheses refer to the

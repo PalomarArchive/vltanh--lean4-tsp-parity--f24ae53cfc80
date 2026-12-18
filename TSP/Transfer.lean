@@ -1,5 +1,9 @@
-import TSP.Problem
-import TSP.Budget
+module
+
+public import TSP.Problem
+public import TSP.Budget
+
+@[expose] public section
 
 /-! The approximation-to-decision step. This file does not postulate the
 existence of a compiler from SAT or of a graph construction. Its inputs

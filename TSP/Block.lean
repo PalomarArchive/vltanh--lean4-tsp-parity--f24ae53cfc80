@@ -1,4 +1,8 @@
-import TSP.Intervals
+module
+
+public import TSP.Intervals
+
+@[expose] public section
 
 /-! Reconstruct the coefficient inputs for both random graph templates.
     No data files are opened by Lean. -/

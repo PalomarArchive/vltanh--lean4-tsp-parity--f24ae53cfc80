@@ -1,5 +1,9 @@
-import TSP.Block
-import TSP.Decode
+module
+
+public import TSP.Block
+public import TSP.Decode
+
+@[expose] public section
 
 /-! Graph interfaces and the counting steps common to Theorems 2 and 7.
     Labels denote edges or ports, so reusing a label identifies its bit.

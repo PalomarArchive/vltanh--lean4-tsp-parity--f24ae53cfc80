@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-!
 An exact interval certificate. The list [a₀, …, aₙ] denotes

@@ -1,4 +1,8 @@
-import TSP.Amplifier
+module
+
+public import TSP.Amplifier
+
+@[expose] public section
 
 /-! An integer first-moment argument for all positive stub counts.
     Write the uniform decay factor as a/(a+1). Both j/N and (j/N)²

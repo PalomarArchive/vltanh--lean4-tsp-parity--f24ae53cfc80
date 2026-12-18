@@ -1,4 +1,8 @@
-import TSP.Transfer
+module
+
+public import TSP.Transfer
+
+@[expose] public section
 
 /-! Completeness costs and connection counts of §§7, 9, 11, 13.
 The local choices are encoded by their numbers of edges. Realizing

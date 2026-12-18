@@ -1,4 +1,8 @@
-import TSP.Decode
+module
+
+public import TSP.Decode
+
+@[expose] public section
 
 /-! Exact cost accounting. The graph-to-list interface keeps the local
 hypotheses visible, including credits for isolated vertices and components. -/

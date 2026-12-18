@@ -1,4 +1,8 @@
-import TSP.Local
+module
+
+public import TSP.Local
+
+@[expose] public section
 
 /-! Majority decoding (§8 and §13), with explicit variable names, signs,
     occurrence multiplicity and the meaning of a violated ternary equation. -/

@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-! Counts and costs in §§6–9. Costs are in half-units, except where noted. -/
 namespace TSP

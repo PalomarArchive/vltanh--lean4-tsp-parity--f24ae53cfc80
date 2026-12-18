@@ -1,4 +1,8 @@
-import TSP.Budget
+module
+
+public import TSP.Budget
+
+@[expose] public section
 
 /-! The degree-three gadgets of §§11 and 13. -/
 namespace TSP.Gadgets

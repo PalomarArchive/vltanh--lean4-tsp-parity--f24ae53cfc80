@@ -1,4 +1,8 @@
-import TSP.Decode
+module
+
+public import TSP.Decode
+
+@[expose] public section
 
 /-! Turning an arbitrary RHS into four equivalent unit-RHS clauses. -/
 namespace TSP.Balance

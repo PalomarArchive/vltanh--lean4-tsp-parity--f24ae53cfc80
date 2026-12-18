@@ -1,4 +1,8 @@
-import TSP.Decode
+module
+
+public import TSP.Decode
+
+@[expose] public section
 
 /-! Target instances and the source promise. Vertex labels are Fin n.
     All target distances are integers after the uniform scaling of §9. -/

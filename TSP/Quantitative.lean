@@ -1,4 +1,8 @@
-import TSP.Intervals
+module
+
+public import TSP.Intervals
+
+@[expose] public section
 
 /-! A quantitative strengthening of both polynomial certificates.
 On the common-denominator scale, the relative deficit is at least

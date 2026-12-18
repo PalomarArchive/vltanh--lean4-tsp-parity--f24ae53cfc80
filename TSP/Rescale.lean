@@ -1,4 +1,8 @@
-import TSP.Completeness
+module
+
+public import TSP.Completeness
+
+@[expose] public section
 
 /-! Corollary 9. Rescale lengths 1 and 2 to c+d and 2c+d
     respectively. Then β = (2c+d)/(2(c+d)), so 2β-1 = c/(c+d).
