@@ -1,6 +1,6 @@
 # Parity graphs and approximation hardness for TSP
 
-[Manuscript](paper/metric_tsp_69_68.pdf) · [Sections 14–15](paper/compressed.tex) · [Palomar submission](PALOMAR.md) · [Challenge](Challenge.lean) · [Solution](Solution.lean) · [Proof coverage](PROOFS.md)
+[Manuscript](paper/metric_tsp_69_68.pdf) · [Sections 14–16](paper/compressed.tex) · [Palomar submission](PALOMAR.md) · [Challenge](Challenge.lean) · [Solution](Solution.lean) · [Proof coverage](PROOFS.md)
 
 The main question is how far above one the approximation hardness of symmetric metric TSP can be pushed. Section 15 of the manuscript proposes NP-hardness at every fixed ratio strictly below **8901/8770**, approximately **1.01493729**. This includes 68/67, 69/68, 99/98 and 101/100. The endpoint is open in this argument. The manuscript awaits independent review.
 
@@ -25,6 +25,10 @@ An even labeling at a four-incidence vertex has zero, two or four selected incid
 Randomly pairing the free stubs only tests the boundary bits. Multiple internal completions of a given string survive the same matchings. Taking the maximum weight among completions before summing over strings avoids an exponential overcount. A four-port tree alone fails the large-cut test. Combining it with a six-port tree controls the product at every point. A weighted arithmetic–geometric mean inequality allows 46 four-port and 13 six-port trees per group.
 
 That group has 858 vertices and 262 ports, or 1287/131 checker pairs per source equation. The metric baseline is three units per pair plus four per equation, totaling 4385/131. The limiting no case adds half a unit per equation. Dividing gives the first ratio above. The final improvement over 7 and 2 is small. The main gain comes from counting boundary strings.
+
+## How much room remains
+
+At the single point $x=79/80$, Section 16 rules out every mixture with at least 85 four-port blocks per 24 six-port blocks, even allowing arbitrary common positive weights. The resulting ceiling is **16443/16201**. The proposed metric limit lies less than $6.34 \times 10^{-8}$ below it. This ceiling applies only to this two-block rate test with the stated cost model. The proof combines convexity with [eight exact rational checks](scripts/barrier.py). It is outside the Palomar claims.
 
 The separate star template handles arbitrary, possibly odd, assignments in the two-distance construction. Rescaling gives proposed limits $1+(2β-1)/402$ and $1+(2β-1)/410$ for the strengthened triangle inequality.
 

@@ -168,3 +168,55 @@ The bound is uniform on both upper subintervals. It suffices to take the smaller
 
 A group now has 262 ports, 858 vertices and 1572 stubs. Take \(t\) groups with \(t\) even and \(k=131t\) divisible by the source multiplicities. In the first-moment proof \(N=1572t\), and the exponential factor becomes \(\exp(-c'j/1572)\). The forbidden-pair count is \(t(46\binom{24}2+13\binom{36}2)\), still a constant times \(N\). The short-cycle bound uses \(59t\) blocks of degree at most 36. For long cycles choose a cutoff larger than \(1716/(131\eta)\). The temporary Euler graph has \(1847t\) edges, an even number. Thus all parts of the argument apply. There are \(J=1287m/131\) checker pairs. Substituting into \(3J+4m\), \(7J+6m\), and \(8J+8m\) gives baselines \(4385/131,\ 9795/131,\ 11344/131\) per equation. Adding \(1/2\) in the no case gives exactly the three claimed ratios.
 \end{proof}
+
+\newpage
+\section{A ceiling for the two-block calculation}\label{ceiling}
+We can quantify what remains possible by changing the mixture or refining the common weights. This is a restriction on the particular first-moment test. It gives no upper bound on TSP hardness itself.
+
+\begin{prop}\label{barrier}
+Fix \(x=79/80\). For all positive \(b,v\), the exact normalized maxima of Section~\ref{compressed} satisfy
+\[
+               R_4>1,\qquad R_4^{85}R_6^{24}>1 .
+\]
+Thus no nonempty mixture of \(a\) blocks of type \(H_4\) and \(c\) blocks of type \(H_6\) with \(24a\ge85c\) can satisfy the joint rate test at every cut. For these two blocks, the common weights and the same metric cost formula, the limiting factor certified by strict contraction is less than \(16443/16201\).
+\end{prop}
+
+\begin{proof}
+Use coordinates \(z=b/v,v\). For every profile choose a completion minimizing \(m\), taking the largest \(d\) in a tie. This is the first Pareto option in the enumeration, and an actual completion regardless of the weights. Replacing the maximum by this choice gives the lower bound
+\[
+ F_h(z,v)=\frac{\sum w(1+3x^2z)^{2h-u}(x^3+3xz)^u
+             z^{m-h/2}v^{d-h/2}}{(1+x^2)^{3h}}\ \le R_h .
+\]
+For \(F=F_4^pF_6^q\), the function \(\log F\) is convex in \((\log z,\log v)\). Indeed it is the logarithm of a sum of exponentials of affine functions, whose Hessian is the covariance of their slope vectors under the normalized summand weights.
+
+Use the following two centers \((Z,V)/10^6\), one per product.
+\[
+ \begin{array}{c|rr}
+ (p,q)&Z&V\\ \hline
+ (1,0)&66837&1056712\\
+ (85,24)&66249&1054863
+ \end{array}
+\]
+For each \(i,j\in\{-1,1\}\) evaluate at the point
+\(z_0=(Z+10i)/10^6,\ v_0=(V+100j)/10^6\).
+Write \(\alpha=z_0 F_z/F,\ \gamma=v_0 F_v/F\) there. The eight rational checks in \texttt{scripts/barrier.py} give
+\[
+ F(z_0,v_0)>2001/2000,\qquad
+ 0<i\alpha<1/25,\qquad 0<j\gamma<1/25.
+\]
+For reproduction, each summand of \(F_h\) has logarithmic derivatives
+\[
+ m-h/2+(2h-u)\frac{3x^2z}{1+3x^2z}+u\frac{3xz}{x^3+3xz},
+ \qquad d-h/2.
+\]
+Average with the summands as weights, then combine with coefficients \(p,q\).
+
+Choose \(i,j\) according to the signs of \(10^6z-Z,10^6v-V\) respectively, breaking ties arbitrarily. In the supporting plane of \(\log F\) at the corresponding evaluation point, the two linear terms are minimized in this quadrant at the center. Using \(|\log(s/t)|\le |s-t|/\min(s,t)\) for positive \(s,t\), we obtain
+\[
+ \log F(z,v)>\frac1{2001}
+ -\frac1{25}\left(\frac{10}{Z-10}+\frac{100}{V-100}\right)>0.
+\]
+Here \(\log(2001/2000)\ge1/2001\). The product obstruction follows by raising \(R_4^aR_6^c\) to the 24th power. The baseline \(4+9(13a+20c)/(4a+6c)\) decreases strictly with \(a/c\). Substitution at \(85/24\) gives the stated ceiling.
+\end{proof}
+
+The difference from Theorem~\ref{sharpthm} is \(9/142082770<6.34\cdot10^{-8}\). A larger gain would require a change to the blocks, the counting argument or the cost model.

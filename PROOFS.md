@@ -11,6 +11,8 @@ The three unconditional [Palomar statements](Challenge.lean) have matching proof
 
 These results concern the exact envelopes specified by the definitions. The interpretation of the local bit enumeration as a bound on the event of a bad matching, and the transfer to the new graph sizes in Sections 14–15, are mathematical arguments in the paper. The older conditional reduction theorems still use the single-template constants. They are separate from the submission.
 
+Section 16 bounds the performance of the specific two-block calculation from above. The rational inequalities are checked in [barrier.py](scripts/barrier.py). The supporting-plane argument and this ceiling are outside the Lean statements.
+
 ## Dependency map
 
 | Paper | Lean files | Proved in Lean |

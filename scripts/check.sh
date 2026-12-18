@@ -5,6 +5,7 @@ python3 -I scripts/verify.py | diff -u scripts/verification.txt -
 python3 -I scripts/verify_more.py | diff -u scripts/verification_more.txt -
 python3 -I scripts/compressed.py
 python3 -I scripts/check_profiles.py
+python3 -I scripts/barrier.py
 python3 -I scripts/make_intervals.py | diff -u TSP/Intervals.lean -
 if grep -Enw 'sorry|sorryAx|admit|axiom|native_decide|implemented_by' Solution.lean TSP.lean TSP/*.lean; then
   echo "Review proof placeholders or external computations." >&2
