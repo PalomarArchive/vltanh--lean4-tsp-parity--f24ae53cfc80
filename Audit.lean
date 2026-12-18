@@ -20,3 +20,6 @@ import TSP
 #print axioms TSP.subcubicOneTwoTSP
 #print axioms TSP.Gadgets.checker_cover
 #print axioms TSP.Gadgets.equation_paths
+#print axioms TSP.Amp.from_graph
+#print axioms TSP.Amp.star_witness
+#print axioms TSP.Amp.choose

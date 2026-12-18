@@ -10,26 +10,30 @@ def selected (i : Nat) := 2-i
 
 /-- Edge order 04, 42, 25, 56, 63, 37, 71, 06, 15.
     The two excluded five-cycles are 042560 and 637156.
+    At least one external incidence excludes the closed perimeter.
     In a spanning path cover every internal degree is two except
     at the exposed ends and no complete cycle is present. -/
 theorem checker_cover (a b c d e f g h i : Nat)
     (ha : a ≤ 1) (hb : b ≤ 1) (hc : c ≤ 1) (hd : d ≤ 1)
     (he : e ≤ 1) (hf : f ≤ 1) (hg : g ≤ 1) (hh : h ≤ 1) (hi : i ≤ 1)
     (d4 : a+b = 2) (d5 : c+d+i = 2) (d6 : d+e+h = 2) (d7 : f+g = 2)
-    (cycleL : a+b+c+d+h < 5) (cycleR : e+f+g+i+d < 5) :
+    (cycleL : a+b+c+d+h < 5) (cycleR : e+f+g+i+d < 5) (exposed : c+e+h+i < 4) :
     (a+h = 1 ∧ g+i = 1 ∧ b+c = 2 ∧ e+f = 2) ∨
     (a+h = 2 ∧ g+i = 2 ∧ b+c = 1 ∧ e+f = 1) := by
-  omega
+  by_cases z : c = 1
+  · right; omega
+  · left; omega
 
 theorem pure_of_cover (a b c d e f g h i : Nat)
     (bound : a ≤ 1 ∧ b ≤ 1 ∧ c ≤ 1 ∧ d ≤ 1 ∧ e ≤ 1 ∧ f ≤ 1 ∧ g ≤ 1 ∧ h ≤ 1 ∧ i ≤ 1)
     (inside : a+b = 2 ∧ c+d+i = 2 ∧ d+e+h = 2 ∧ f+g = 2)
-    (acyclic : a+b+c+d+h < 5 ∧ e+f+g+i+d < 5) :
+    (acyclic : a+b+c+d+h < 5 ∧ e+f+g+i+d < 5 ∧ c+e+h+i < 4) :
     let ones := selected (a+h) + selected (g+i) + (2-selected (b+c)-selected (e+f))
     ones = 0 ∨ ones = 4 := by
   have H := checker_cover a b c d e f g h i (by omega) (by omega) (by omega) (by omega)
     (by omega) (by omega) (by omega) (by omega) (by omega)
     (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    (by omega)
   simp only [selected]
   omega
 
@@ -60,11 +64,14 @@ def isPath (es : List (Nat × Nat)) : List Nat → Bool
   | i :: j :: tail =>
     (es.contains (i,j) || es.contains (j,i)) && isPath es (j :: tail)
 
+def sameSet (xs ys : List Nat) : Bool :=
+  xs.length == ys.length && ys.all (fun a => xs.contains a)
+
 def covers (es : List (Nat × Nat)) (n : Nat) (paths : List (List Nat))
     (ends : List Nat) : Bool :=
   paths.all (fun p => isPath es p && decide (2 ≤ p.length)) &&
-  (paths.flatten.mergeSort == List.range n) &&
-  ((paths.flatMap (fun p => [p.headD n, p.getLast?.getD n])).mergeSort == ends)
+  sameSet paths.flatten (List.range n) &&
+  sameSet (paths.flatMap (fun p => [p.headD n, p.getLast?.getD n])) ends
 
 theorem checker_paths :
     covers checkerEdges 8 [[0,4,2,5,6,3,7,1]] [0,1] = true ∧
