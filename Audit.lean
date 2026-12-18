@@ -13,3 +13,8 @@ import TSP
 #print axioms TSP.Block.highStarExpansion
 #print axioms TSP.Ledger.sound
 #print axioms TSP.jump_score
+#print axioms TSP.metricTSP
+#print axioms TSP.graphicTSP
+#print axioms TSP.subcubicTSP
+#print axioms TSP.oneTwoTSP
+#print axioms TSP.subcubicOneTwoTSP
