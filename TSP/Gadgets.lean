@@ -21,8 +21,8 @@ theorem checker_cover (a b c d e f g h i : Nat)
     (a+h = 1 ∧ g+i = 1 ∧ b+c = 2 ∧ e+f = 2) ∨
     (a+h = 2 ∧ g+i = 2 ∧ b+c = 1 ∧ e+f = 1) := by
   by_cases z : c = 1
-  · right; omega
   · left; omega
+  · right; omega
 
 theorem pure_of_cover (a b c d e f g h i : Nat)
     (bound : a ≤ 1 ∧ b ≤ 1 ∧ c ≤ 1 ∧ d ≤ 1 ∧ e ≤ 1 ∧ f ≤ 1 ∧ g ≤ 1 ∧ h ≤ 1 ∧ i ≤ 1)
