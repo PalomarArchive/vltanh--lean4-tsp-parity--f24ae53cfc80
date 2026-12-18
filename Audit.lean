@@ -5,3 +5,5 @@ import TSP
 #print axioms TSP.Cert.treeHigh
 #print axioms TSP.Cert.starLow
 #print axioms TSP.Cert.starHigh
+#print axioms TSP.Wiring.sound
+#print axioms TSP.Wiring.jump_bound
