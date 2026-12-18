@@ -4,7 +4,7 @@ public import TSP.Budget
 
 @[expose] public section
 
-/-! The degree-three gadgets of §§11 and 13. -/
+/-! Path covers and local costs for subcubic gadgets. -/
 namespace TSP.Gadgets
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6000

@@ -4,7 +4,7 @@ public import TSP.Completeness
 
 @[expose] public section
 
-/-! Corollary 9. Rescale lengths 1 and 2 to c+d and 2c+d
+/-! Rescale lengths 1 and 2 to c+d and 2c+d
     respectively. Then β = (2c+d)/(2(c+d)), so 2β-1 = c/(c+d).
     Ratios are written as (q+r)/q. -/
 namespace TSP.Rescale
@@ -107,7 +107,7 @@ theorem beta {q r c d : Nat} (ratio : kind.D * (r*(c+d)) < q*c)
     {I X : Type} (g : GapFamily I X (precision (q*c+r*(c+d)) (q*c)))
     (build : ∀ i, Construction (g.source i) kind path (precision (q*c+r*(c+d)) (q*c)))
     (solve : Solver kind path)
-    (fast : g.efficient (fun i => (build i).accept (q*c+r*(c+d)) (q*c) solve)) :
+    (fast : g.efficient (fun i => (build i).test (q*c+r*(c+d)) (q*c) solve)) :
     ¬ WeightedApprox q r c d solve := by
   have strict : (q*c+r*(c+d))*kind.D < q*c*(kind.D+1) := by
     rw [Nat.add_mul, Nat.mul_comm (r*(c+d)), Nat.mul_add (q*c), Nat.mul_one]

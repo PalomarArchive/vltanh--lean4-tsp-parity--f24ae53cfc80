@@ -4,13 +4,11 @@ public import TSP.Local
 
 @[expose] public section
 
-/-! Majority decoding (§8 and §13), with explicit variable names, signs,
+/-! Majority decoding with explicit variable names, signs,
     occurrence multiplicity and the meaning of a violated ternary equation. -/
 namespace TSP
 
 variable {X Y : Type}
-
-def total (f : X → Nat) (xs : List X) := (xs.map f).sum
 
 @[simp] theorem total_nil (f : X → Nat) : total f [] = 0 := rfl
 @[simp] theorem total_cons (f : X → Nat) (x : X) (xs : List X) :
@@ -44,20 +42,6 @@ theorem total_mono {f g : X → Nat} (xs : List X)
     rw [total_cons, total_cons]
     exact Nat.add_le_add (h x (by simp)) (ih fun y hy => h y (by simp [hy]))
 
-structure Port where
-  positive : Bool
-  selected : Bool
-
-def signed (positive value : Bool) := if positive then value else !value
-def Port.norm (p : Port) := signed p.positive p.selected
-def Port.loss (value : Bool) (p : Port) : Nat := if p.norm = value then 0 else 1
-
-def minority (ps : List Port) :=
-  min (total (Port.loss true) ps) (total (Port.loss false) ps)
-
-def majority (ps : List Port) : Bool :=
-  decide (total (Port.loss true) ps ≤ total (Port.loss false) ps)
-
 theorem majority_exact (ps : List Port) :
     total (Port.loss (majority ps)) ps = minority ps := by
   unfold majority minority
@@ -65,12 +49,6 @@ theorem majority_exact (ps : List Port) :
   · simp [h, Nat.min_eq_left h]
   · simp [h, Nat.min_eq_right (Nat.le_of_not_ge h)]
 
-structure Lit (X : Type) where
-  name : X
-  port : Port
-
-def Lit.before (l : Lit X) := l.port.selected
-def Lit.after (σ : X → Bool) (l : Lit X) := signed l.port.positive (σ l.name)
 def Lit.change (σ : X → Bool) (l : Lit X) : Nat :=
   if l.before = l.after σ then 0 else 1
 
@@ -79,18 +57,6 @@ theorem sign_cost (σ : X → Bool) (x : X) (p : Port) :
   rcases p with ⟨a,b⟩
   cases a <;> cases b <;> cases h : σ x <;>
     simp [Lit.change, Lit.before, Lit.after, Port.loss, Port.norm, signed, h]
-
-structure Clause (X : Type) where
-  a : Lit X
-  b : Lit X
-  c : Lit X
-
-def Clause.slots (e : Clause X) := [e.a, e.b, e.c]
-def Clause.active (v : Lit X → Bool) (e : Clause X) : Nat :=
-  (v e.a).toNat + (v e.b).toNat + (v e.c).toNat
-
-def Clause.bad (v : Lit X → Bool) (e : Clause X) : Nat :=
-  if e.active v % 2 = 0 then 1 else 0
 
 theorem clause_bound (σ : X → Bool) (e : Clause X) :
     e.bad (Lit.after σ) ≤ e.bad Lit.before + total (Lit.change σ) e.slots := by
@@ -103,19 +69,8 @@ theorem clause_bound (σ : X → Bool) (e : Clause X) :
     · simp only [ite_eq_right j]; by_cases hv : ((e.a.after σ).toNat + (e.b.after σ).toNat + (e.c.after σ).toNat) % 2 = 0 <;> simp only [hv, ite_true, ite_false] <;> omega
   · simp only [ite_eq_right h]; by_cases hv : ((e.a.after σ).toNat + (e.b.after σ).toNat + (e.c.after σ).toNat) % 2 = 0 <;> simp only [hv, ite_true, ite_false] <;> omega
 
-/-- Occurrences are matched bijectively up to reordering. In particular,
-    duplicate clauses cannot share a port without a copy in the port list. -/
-structure Wiring (X : Type) where
-  vars : List X
-  ports : X → List Port
-  eqs : List (Clause X)
-  incidence : (eqs.flatMap Clause.slots).Perm
-    (vars.flatMap fun x => (ports x).map (fun p => (⟨x,p⟩ : Lit X)))
-
 namespace Wiring
 def decode (w : Wiring X) (x : X) := majority (w.ports x)
-def rawBad (w : Wiring X) := total (Clause.bad Lit.before) w.eqs
-def violations (w : Wiring X) (σ : X → Bool) := total (Clause.bad (Lit.after σ)) w.eqs
 def errors (w : Wiring X) := total (fun x => minority (w.ports x)) w.vars
 
 theorem exact_errors (w : Wiring X) :

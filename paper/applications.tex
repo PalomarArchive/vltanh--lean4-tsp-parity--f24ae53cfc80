@@ -1,0 +1,235 @@
+\section{Realizing the bounds}\label{sec:applications}
+
+\begin{theorem}\label{thm:hardness}
+For each problem below, approximation at any fixed factor at least one
+and strictly below the indicated ratio is NP-hard. The same limits hold
+for paths with prescribed endpoints.
+\[
+\begin{array}{lr}
+\text{Metric, even on weighted subcubic graphs} &96552/95131\\
+\text{Graphic, maximum degree four} &30560/30357\\
+\text{Graphic, maximum degree three} &247525/246104\\
+\text{Distances one and two, unit degree at most four} &403/402\\
+\text{Distances one and two, unit degree at most three} &411/410
+\end{array}
+\]
+The graphs may be simple, with integer lengths. Under the strengthened
+triangle inequality with \(1/2<\beta\le1\), allowing the two distances
+\(c+d,2c+d\) of Section~\ref{sec:transfer}, the last two limits become
+\(1+(2\beta-1)/402\) and \(1+(2\beta-1)/410\), respectively, with
+degree measured at the smaller distance.
+\end{theorem}
+
+\begin{proof}
+We verify the hypotheses of Theorem~\ref{thm:transfer}.
+Here \(m\) counts the balanced rows. Use the balancing of
+Section~\ref{sec:network} with an even repetition count and pair
+identical copies. Each variable has \(K\) slots of each sign,
+\(2Kn=3m\). Choose \(K\) an arbitrarily large multiple of \(4D_0\)
+and \(2842\), where \(D_0\) is the source occurrence count.
+Use Theorem~\ref{thm:matching} with \(K/2842\) groups per bank for
+the weighted and graphic cases, and Theorem~\ref{thm:star} with \(K\)
+stars per bank for two distances. Thus \(J/m=27921/2842\) or \(12\),
+respectively.
+
+\hdr{Routing the occurrences}
+Join all ports of one variable graph to a temporary vertex. Alternate
+signs on an Euler circuit. Its length is twice the original vertex
+count plus \(K\), hence even. Removing the temporary vertex leaves two
+incidences of each sign at every vertex and \(K\) ports of each sign.
+Each sign forms paths pairing ports and cycles. Contracting the blocks
+on a cycle leaves a nonempty set of matching edges of even degree at
+each group. Hence disjoint cycles number at most \(K/B\) per variable.
+
+Form a multigraph on rows, starting with the duplicate matching.
+For each variable and polarity, pair its slots and assign each pair to
+the ends of a sign path. These pairs are the remaining edges, giving
+\(2m\) edges altogether and degree four. Fix \(g\ge3\). Within each
+class, take a remaining slot and seek a partner at current distance
+greater than \(g\), allowing infinity. If none exists, pair the rest
+arbitrarily and mark these edges. A radius-\(g\) ball contains at most
+\(1+4\sum_{i<g}3^i\) rows and each has three slots, so at most
+\(2nB_g\) edges are marked, where \(B_g=3(1+4\sum_{i<g}3^i)\).
+An unmarked cycle of length at most \(g\) contradicts the distance
+test for its last inserted edge.
+
+\hdr{Assignment costs}
+Use unit rails carrying the selected sign of each variable.
+A port rail ends at its literal. A stem joins the fourth vertices of
+duplicate rows, whose selected counts \(h\) agree. Use the stem once
+for odd \(h\), twice for even \(h\). Charge half of each selected rail
+to either end. In the following descriptions lengths are in ordinary
+units. Multiply costs by two for the ledger.
+
+\begin{center}
+\includegraphics[width=.90\linewidth]{gadgets.pdf}\\
+{\small Checker pair and weighted and graphic rows. Green denotes rails.
+Red denotes forced edges, including the stem to the duplicate.}
+\end{center}
+
+In the weighted and degree-four graphic cases each vertex gives one
+checker gadget. Its two checker vertices, one per sign, are joined by
+two forced unit edges. Using both once
+costs three including rails. In a weighted row each arm has length
+\(1/2\) and is used once at a true literal, twice otherwise.
+The forced stem has length two. The row costs four plus one for a
+failure. In a graphic row use a unit clique and a forced stem of length
+three. For \(h=0,1,2,3\) use respectively a cycle, a spanning path
+from the true literal to the fourth vertex, a spanning path between
+the true literals, or a perfect matching. The costs are \(7,5,7,5\).
+
+\begin{center}
+\includegraphics[width=.88\linewidth]{sub.pdf}\\
+{\small Subcubic checker and row. Rails meet distinct terminals.
+The red link starts the stem.}
+\end{center}
+
+Each digit in a path denotes a vertex. The subcubic checker is the path \(04256371\) with chords
+\(06,15\), with positive rails at \(0,1\) and negative at \(2,3\).
+The paths \(04256371\) and \(24065173\) cost eight including rails.
+Every spanning path cover without singletons and with ends among
+these terminals has one of these endpoint pairs. Indeed \(042\)
+and \(371\) are forced. Without \(56\) the remaining vertices consume
+all available terminal incidences, leaving no ends. With \(56\)
+choose one of \(25,15\) and one of \(06,36\). A choice closing
+either forced segment into a cycle is impossible.
+
+Use row edges \(01,05,14,24,25,34,35\), literal terminals \(0,1,2\)
+and a five-link unit stem at \(3\). For a sole true literal use
+\(014253,105243,241053\), respectively. For three use \(052\) and
+\(143\). Each satisfied row costs eight. For a failed row double a
+spanning tree and, when \(h=2\), add a simple path between the true
+literals. Its cost with rails and doubled stem is at most
+\(10+5+1+5=21\).
+
+\hdr{Subdivisions and components}
+In the weighted graph subdivide each forced edge of length \(w\)
+into \(L\ge5\) equal links. In the clique construction use three unit
+links per forced checker edge and five per stem. This adds
+\(8J+2m+2u\) half-units in the clique case. Thus the raw upper costs
+give exactly the bounds with \(\lambda=2,6,26\).
+
+At most \(u\) components meet failed rows. Checker-only components
+follow disjoint sign cycles. Every other component traces a nonempty
+even subgraph of the row multigraph. Each satisfied local piece has
+an even positive number of external incidences, counting stems.
+These subgraphs are edge-disjoint. Extract one cycle from each.
+Those using a mark number at most \(2nB_g\), and the others have
+total length at most \(2m\) and individual length greater than \(g\).
+Hence the trace can use
+\[
+                S\le nK/B+2nB_g+2m/g .
+\]
+Within each component of the full graph, double optional edges along
+a spanning tree of the pieces. Each costs at most four half-units to
+double. There are at most \(n\) full components by connectivity of
+the variable graphs. Link them in a chain by unit bridges at distinct
+private stem vertices and double the bridges, costing at most \(4n\)
+half-units. Shortcut an Euler circuit as in Theorem~\ref{thm:metric}.
+
+\hdr{Reading an order}
+Expand a tour into a closed walk, discard bridges and reduce every
+multiplicity above two by pairs, retaining positive support.
+Each bridge separated a cut, so the restrictions are connected and
+even. Along each subdivided path at most one link is missing and parity
+is constant. Project it to multiplicity one or two by parity.
+In the weighted model inserting two copies of the missing link costs
+at most \(2w/L\). The total loss in half-units is at most
+\(4(2J+m)/L\). In the clique model a path of length \(\ell=w+2\)
+costs at least \(\ell\) if odd and \(2(\ell-1)=\ell+w\) if even.
+Projection saves at least \(8J+2m\) half-units in total.
+In the subcubic model each stem end pays at least five half-units in
+odd parity and eight in even parity.
+
+Delete doubled rails. Give four half-units to every remaining component
+confined to a checker gadget and to each isolated literal.
+Restoring the doubled rails connects these components to at least one
+component containing a stem in each full component. Counting edges of
+a spanning tree pays all the credits. The remaining rails are single.
+Normalize their indicators by sign. The number of singles at each
+checker gadget is even by the degree sum, hence the normalized labeling
+is even too.
+
+At a checker pair the positive and negative loads \(i,j\) have equal
+parity. The argument of Lemma~\ref{lem:network} gives the base six plus
+two if mixed, using the credit for zero load. In a subcubic checker
+each nonisolated vertex contributes at least two to the degree sum.
+An isolated vertex earns four. Thus the payment is at least sixteen,
+with equality only at degree two throughout and with no closed internal
+component. The path-cover argument forces a pure pattern in that case.
+Since payment is even, a mixed checker pays at least eighteen.
+
+For each row \(h+s\) is even by parity, where \(s\) is the projected
+stem multiplicity. With \(a\) isolated literals, the literal internal
+degrees sum to at least \(6-h-2a\). This gives the weighted row
+inequality, and in the clique the fourth vertex adds at least
+\(s\bmod 2\). In the subcubic row the full degree sum is at least
+\(12-2a\). Splitting the stem cost as above gives exactly the ledger
+payments. The minority inequality supplies the remaining readout
+condition.
+
+\hdr{Degrees and endpoints}
+Merge parallel optional unit edges, assigning their multiplicity to
+one representative on expansion. The graphic degrees are as stated.
+For paths attach unit leaves at two adjacent unused interior stem
+vertices, reserving them when placing bridges. Removing leaf excursions
+and adding the connecting link closes a spanning walk. Conversely,
+adding the link to an even solution makes an open Euler trail. The
+cost change including leaves is bounded by three. In the weighted case
+split every degree-four vertex into two adjacent vertices with two
+old incidences apiece and a new edge of length \(\xi>0\).
+Contracting these edges recovers a spanning walk. Lifting uses each
+new edge once or twice according to parity, at total cost \(O(\xi m)\).
+Clear rational denominators by a common scale, canceled in \(C\).
+
+\hdr{Two distances}
+Use the subcubic checker with either the clique or the six-vertex row.
+Give each duplicate pair a two-link stem. Set graph edges to distance
+one and all other distinct pairs to two. With row size \(r=4,6\)
+there are \(v=(96+r+1/2)m\) cities. Use \(C=4\,\mathrm{cost}\).
+Choose rails and checker paths as above. Use the satisfied row paths
+or matchings and both links of their stems. Omit failed rows' internal
+edges and stem links. The maximum degree is two. At most
+\((r+1/2)u\le7u\) components touch failed rows or their stem middles.
+The rest are cycles counted by the same \(S\). Break each cycle and
+join all paths, including singletons, into a tour. Each component
+costs at most one above the baseline \(v\).
+
+Deleting the \(j\) length-two steps of an arbitrary tour leaves degree
+deficit \(2j\). Each checker without a deficit gives a path cover as
+above, since the tour has no proper cycle. Thus every mixed checker
+uses a deficit. A row with even \(h\) either has a deficit or omits its
+stem link by parity. Each omitted link consumes a separate deficit
+at its middle. This is the jump certificate, using the unrestricted
+minority bound of Theorem~\ref{thm:star}. Closing a path costs at most
+two. To prescribe endpoints, remove them from a tour by shortcutting,
+break the remaining order and reattach them for at most four.
+
+\hdr{Parameters}
+Fix a rational factor strictly below the chosen limit. For the
+strengthened inequality first choose a rational \(\beta'\le\beta\)
+close enough to retain the strict gap, then use the transformed
+\(p',q'\) from Section~\ref{sec:transfer}. Use precision
+\(k\) from Theorem~\ref{thm:transfer}. Take \(\epsilon\le1/(42k)\).
+Choose \(B,g,L\) large and rational \(\xi\) small, then \(K\) large.
+Since \(n/m=3/(2K)\),
+\[
+ 4S/m\le 6/B+12B_g/K+8/g.
+\]
+Only the original checker and row vertices need splitting, at most
+\(2J+4m\) in total. The component, bridge, rounding and endpoint
+allowances satisfy \(k(4S+b)\le m\) and projection loss at most \(m/k\),
+rounding allowances up to integers if necessary. All choices are fixed
+before the input. Pairings can be found by finite search, and slot
+routing and metric closure take polynomial time. The cost test proves
+the stated hardness.
+\end{proof}
+
+\hdr{Scope of the formal proofs}
+Lean proves the star reduction through the distance table, tours and
+prescribed paths. For mixed blocks it checks the boundary maxima,
+decay, matching, ceiling, labeling gap and the cost comparison under the realization
+hypotheses. The graph constructions and verification of those hypotheses
+in this section are mathematical arguments outside the formal reduction.
+The regular XOR hardness theorem and the complexity interpretation
+are external throughout.

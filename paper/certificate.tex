@@ -1,0 +1,58 @@
+\section{Integer certificates for individual blocks}\label{app:cert}
+
+The density \(J/m=10\) in the table comes from a tree with spine
+\(A_1,C_1,A_2,C_2,A_3\), a port at each \(A_i\) and the sockets shown
+in green. There are nineteen sockets and ten vertices.
+\begin{center}
+\includegraphics[width=.71\linewidth]{block.pdf}
+\end{center}
+For even completions let \(W\) sum \(x^jv^d z^M\) with the same counts
+as in Section~\ref{compressed}. For binary-indexed vectors put
+\[
+ T(U,V,B)_h=\sum_{h+i+j+l\ {\rm even}}
+       U_iV_jB_l\,z^{[h+i+j+l=2]} .
+\]
+With \(X=(1,x),\,P=(1,v)\), eliminate the leaves first. This gives
+\[
+ L=T(X,X,X),\quad E=T(L,L,P),\quad C=T(E,X,X),\quad W=C\cdot T(C,L,P).
+\]
+Take \((v,z)=(10/x^2,x^2/10)\) up to \(1/2\), then \((x^{-4},1/17)\).
+
+\begin{lemma}\label{lem:uniform}
+In the table, \(W_*\) denotes the star sum. For integers \(U\ge0,V>0\)
+set \(X=c(U+V),\,Y=aU+bV\) and homogenize \(P,H\) to degrees \(n,2n\)
+at \(x=Y/X\). Then
+\[
+ 32X^2\widehat P^2+Y^2\widehat H < 32X^2\widehat H,\qquad
+ (32X^2\widehat P^2)^j\le ((32X^2-Y^2)\widehat H)^j\quad(j\ge0).
+\]
+\[
+\begin{array}{crll}
+(c,a,b)&n&P&H\\ \hline
+(2,0,1)&28&10^{10}W&10^{20}(1+x^2)^{19}\\
+(2,1,2)&29&17^{10}x^{11}W&17^{17}x^{10}(1+x^2)^{19}\\
+(5,0,3)&14&16W_*&256(1+x^2)^9\\
+(5,3,5)&9&32^3 x^3 W_*&32^5(1+x^2)^9
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+For the tree, clear the vertex weights with the pairs \((10,x^2)\)
+or \((17,1)\), and the ports with \((x^2,10)\) or \((x^4,1)\).
+The recurrence gives \(x^6 P\) or \(xP\), respectively. For the star
+sum over the three triple counts with their binomial multiplicities.
+Expand by convolution, replacing each \(x^i\) at degree \(d\) by
+\(c^{d-i}(U+V)^{d-i}(aU+bV)^i\).
+The difference in the first inequality has positive coefficients
+except at indices \(0,1\) of \(V\) in the rows with \(a=0\), where
+they vanish. The pure \(V\) term gives strictness. Take powers after
+subtraction.
+\end{proof}
+
+Thus \(W^2/((zv)^3(1+x^2)^{19})\le1-x^2/32\), since the coefficient
+comparison works for real inputs as well. Using a sum over completions
+in place of their maximum only increases the bound. The proof of
+Theorem~\ref{thm:matching} applies with a tree per group, replacing
+\(17052\) by \(19\), \(2842\) by \(3\), and the factor \(x^2\) by
+\(O(x^2)\). The single-tree matching argument here uses the real extension of
+Lemma~\ref{lem:uniform}. Its Lean statement concerns integer inputs.

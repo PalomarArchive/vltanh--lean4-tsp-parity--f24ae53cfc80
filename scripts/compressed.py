@@ -104,6 +104,11 @@ def main():
         if idx < 2:
             for a, b in ((p, r), (q, s)):
                 assert all(x < y for x, y in zip(a[2:], b[2:]))
+                lo, hi, den = row[:3]
+                left, right = (mul(c, linear(den, den, 2)) for c in (a, b))
+                penalty = mul(b, linear(lo, hi, 2))
+                margin = [5*(y-x)-t for x,y,t in zip(left, right, penalty)]
+                assert min(margin) >= 0 and margin[-1] > 0
                 assert a[:2] == b[:2] if idx == 0 else all(x < y for x,y in zip(a[:2], b[:2]))
         f = mul(power(p, 7), power(q, 2))
         g = mul(power(r, 7), power(s, 2))
@@ -119,10 +124,11 @@ def main():
             assert all(1000*x < 997*y for x,y in zip(f,g))
         print("interval", row[:3], "degree", len(f)-1, "equal indices",
               [j for j in range(len(f)) if f[j] == g[j]])
-    # The lower two rows already have strict bounds for each factor.
     # Use weighted AM-GM on the high rows. All operations are on integers.
     a, b, k = 105335, 83200, 100000
     assert a**46 * b**13 < k**59
+    A, B = 105333, 83204
+    assert k*A**499 * B**141 <= (k-1)*k**640
     for lo, hi in ((12, 19), (19, 20)):
         row = (lo, hi, 20, 151, 4, 1, 4)
         p, r = envelope(4, row, 10)
@@ -130,17 +136,23 @@ def main():
         u, v, w = mul(p, s), mul(q, r), mul(r, s)
         assert len(u) == len(v) == len(w) == 101
         assert all(k*(46*b*x + 13*a*y) < 59*a*b*z for x,y,z in zip(u,v,w))
+        assert all(k*(499*B*x + 141*A*y) < 640*A*B*z for x,y,z in zip(u,v,w))
         print("weighted interval", row[:3], "strict comparisons", len(u))
     print("profiles", [(h, len(profiles(h)), sum(profiles(h).values())) for h in (4,6)])
     from fractions import Fraction
-    for i,j in [(7,2),(46,13)]:
+    goal = {
+        (7,2): (Fraction(1359,1339), Fraction(3011,2991), Fraction(871,866)),
+        (46,13): (Fraction(8901,8770), Fraction(19721,19590), Fraction(22819,22688)),
+        (499,141): (Fraction(96552,95131), Fraction(30560,30357), Fraction(247525,246104)),
+    }
+    for (i,j), expected in goal.items():
         ports, size = 4*i+6*j, 13*i+20*j
         pairs = Fraction(3*size, ports)
         limits = [1+1/(2*(unit*pairs+offset)) for unit,offset in [(3,4),(7,6),(8,8)]]
         print("mixture", (i,j), "ports", ports, "vertices", size, "stubs", 6*ports,
               "pairs per equation", pairs, "limits", *limits)
-    assert limits == [Fraction(8901,8770), Fraction(19721,19590), Fraction(22819,22688)]
-    assert Fraction(1359,1339) < limits[0]
+        assert tuple(limits) == expected
+    assert goal[7,2][0] < goal[46,13][0] < goal[499,141][0]
 
 
 if __name__ == '__main__':

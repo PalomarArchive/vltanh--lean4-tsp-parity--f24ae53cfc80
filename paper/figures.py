@@ -1,4 +1,4 @@
-"""Draw the two figures used in the manuscript. Requires ReportLab."""
+"""Draw the block and gadget diagrams with ReportLab."""
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
 from math import hypot

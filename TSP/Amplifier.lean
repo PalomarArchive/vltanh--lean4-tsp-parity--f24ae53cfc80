@@ -5,7 +5,7 @@ public import TSP.Decode
 
 @[expose] public section
 
-/-! Graph interfaces and the counting steps common to Theorems 2 and 7.
+/-! Labels and counting inequalities for graphs with ports.
     Labels denote edges or ports, so reusing a label identifies its bit.
     Only the four incidences at each vertex enter the inequalities. -/
 namespace TSP.Amp
@@ -81,7 +81,7 @@ theorem from_graph {X : Type} (w : Wiring X) (g : Graph) (σ : X → Label)
   exact h _ (par x hx)
 
 /-- After complementation if necessary, a violation imposes both
-    d ≥ M+1 and M ≤ k-1. This is the exponent step of (4). -/
+    d ≥ M+1 and M ≤ k-1. These exponents give the weight bound. -/
 theorem tree_witness (d M k : Nat) (violate : M < min d (2*k-d)) :
     1 ≤ d-M ∧ M+1 ≤ k := by omega
 

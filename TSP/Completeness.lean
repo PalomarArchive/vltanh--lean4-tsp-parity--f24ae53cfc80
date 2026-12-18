@@ -4,9 +4,7 @@ public import TSP.Transfer
 
 @[expose] public section
 
-/-! Completeness costs and connection counts of §§7, 9, 11, 13.
-The local choices are encoded by their numbers of edges. Realizing
-the traces below by a graph and a tour is a separate obligation. -/
+/-! Assignment costs and the component allowance for a supplied trace. -/
 namespace TSP.Encode
 
 def violation (h : Nat) := if h % 2 = 0 then 1 else 0
@@ -35,48 +33,36 @@ theorem long_bound (lengths : List Nat) (g m : Nat)
     rw [List.length_cons, Nat.mul_succ, List.sum_cons]
     omega
 
-/-- Small residuals are collected in a single allowance, measured
-    in the same units as the local totals. -/
-structure Trace (f : Family) (m u : Nat) where
-  pieces : Nat
-  short : Nat
-  marked : Nat
-  longs : List Nat
-  g : Nat
-  long : ∀ l ∈ longs, g ≤ l
-  capacity : longs.sum ≤ 2*m
-  parts : pieces ≤ (if f = .two ∨ f = .twoSubcubic then 7 else 1)*u +
-    short + marked + longs.length
-  raw : Nat
-  localBound : raw ≤ f.D*m + (match f with
-    | .metric => 2 | .graphic => 6 | .subcubic => 26 | _ => 0) * u
-  joined : Nat
-  bridgeLoss : Nat
-  connect : joined ≤ raw + 4*pieces + bridgeLoss
+variable {f : Family} {m u : Nat} {d : Density}
 
-theorem Trace.upper {f : Family} {m u : Nat} (z : Trace f m u) :
-    z.joined ≤ f.D*m + 42*u +
-      (4*(z.short + z.marked + z.longs.length) + z.bridgeLoss) := by
-  have h := z.parts
+theorem Trace.upper (z : Trace f m u d) :
+    d.H*z.joined ≤ f.base d*m + d.H*(42*u) +
+      d.H*(4*(z.short + z.marked + z.longs.length) + z.bridgeLoss) := by
+  have h := Nat.mul_le_mul_left d.H z.parts
   have hh := z.localBound
-  have := z.connect
-  cases f <;> simp only [Family.D, reduceCtorEq, false_or, or_false,
-    ite_true, ite_false] at * <;> omega
+  have hj := Nat.mul_le_mul_left d.H z.connect
+  cases f <;> simp only [reduceCtorEq, false_or, or_false, ite_true, ite_false,
+    Nat.mul_add, Nat.mul_assoc d.H, Nat.mul_left_comm d.H 2, Nat.mul_left_comm d.H 4,
+    Nat.mul_left_comm d.H 6, Nat.mul_left_comm d.H 7, Nat.mul_left_comm d.H 26,
+    Nat.mul_left_comm d.H 42, Nat.zero_mul, Nat.one_mul, Nat.mul_zero] at * <;> omega
 
-theorem Trace.long_cost {f : Family} {m u : Nat} (z : Trace f m u) :
+theorem Trace.long_cost (z : Trace f m u d) :
     z.g*z.longs.length ≤ 2*m := long_bound z.longs _ _ z.long z.capacity
 
 /-- The additive budget is fixed before a source assignment is chosen. -/
-theorem Trace.scaled {f : Family} {m u : Nat} (z : Trace f m u)
+theorem Trace.scaled (z : Trace f m u d)
     (k rate units cost : Nat)
     (extra : k * (rate * (4*(z.short + z.marked + z.longs.length) + z.bridgeLoss))
       ≤ rate*m)
     (lift : units*cost ≤ rate*z.joined) :
-    k*(units*cost) ≤ k*(rate*(f.D*m+42*u)) + rate*m := by
-  have hu := Nat.le_trans lift (Nat.mul_le_mul_left rate z.upper)
+    k*(d.H*(units*cost)) ≤ k*(rate*(f.base d*m+d.H*(42*u))) + d.H*(rate*m) := by
+  have hl := Nat.mul_le_mul_left d.H lift
+  rw [Nat.mul_left_comm d.H rate] at hl
+  have hu := Nat.le_trans hl (Nat.mul_le_mul_left rate z.upper)
   have ht := Nat.mul_le_mul_left k hu
-  rw [Nat.mul_add rate, Nat.mul_add k] at ht
-  exact Nat.le_trans ht (Nat.add_le_add_left extra _)
+  rw [Nat.mul_add rate, Nat.mul_add k, Nat.mul_left_comm rate d.H,
+    Nat.mul_left_comm k d.H (rate * _)] at ht
+  exact Nat.le_trans ht (Nat.add_le_add_left (Nat.mul_le_mul_left d.H extra) _)
 
 /-- Substitution of a single cost-one or cost-two step, used for the
     strengthened triangle inequality. The smaller length is b, the

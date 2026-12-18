@@ -1,0 +1,106 @@
+version: "v0.4"
+
+project:
+  name: Parity block certificates and conditional TSP cost transfer
+  description: >-
+    Given a realization with assignment traces and tour readouts, a cost
+    comparison transfers a regular XOR promise to a TSP approximation gap. The
+    theorem applies to metric, graphic and two-distance costs for cycles and
+    prescribed paths. Separate integer certificates bound the tree, star and
+    mixed profile polynomials.
+  authors:
+    - The-Anh Vu-Le
+  responsible_maintainers:
+    - name: The-Anh Vu-Le
+      github: vltanh
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, cs.CC]
+  msc2020: ["05C45", "68Q17", "68W25", "90C27"]
+
+sources:
+  - title: A parity framework for approximation hardness in TSP
+    type: original-proof
+    relationship: other
+    note: The manuscript and proof sources are part of this repository.
+  - title: Approximation hardness for small occurrence instances of NP-hard problems
+    type: article
+    authors: [Miroslav Chlebík, Janka Chlebíková]
+    location: https://eccc.weizmann.ac.il/report/2002/073/
+    relationship: background
+    note: The paper uses Theorem 1 to interpret its XOR promise. Lean treats the promise as input.
+related_formalizations:
+  - id: https://github.com/latentspacetime/tsp-inapproximability
+    relationship: independent
+    note: Background comparison with the stratified amplifier construction. No code dependency.
+
+status:
+  scope: >-
+    Transfer assumes a realization at the specified precision. The hypotheses
+    include the target metric, assignment and order maps, component bounds and
+    decoding costs. The thresholds are conditional on these hypotheses. The
+    polynomial comparisons use integer homogeneous coordinates. Graph
+    construction, the real extension for the single tree, external hardness
+    results and the complexity interpretation are outside these statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: Codex
+      tool_setup: >-
+        Lean 4.36.0 with kernel reduction for finite tables, separate Python
+        calculations and proof dependency checks. Automated review of the
+        mathematical arguments and the statements.
+      cost:
+        wall_time: not tracked across the original development
+        spend_usd: not tracked
+        hardware: local machine
+      prompting_notes: Compare the proof arguments and retain the strongest justified statements.
+  spend_usd: not tracked
+  notes: The maintainer specified the scope and presentation of the framework.
+
+fidelity:
+  divergences: >-
+    The comparison theorem assumes the realization supplied in the
+    applications section. The polynomial proof formalizes the integer
+    statements of the certificate lemma and mixture lemma. The appendix
+    applies the tree certificate to real arguments on paper.
+review:
+  status: agent-reviewed
+  reviewers:
+    - Automated mathematical review of the block counts, costs and scope
+  notes: No independent human review is claimed.
+
+alignment:
+  namespace: TSP
+  statements:
+    - source: "lem:uniform"
+      lean: TSP.Rates.uniformDecay
+      module: TSPBounds.Solution
+      status: proved
+      note: Quantitative tree and star comparisons and powers.
+    - source: "lem:mixtures"
+      lean: TSP.Rates.mixture
+      module: TSPBounds.Solution
+      status: proved
+      note: The mixture with multiplicities 7 and 2.
+    - source: "lem:mixtures"
+      lean: TSP.Rates.weightedMixture
+      module: TSPBounds.Solution
+      status: proved
+      note: The mixture with multiplicities 46 and 13.
+    - source: "thm:transfer"
+      lean: TSP.Mixed.decision
+      module: TSPBounds.Solution
+      status: proved
+      note: Decision given a realization and approximation guarantee.
+    - source: "sec:transfer"
+      lean: TSP.Mixed.ratios
+      module: TSPBounds.Solution
+      status: proved
+      note: Exact baseline ratios for the listed densities.

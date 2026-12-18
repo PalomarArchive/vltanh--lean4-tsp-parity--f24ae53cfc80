@@ -1,24 +1,43 @@
-name: Lean and exact certificates
+name: Lean and manuscript
 on:
   push:
-    branches: [main, research/parity-graphs]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  check:
+  proofs:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Reproduce the exact enumerations
+      - name: Reproduce the integer checks
         run: bash scripts/check.sh
-      - name: Install pinned Lean
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+      - name: Audit axioms and compare proof citations
         run: |
-          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build the proofs
+          lake env lean scripts/Audit.lean
+          python3 scripts/check_sync.py
+      - name: Check the independent statements
         run: |
-          lake build
-          lake env lean Audit.lean
+          lake env lake comparator --config=palomar/TSPMetric/comparator.json
+          lake env lake comparator --config=palomar/TSPBounds/comparator.json
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build the paper
+        working-directory: paper
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra lmodern
+          mkdir -p ../.lake/paper
+          for pass in 1 2 3; do
+            pdflatex -interaction=nonstopmode -halt-on-error -output-directory=../.lake/paper parity_tsp.tex
+          done
+          ! grep -E 'undefined references|undefined citations' ../.lake/paper/parity_tsp.log

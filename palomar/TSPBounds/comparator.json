@@ -1,0 +1,18 @@
+{
+  "challenge_module": "TSPBounds.Challenge",
+  "solution_module": "TSPBounds.Solution",
+  "definition_names": [],
+  "enable_nanoda": true,
+  "theorem_names": [
+    "TSP.Rates.uniformDecay",
+    "TSP.Rates.mixture",
+    "TSP.Rates.weightedMixture",
+    "TSP.Mixed.decision",
+    "TSP.Mixed.ratios"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,198 @@
+\section{From regular XOR to an integer metric}\label{sec:network}
+
+An input has \(m\) XOR rows on \(n\) variables, each row with three slots
+and an arbitrary right hand side. The slots correspond bijectively to the labeled
+occurrences of the variables, \(D\) per variable. Write \(e(a)\) for the
+number of rows missed by assignment \(a\). A tour lists every city except
+the hub once, starting and returning at the hub.
+
+\begin{theorem}\label{thm:metric}
+Let \(0<q\le p\) be integers with \(80p<81q\). There is an integer
+\(r\ge3\) with \(p(80r+8)+108q<81rq\) such that for each \(D>0\) and
+every sufficiently large integer \(t\), a fixed signed template gives the
+following reduction for all inputs. Put \(M=4tm\). The output is a symmetric
+integer metric on \(1+28rM\) cities with these guarantees.
+\[
+\begin{array}{ll}
+ \exists a,\ r e(a)\le m & \text{some tour costs at most }(80r+8)M,\\
+ \forall a,\ rm\le 2r e(a)+2m & \text{every tour costs at least }(81r-108)M.
+\end{array}
+\]
+For \(m>0\), a \(p/q\)-approximate tour of cost \(c\) distinguishes the
+promises by testing \(qc\le p(80r+8)M\). In particular this holds for \(99/98\).
+The distance table uses at most
+\[
+ (82r+6)(1+28r)^2(52+56r)(M+1)^4
+\]
+candidate values in its updates.
+\end{theorem}
+
+\subsection*{Balancing}
+Make \(t\) copies of each row with right hand side \(b\) for each choice of
+literal signs \((x,y,b\oplus x\oplus y)\), where \(x,y\) range over bits.
+A literal is true when its variable equals its sign. Since
+\([v=s]=1\oplus v\oplus s\), an odd number of literals are true exactly
+when the input row holds. Each variable has
+\(k=2tD\) slots of each sign. Indeed, the sign of a slot together with
+\(y\) for the first slot or \(x\) for either other slot recovers the pattern.
+Thus the occurrence number, copy number and this spare bit index the slots
+of each polarity bijectively. We have \(2kn=3M\), and the number of failed
+odd-parity tests is \(u(a)=4t e(a)\). A balanced wiring is any bijection
+of the \(3M\) slots with \(k\) occurrences per variable and polarity.
+
+\subsection*{Signing the template}
+Take the matching of Theorem~\ref{thm:star} with packing parameter \(r\)
+and sufficiently large even \(k\). Within each bank, pair the last two sockets
+of each leaf, pair the first sockets of the first two leaves of each star,
+and pair the remaining sockets arbitrarily. The matching induces a bipartite
+multigraph of degree two on these pairs. Every set of left pairs has at least
+as many neighbors by counting incident edges. Hall's theorem gives a perfect
+matching. Sign its edges positive and the others negative. Give each spoke
+the opposite sign to its leaf's first socket, and each port the sign of the
+last leaf's first socket. Every vertex has two incidences of each sign.
+Each bank has \(k/2\) positive ports. Fix a sign-preserving bijection from
+slot indices to ports and use it for every variable.
+
+\subsection*{The network}
+Give each variable a copy of this signed graph. Replace each vertex by a
+pair of checkers, one per sign. Attach each incidence to its checker,
+completing each port at the corresponding literal vertex. These edges,
+called rails, cost \(2r\) each. Join the two checkers of each pair by two
+separate chains. Join each literal to its row center by an arm and each
+center to a common hub by a stem. Every chain, arm and stem has \(r\) links
+and private interior vertices. Links cost one on arms and two elsewhere.
+
+There are \(J=8kn=12M\) checker pairs, \(17kn\) rails and
+\(2J+4M=28M\) subdivided paths. Counting the hub, path ends and interior
+vertices gives \(1+28rM\) cities. The number of roads \(E\) satisfies
+\(2E=(51+56r)M\).
+
+\begin{lemma}\label{lem:network}
+Let \(r,b\ge1\) be integers. Use any balanced wiring with \(M\) rows
+and a template signed as above. Under the packing bound \(k/b\) of
+Theorem~\ref{thm:star} for edge sets with no star of degree one, each
+assignment \(a\) yields a connected spanning even multiset of roads of
+cost at most \(r(80M+2u(a)+6M/b)\). Under the minority inequality,
+every connected spanning even multiset of cost \(c\) yields an assignment
+with \(r(80M+2u(a))\le c+106M\).
+\end{lemma}
+
+\begin{proof}
+Write each rail multiplicity as a bit plus twice a nonnegative integer.
+Call the rail single if the bit is one. Label it by its sign if single and
+the opposite sign otherwise. Charge a single \(r\) per end and each extra
+pair \(4r\). The matching and slot bijections count every end exactly once.
+
+On each subdivided path all multiplicities have the same parity by the
+interior degrees. At most one link is absent, since two omissions isolate
+the vertices between them. For connectivity it therefore suffices to test
+cuts of the original vertices using rails of positive multiplicity and whole paths.
+Indeed a cut respecting these edges extends over each broken path by
+coloring the two fragments from their respective ends.
+
+Write \(i,j\) for the counts of singles on the positive and negative checkers of
+a pair. Even degrees require \(i\equiv j\pmod 2\), both congruent to the
+sum of the chain parities. Call labels with equal load parities legal.
+Each arm has the parity of its literal rail and each stem has the parity
+of the number \(h\) of singles in its row. The hub degree is then even.
+Indeed the checker loads sum to an even number per variable and count each
+internal single twice, so the number of single ports is even.
+
+For each variable consider sets of checker pairs, treating ports as exits.
+Call a nonempty set closed if no single crosses it and let \(C\) be the
+maximum number of disjoint closed sets. Each closed set must have a
+crossing rail carrying an extra pair. At least \(C\) rails are needed. A rail leaving
+the union of a packing crosses just one member, so remove that member and
+its crossing rail and induct. Conversely, start with no extra pairs.
+While some closed sets lack an extra crossing, double a rail leaving their union.
+An exit exists since every leaf has a spoke and every star center a port.
+The union shrinks strictly, since the inside endpoint drops out.
+Each difference is closed under singles, and the differences are disjoint.
+Thus \(C\) doublings suffice, and with
+whole paths this connects every checker to the hub.
+
+For legal labels form a bill \(B\) by charging \(4C\) per variable and
+the following amounts per checker pair and row respectively.
+\[
+ 2(2+(i\bmod 2))+i+j,\qquad
+ (6-h)+h+2(1+[h\text{ even}])=8+2[h\text{ even}].
+\]
+Realize cost at most \(rB\) by the doublings just described. Use one
+checker chain once and its mate \(1+(i\bmod 2)\) times. Use each arm
+and stem once for odd parity and twice for even parity.
+Conversely, each path pays at least this parity minimum of one or two
+traversals apart from at most two copies of a missing link. The two
+checker chains together require at least \(2+(i\bmod 2)\) traversals
+before this allowance. Missing links cost at most eight per checker
+pair and \(3\cdot2+4=10\) per row. Thus \(rB\le c+8J+10M=c+106M\).
+
+Labeling all rails of a variable by its truth value gives loads
+\((2,0)\) or \((0,2)\). For any closed set, each included leaf contributes
+two single matching sockets minus its single spoke indicator. Each included
+center has two single spokes, both leading inside. Consequently the single
+matching edges inside the set are nonempty and no star meets exactly one.
+Disjoint sets give disjoint edge sets, so the packing hypothesis gives
+\(bC\le k\). Summing yields \(B\le 6J+8M+2u(a)+4kn/b\).
+
+For arbitrary legal labels each pair with \(i=j=0\) is itself closed.
+Give it four units from the component charge. The resulting pair cost is
+at least six plus two if mixed. Indeed the number of positive labels is
+\(i+2-j\), so the mixed cases are \(i=j\in\{0,1,2\}\), all costing eight
+with credit. Set each variable by majority of its port labels, with ties
+false. By the minority inequality the changed literals number at most
+the mixed pairs, since testing equality with a sign preserves disagreements.
+Every failed row had even \(h\) or a changed literal.
+Hence \(B\ge 6J+8M+2u(a)\), as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:metric}]
+Take \(r=8p+108q+3\). The separation follows from \(80p+1\le81q\).
+For any \(D>0\) and sufficiently large \(t\), Theorem~\ref{thm:star}
+gives the required template at \(k=2tD\). Taking \(b=r\) and substituting
+the balanced scores in Lemma~\ref{lem:network}
+gives the stated bounds for connected spanning even multisets. In particular
+an arbitrary assignment gives cost at most \(L=(82r+6)M\).
+
+In such a multiset take a walk of maximum cost within its multiplicities,
+allowing arbitrary ends. Its final vertex exhausts all incident copies,
+so parity forces closure. Rotating at any visited vertex shows that no
+used edge leaves the visited set. Connectivity gives full coverage.
+Rotating to the hub and shortcutting repeated visits, retaining the last
+visit to each other city, gives a tour of no greater cost in the shortest
+path metric. Conversely, expanding each leg by a shortest walk gives a
+connected spanning even multiset of equal cost. The metric is integral,
+with separation by positive weights, symmetry by reversal and the triangle
+inequality by concatenation.
+
+Rotating and cutting a covering walk of cost at most \(L\) bounds every
+distance by \(L\). Initialize a table to zero on the diagonal and \(L\)
+elsewhere. For \(L\) rounds update each entry \((x,y)\) by taking the
+minimum of its previous value and, for each oriented road \(x\to z\),
+its weight plus the previous entry \((z,y)\). Other orientations offer
+the previous value. True distances bound every entry from below by the triangle
+inequality. A walk of cost \(c\) supplies an upper bound \(c\) after
+\(c\) rounds since each road costs at least one and entries never increase.
+Thus the final table is exact. The stated estimate follows by bounding
+\(L(1+28rM)^2(1+2E)\).
+
+In the yes case the approximation guarantee gives \(qc\le p(80r+8)M\).
+In the no case separation and \(M>0\) give the strict reverse inequality.
+The same comparison works directly for multisets. Finally \(80\cdot99<
+81\cdot98\).
+\end{proof}
+
+\begin{theorem}\label{thm:path}
+For \(m>0\), the template and bounds of Theorem~\ref{thm:metric} apply
+to Hamiltonian paths with prescribed endpoints on \(2+28rM\) cities.
+\end{theorem}
+\begin{proof}
+Add a terminal \(s\) to the metric \(d\) of Theorem~\ref{thm:metric}
+with hub \(o\), setting
+\(d(s,x)=d(x,s)=\max\{1,d(o,x)\}\) for each original city \(x\).
+This copies the hub distances except that \(d(s,o)=1\). The triangle
+inequalities follow from those at \(o\) and positivity of the other
+integer distances. Interior lists of paths from \(o\) to \(s\) are
+exactly tour lists based at \(o\). Each is nonempty, so replacing the
+last return to \(o\) by a step to \(s\) preserves cost exactly. The
+gap and the decision test follow in both directions.
+\end{proof}

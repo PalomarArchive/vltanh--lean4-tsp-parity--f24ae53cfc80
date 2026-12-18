@@ -1,0 +1,148 @@
+version: "v0.4"
+
+project:
+  name: Parity pairings and a metric TSP gap from regular XOR
+  description: >-
+    Pairing stars gives connected graphs that charge every minority port to a
+    mixed vertex. For every rational factor from one up to but excluding
+    81/80, the construction separates regular ternary XOR promises using a
+    Hamiltonian tour or a path with prescribed endpoints in an explicit
+    integer metric. For a mixture of trees, maximizing over even completions
+    gives a 96552/95131 limit for the labeling objective and a ceiling of
+    16443/16201 for the common-weight test.
+  authors:
+    - The-Anh Vu-Le
+  responsible_maintainers:
+    - name: The-Anh Vu-Le
+      github: vltanh
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, cs.CC]
+  msc2020: ["05C45", "68Q17", "68W25", "90C27"]
+
+sources:
+  - title: A parity framework for approximation hardness in TSP
+    type: original-proof
+    relationship: other
+    note: The manuscript and proof sources are part of this repository.
+  - title: Approximation hardness for small occurrence instances of NP-hard problems
+    type: article
+    authors: [Miroslav Chlebík, Janka Chlebíková]
+    location: https://eccc.weizmann.ac.il/report/2002/073/
+    relationship: background
+    note: The paper uses Theorem 1 to interpret its XOR promise. Lean treats the promise as input.
+related_formalizations:
+  - id: https://github.com/latentspacetime/tsp-inapproximability
+    relationship: independent
+    note: Background comparison with the stratified amplifier construction. No code dependency.
+
+status:
+  scope: >-
+    The star construction includes the metric, the cost comparison and a bound
+    on distance-table updates. For mixed blocks the argument covers profiles,
+    actual boundary strings, matchings, disjoint packings, the common-weight
+    obstruction and a labeling gap before connecting components. Realization
+    of that gap by tours, degree restrictions, external hardness results and
+    machine running times are outside these statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: Codex
+      tool_setup: >-
+        Lean 4.36.0 with kernel reduction for finite tables, separate Python
+        calculations and proof dependency checks. Automated review of the
+        mathematical arguments and the statements.
+      cost:
+        wall_time: not tracked across the original development
+        spend_usd: not tracked
+        hardware: local machine
+      prompting_notes: Compare the proof arguments and retain the strongest justified statements.
+  spend_usd: not tracked
+  notes: The maintainer specified the scope and presentation of the framework.
+
+fidelity:
+  divergences: >-
+    The proof of the mixed matching uses boundary strings and even masks.
+    The paper interprets these as a graph and proves its tour construction
+    separately. The compared metric and path reductions use the star
+    pairing. No external hardness or efficiency claim is part of their types.
+review:
+  status: agent-reviewed
+  reviewers:
+    - Automated mathematical review of the block counts, costs and scope
+  notes: No independent human review is claimed.
+
+alignment:
+  namespace: Star
+  statements:
+    - source: "thm:star"
+      lean: Star.arbitrarilyLarge
+      module: TSPMetric.Solution
+      status: proved
+      note: All labelings, connectivity and disjoint packings.
+    - source: "thm:metric"
+      lean: Star.unboundedGap
+      module: TSPMetric.Solution
+      status: proved
+      note: Uniform network gap for balanced wirings.
+    - source: "thm:metric"
+      lean: Star.xorGap
+      module: TSPMetric.Solution
+      status: proved
+      note: Exact balancing of regular XOR and network costs.
+    - source: "thm:metric"
+      lean: Star.compareCost
+      module: TSPMetric.Solution
+      status: proved
+      note: Decision from an approximate connected even flow.
+    - source: "thm:metric"
+      lean: Star.metricTSP
+      module: TSPMetric.Solution
+      status: proved
+      note: Integer metric, Hamiltonian tours and cost test.
+    - source: "thm:metric"
+      lean: Star.ratio99
+      module: TSPMetric.Solution
+      status: proved
+      note: Specialization to 99/98.
+    - source: "thm:path"
+      lean: Star.pathTSP
+      module: TSPMetric.Solution
+      status: proved
+      note: A terminal duplicating the hub preserves costs.
+    - source: "thm:dense"
+      lean: TSP.Barrier.realDecay
+      module: TSPMetric.Solution
+      status: proved
+      note: Joint real decay for 499 and 141 blocks.
+    - source: "prop:barrier"
+      lean: TSP.Barrier.strictBounds
+      module: TSPMetric.Solution
+      status: proved
+      note: Strict lower bounds at 79/80.
+    - source: "prop:barrier"
+      lean: TSP.Barrier.commonCeiling
+      module: TSPMetric.Solution
+      status: proved
+      note: Obstruction for common weights.
+    - source: "thm:matching"
+      lean: Dense.mixedGraph
+      module: TSPMetric.Solution
+      status: proved
+      note: Minority inequality for even completions and disjoint packings.
+    - source: "compressed"
+      lean: Dense.Block.profileIdentity
+      module: TSPMetric.Solution
+      status: proved
+      note: The profile sum equals the sum of boundary maxima under the weight bounds.
+    - source: "lem:bill"
+      lean: Dense.Bill.billGap
+      module: TSPMetric.Solution
+      status: proved
+      note: The objective charges mixed vertices and failed rows. It omits connectivity.

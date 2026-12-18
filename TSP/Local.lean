@@ -1,10 +1,10 @@
 module
 
-public import Std
+public import TSP.Defs
 
 @[expose] public section
 
-/-! Counts and costs in §§6–9. Costs are in half-units, except where noted. -/
+/-! Local degree and cost inequalities in half-units. -/
 namespace TSP
 
 /-- After deleting doubled rails, f is the total forced multiplicity.
@@ -35,17 +35,6 @@ theorem penalty (c : Checker) : 6 + 2 * c.mix ≤ c.charge := by
   simp only [charge, mix, ones]
   by_cases h : i + (2 - j) = 2 <;> by_cases g : i + j = 0 <;> simp only [h, g, ite_true, ite_false] <;> omega
 end Checker
-
-/-- The stem incidence has multiplicity 1 or 2. h is the number of single
-    literal rails and a counts isolated literal vertices after deletion. -/
-structure Equation where
-  h : Nat
-  a : Nat
-  s : Nat
-  hh : h ≤ 3
-  hs : 1 ≤ s
-  ht : s ≤ 2
-  parity : (h + s) % 2 = 0
 
 namespace Equation
 def bad (e : Equation) : Nat := if e.h % 2 = 0 then 1 else 0

@@ -46,5 +46,5 @@ if __name__ == '__main__':
     verify(85, 24, 66249, 1054863)
     limit = 1+1/(2*(9*F(13*85+20*24, 4*85+6*24)+4))
     assert limit == F(16443, 16201)
-    assert limit-F(8901, 8770) == F(9, 142082770)
+    assert F(8901, 8770) < F(96552, 95131) < limit
     print('Ceiling for these two blocks and common weights', limit)
