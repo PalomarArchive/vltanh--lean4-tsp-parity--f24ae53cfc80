@@ -91,7 +91,7 @@ theorem equation_paths :
 theorem deficit_one (h link deficit : Nat) (bit : link ≤ 1)
     (parity : deficit = 0 → (h+link)%2 = 0) :
     (if h%2 = 0 then 1 else 0) ≤ deficit + (1-link) := by
-  split <;> omega
+  by_cases hx : h%2 = 0 <;> simp [hx] <;> omega
 
 theorem deficit_pair (h j a b da db : Nat) (ha : a ≤ 1) (hb : b ≤ 1)
     (pa : da = 0 → (h+a)%2 = 0) (pb : db = 0 → (j+b)%2 = 0) :

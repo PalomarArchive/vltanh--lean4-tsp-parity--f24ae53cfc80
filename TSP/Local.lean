@@ -33,7 +33,7 @@ theorem parity (c : Checker) : c.ones % 2 = 0 := by
 theorem penalty (c : Checker) : 6 + 2 * c.mix ≤ c.charge := by
   rcases c with ⟨i, j, f, hi, hj, hf, hp, hn⟩
   simp only [charge, mix, ones]
-  split <;> split <;> omega
+  by_cases h : i + (2 - j) = 2 <;> by_cases g : i + j = 0 <;> simp only [h, g, if_true, if_false] <;> omega
 end Checker
 
 /-- The stem incidence has multiplicity 1 or 2. h is the number of single
@@ -57,7 +57,7 @@ theorem star (e : Equation) (arms : Nat)
   have := e.hs
   have := e.ht
   unfold bad
-  split <;> omega
+  by_cases h : e.h % 2 = 0 <;> simp [h] <;> omega
 
 theorem clique (e : Equation) (internal : Nat)
     (deg : 6 + e.s % 2 ≤ 2 * internal + e.h + 2 * e.a) :
@@ -66,7 +66,7 @@ theorem clique (e : Equation) (internal : Nat)
   have := e.hs
   have := e.ht
   unfold bad
-  split <;> omega
+  by_cases h : e.h % 2 = 0 <;> simp [h] <;> omega
 
 theorem subcubic (e : Equation) (internal : Nat)
     (deg : 12 ≤ 2 * internal + e.h + 2 * e.a + e.s) :
@@ -75,6 +75,6 @@ theorem subcubic (e : Equation) (internal : Nat)
   have := e.hs
   have := e.ht
   unfold bad
-  split <;> split <;> omega
+  by_cases h : e.h % 2 = 0 <;> by_cases g : e.s = 1 <;> simp [h, g] <;> omega
 end Equation
 end TSP
