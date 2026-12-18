@@ -29,18 +29,7 @@ theorem class_ineq (k j : ℕ) {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) :
   rw [← pow_mul, mul_comm k 2, pow_mul, mul_pow _ _ 2, mul_pow _ _ 2, ← pow_mul, ← pow_mul]
   rw [← mul_assoc, mul_pow _ _ k, mul_pow _ _ k, ← mul_assoc, ← pow_mul (z*v)]
 
-open Filter Topology in
-theorem rate : Rate (k:=k) bad := by
-  refine ⟨?_, fun j _ _ _ hx hx1 _ => class_ineq k j hx hx1⟩
-  let f (x : ℝ) := x^2 * ((1-x^2/100000)^2 * (1+x^2)^17052)^k
-  have cont : Continuous f := by unfold f; fun_prop
-  have lim : Tendsto f (𝓝[>] 0) (𝓝 0) := by
-    simpa [f] using (cont.continuousWithinAt (s:=Set.Ioi 0) (x:=0)).tendsto
-  have h : ((classSet (k:=k) bad 0).card:ℝ) ≤ 0 := by
-    apply ge_of_tendsto lim
-    exact (show ∀ᶠ x : ℝ in 𝓝[>] 0, x ∈ Set.Ioc 0 1 from Ioc_mem_nhdsGT zero_lt_one).mono
-      fun x hx => by simpa [f] using class_ineq k 0 hx.1 hx.2
-  exact Nat.eq_zero_of_le_zero (by exact_mod_cast h)
+theorem rate : Rate (k:=k) bad := Draw.rate_of_bound (class_ineq k)
 
 def flip (s : Bank k) : Bank k := fun p => !(s p)
 
@@ -68,7 +57,7 @@ theorem good_of_avoids {π : Pairing k} (safe : Avoids π bad) : Good π := by
   obtain ⟨b,tb,bp⟩ := flip_completion t f
   have := flip_weight s
   exact safe (flip s) (flip t) (fun i => congrArg Bool.not (ok i))
-    (by omega) ⟨a,b,by omega,by omega⟩
+    (by change 2*weight (flip s) ≤ 17052*k; omega) ⟨a,b,by omega,by omega⟩
 
 /-- **Matching the blocks** (`prop:matching`). The same bijection works for
     all even completions and for every packing of the specified edge sets. -/

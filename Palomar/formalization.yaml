@@ -3,9 +3,9 @@ version: "v0.4"
 project:
   name: A parity framework for approximation hardness in TSP
   description: >-
-    Stars and mixed trees turn regular ternary XOR into integer metric
+    Stars, three-port trees and mixed trees turn regular XOR into metric
     tours and paths with prescribed endpoints. The cost tests apply
-    below 81/80 and 96552/95131 respectively, including 68/67 for the
+    below 81/80, 69/68 and 96552/95131 respectively, including 68/67 for the
     mixed trees. Weighted graphs of maximum degree three preserve these
     tests. Graphic and two-distance bounds use a realization hypothesis.
     The minority inequality and sublinear vertex-disjoint cycle packing
@@ -39,8 +39,8 @@ related_formalizations:
 
 status:
   scope: >-
-    The star and mixed reductions give explicit integer distance tables,
-    size bounds, tour and path gaps, and comparison tests. The mixed
+    The star and tree reductions give explicit integer distance tables,
+    size bounds, tour and path gaps, and comparison tests. Each tree
     proof includes signing, packing, connection and decoding. An integer
     scaling gives graphs of maximum degree three. The density
     bound starts from the loopless variable graph. The restricted
@@ -68,8 +68,8 @@ automation:
 
 fidelity:
   divergences: >-
-    The graphic and two-distance realizations and the three-port matching
-    argument are on paper. Lean starts from the regular XOR promise.
+    The graphic and two-distance realizations are on paper. Lean starts
+    from the regular XOR promise.
     The source hardness theorem and machine complexity are external.
 review:
   status: agent-reviewed
@@ -130,6 +130,11 @@ alignment:
       module: Palomar.Solution
       status: proved
       note: Obstruction for common weights.
+    - source: "thm:hardness"
+      lean: Single.singleTours
+      module: Palomar.Solution
+      status: proved
+      note: Three-port trees give tours and prescribed paths from regular XOR below 69/68.
     - source: "lem:split"
       lean: Weighted.degreeThree
       module: Palomar.Solution

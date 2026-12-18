@@ -14,6 +14,7 @@
     "TSP.Barrier.realDecay",
     "TSP.Barrier.strictBounds",
     "TSP.Barrier.commonCeiling",
+    "Single.singleTours",
     "Weighted.degreeThree",
     "TSP.Parity.frameworkBound",
     "TSP.Parity.PortGraph.graphBound",

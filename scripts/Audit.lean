@@ -91,6 +91,16 @@ import all TSP.Parity.Reduction
 import all TSP.Parity.Routes
 import all TSP.Parity.Shortcut
 import all TSP.Parity.Signing
+import all TSP.Parity.SingleBank
+import all TSP.Parity.SingleCount
+import all TSP.Parity.SingleLabels
+import all TSP.Parity.SingleMatching
+import all TSP.Parity.SingleMetric
+import all TSP.Parity.SinglePacking
+import all TSP.Parity.SinglePoly
+import all TSP.Parity.SingleRate
+import all TSP.Parity.SingleShape
+import all TSP.Parity.SingleSigning
 import all TSP.Parity.Source
 import all TSP.Parity.Spec
 import all TSP.Parity.Subdivision
@@ -128,6 +138,9 @@ meta def paperResults : List (String × Name) :=
    ("Mixture", ``TSP.Rates.mixture),
    ("Weighted mixture", ``TSP.Rates.weightedMixture),
    ("Matching", ``Dense.graph),
+   ("Single tree matching", ``Single.graph),
+   ("Single tree reduction", ``Single.reduction),
+   ("Real interval bounds", ``TSP.Mix.realIntervals),
    ("Weighted graph", ``Weighted.preserve),
    ("Weighted reduction", ``Dense.Tree.weighted),
    ("Graph barrier", ``TSP.Parity.PortGraph.finite_bound),
@@ -161,6 +174,7 @@ meta def solutionResults : List Name :=
    ``TSP.Barrier.realDecay,
    ``TSP.Barrier.strictBounds,
    ``TSP.Barrier.commonCeiling,
+   ``Single.singleTours,
    ``Weighted.degreeThree,
    ``TSP.Parity.frameworkBound,
    ``TSP.Parity.PortGraph.graphBound,

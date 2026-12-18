@@ -38,6 +38,7 @@ The Challenge states the bounds independently of the proof library. The Solution
 | `Star.ratio99` | The metric test applies in particular at $99/98$. |
 | `Dense.Block.profileIdentity` | The block profile sums the best even completion of each boundary string. |
 | `TSP.Barrier.realDecay`, `Dense.mixedGraph` | Joint decay for $499$ four-port trees and $141$ six-port trees yields a pairing with the even minority inequality and a bound on disjoint edge sets. |
+| `Single.singleTours` | Three-port trees give metric tours and prescribed paths below $69/68$. |
 | `Dense.Tree.mixedTours`, `Dense.Tree.ratio68` | Integer metric tours and prescribed paths distinguish the XOR promises below $96552/95131$, including $68/67$. |
 | `Weighted.degreeThree` | Replace each city by a path to preserve the gap in a graph of maximum degree three with positive integer lengths. |
 | `Dense.Bill.billGap` | The labeling cost separates the XOR promises below $96552/95131$. |
@@ -48,7 +49,7 @@ The Challenge states the bounds independently of the proof library. The Solution
 | `TSP.Parity.frameworkBound` | For $P$ ports, $V$ vertices and disjoint collision packing bounded by $b$, the incidence conditions imply $3P \le 2V+48+20b$. |
 | `TSP.Mixed.decision`, `TSP.Mixed.ratios` | Given a realization, a cost test transfers the promise to metric, graphic and two-distance instances at the corresponding ratios. |
 
-Lean constructs the metric reductions for stars and mixed trees. For the three-port tree it checks the interval estimates. The [restricted metrics proof](docs/paper/appendices/applications.tex) supplies the graphic and two-distance realizations. The NP-hardness interpretation uses the external XOR theorem and polynomial-time arguments on paper.
+Lean constructs the metric reductions for stars, three-port trees and mixed trees. The [restricted metrics proof](docs/paper/appendices/applications.tex) supplies the graphic and two-distance realizations. The NP-hardness interpretation uses the external XOR theorem and polynomial-time arguments on paper.
 
 ## Proof outline
 

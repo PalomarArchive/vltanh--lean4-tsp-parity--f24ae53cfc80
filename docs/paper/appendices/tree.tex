@@ -56,13 +56,10 @@ they vanish. The pure \(V\) term gives strictness. Take powers after
 subtraction.
 \end{proof}
 
-Taking \(U,V\) with \(Y/X=x\) in the appropriate interval gives
-\(W^2/((zv)^3(1+x^2)^{19})\le1-x^2/32\). Using a sum over completions
-in place of their maximum only increases the bound. The proof of
-Proposition~\ref{prop:matching} applies with a tree per group, replacing
-\(17052\) by \(19\), \(2842\) by \(3\), and the factor \(x^2\) by
-\(O(x^2)\). Indeed \(0<zv\le1\le v\) and \(z\le x^2\) in both intervals.
-To realize this choice in Appendix~\ref{app:applications}, take \(K\)
-divisible by three and use \(K/3\) trees per bank. Each bank has \(K\)
-ports, the signing and cycle arguments apply to these trees, and
-\(J/m=10\) in the metric cost calculation.
+Take \((U,V)=(1/2-x,x)\) or \((1-x,x-1/2)\), respectively.
+Then \(X=1,\ Y=x\) and
+\[
+ \frac{W^2}{(zv)^3(1+x^2)^{19}}\le 1-x^2/32
+ \le (1-x^2/100000)^2.
+\]
+In both intervals \(0<zv\le1\le v\) and \(z\le x^2\).

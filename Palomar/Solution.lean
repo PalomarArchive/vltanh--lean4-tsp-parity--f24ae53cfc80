@@ -295,3 +295,9 @@ theorem degreeThree (e : X ≃ Fin N) (hd : Metric d)
     Separates p q H V yes no (Path (x,x) (x,y)) (fun o => fare D (x,x) o (x,y)) := by
   exact preserve e hd gap0 y ne
 end Weighted
+
+namespace Single
+theorem singleTours (p q : ℕ) (_hp : q ≤ p) (_hq : 0 < q) (ratio : 68*p < 69*q) :
+    Board.Reduction p q 1 68 4 := by
+  exact reduction p q ratio
+end Single

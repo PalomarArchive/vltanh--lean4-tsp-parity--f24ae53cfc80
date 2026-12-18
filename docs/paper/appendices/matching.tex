@@ -1,37 +1,41 @@
 \section{From socket strings to metric tours}\label{app:matching}
 
-Form a group of \(499\) blocks \(H_4\) and \(141\) blocks \(H_6\).
-Match the \(N=17052k\) sockets of \(k\) groups per bank by a
-bijection. As \(x\) tends to zero the decay weakens. Can we still
-exclude violations with very few ones?
+Use \(k\) groups in each bank. Write \(c,h\) for the sockets and
+ports per group. A single three-port tree gives \((c,h)=(19,3)\).
+A group of \(499\) blocks \(H_4\) and \(141\) blocks \(H_6\) gives
+\((c,h)=(17052,2842)\). Match the \(N=ck\) sockets on each side
+by a bijection. Can we exclude violations with very few ones?
 
 \begin{proposition}\label{prop:matching}
 For every nonnegative integer \(B\) and all sufficiently large \(k\),
 there is a matching with the following properties.
 Every even labeling with \(d\) one-ports and \(M\) mixed vertices
-satisfies \(M\ge\min(d,5684k-d)\). If \(\mathcal P\) is a family of
+satisfies \(M\ge\min(d,2hk-d)\). If \(\mathcal P\) is a family of
 pairwise disjoint nonempty sets of matching edges, each meeting every
 group either zero or at least twice, then \(B|\mathcal P|\le k\).
 \end{proposition}
 
 \begin{proof}[Proof of Proposition~\ref{prop:matching}]\leavevmode\phantomsection\label{proof:prop:matching}
-Choose a uniform bijection. Compatible strings have the same number \(j\) of one-sockets in each bank. Complementing every bit
+Choose a uniform bijection. Compatible strings have the same number
+\(j\) of one-sockets in each bank. Complementing every bit
 preserves evenness, the minority and the mixed count, so a violation
 would give one with \(2j\le N\). Call a pair of strings bad if it has an
-even completion with \(M<d\) and \(M<2842k\). This includes every
+even completion with \(M<d\) and \(M<hk\). This includes every
 violation. Let \(A_j\) count bad pairs with \(j\) ones on each side.
 
-For \(0<x\le1\) choose \(z,v\) by Lemma~\ref{lem:dense}. A bad pair
-has a completion with
+For \(0<x\le1\) choose \(z,v\) from Lemma~\ref{lem:uniform}
+for the single tree or Lemma~\ref{lem:dense} for the mixture.
+A bad pair has a completion with
 \[
- z^M v^d=(zv)^M v^{d-M}\ge (zv)^{2842k-1}v=(zv)^{2842k}/z .
+ z^M v^d=(zv)^M v^{d-M}\ge (zv)^{hk-1}v=(zv)^{hk}/z .
 \]
-The product of the block maxima on one bank sums over its strings
-to at most \((W_4^{499}W_6^{141})^k\), by distributing the independent
-block sums. Thus
+Weight a single tree by summing over its even completions, and
+a mixed group by taking the best completion of each block.
+Summing these weights over socket strings gives \(F=W\) or
+\(F=W_4^{499}W_6^{141}\), respectively. The sums multiply across
+groups. Counting each bad pair once gives
 \[
- A_j x^{2j}\le
- \frac{z(W_4^{499}W_6^{141})^{2k}}{(zv)^{2842k}}
+ A_j x^{2j}\le z F^{2k}/(zv)^{hk}
  \le x^2(1-x^2/100000)^{2k}(1+x^2)^N .
 \]
 Sending \(x\) to zero shows \(A_0=0\).
@@ -45,7 +49,7 @@ For \(0<2j\le N\) put \(x^2=j/(N-j)\) and
 \((i+1)f_{i+1}=x^2(N-i)f_i\) gives a maximum at \(j\) and
 \(2f_{i+1}\le f_i\) for \(i\ge2j\). Hence
 \(\sum_{a=0}^i f_a+f_i\) is nonincreasing from \(2j\) onwards and
-\((1+x^2)^N\le(2j+2)f_j\). Using \(j/N\le x^2\le2j/N\) gives
+\((1+x^2)^N\le(2j+2)f_j\). Using \(j/N\le x^2\le2j/N\) and \(c\le17052\) gives
 \[
  \frac{A_j}{\binom Nj}
  \le (2j+2)x^2(1-x^2/100000)^{2k}
@@ -54,21 +58,21 @@ For \(0<2j\le N\) put \(x^2=j/(N-j)\) and
 Thus the expected number of surviving bad pairs with \(2j\le N\)
 tends to zero by summability.
 
-Put \(L=34104B\) and take \(k\ge L\). Let \(Z\) count all matching
+Put \(L=2cB\) and take \(k\ge L\). Let \(Z\) count all matching
 edge sets of size at most \(L\) with no group of degree one, including
 the empty set. Fix a size \(j\le L\).
 In each bank at most \(\lfloor j/2\rfloor\) groups are active. Record
 their indices and socket strings, padding with zero groups to this
-length. The banks together admit at most \((k2^{17052})^j\) records.
+length. The banks together admit at most \((k2^c)^j\) records.
 Since \(j!\binom Nj\ge k^j\), the expectation of \(Z\) is at most
-\(\sum_{j=0}^L 2^{17052j}j!\).
+\(\sum_{j=0}^L 2^{cj}j!\).
 
 For large \(k\) the number of surviving bad pairs with \(2j\le N\)
 plus \(2BZ/k\) has mean below one. Choose a matching below this threshold.
 It avoids every such pair, and the members of \(\mathcal P\) of size
 at most \(L\) contribute at most \(k/2\) to \(B|\mathcal P|\).
 Larger members contribute at most \(k/2\) by disjointness and
-\(N=17052k\).
+\(N=ck\).
 \end{proof}
 
 Every component contains a block and hence ports. Coloring components
@@ -78,9 +82,9 @@ cycle to a nonempty closed trail of matching edges, since the blocks
 are trees. Thus the packing bound controls edge-disjoint cycles.
 
 \subsection*{The gap before joining components}\label{sec:bill}
-First charge only for local choices. Balance as in
+For the mixture, first charge only for local choices. Balance as in
 Appendix~\ref{app:network} with \(t=1421s\), \(M=4tm\) and \(k=sD\)
-groups per bank per variable. Map each variable's signed slots
+mixed groups per bank per variable. Map each variable's signed slots
 bijectively to its \(5684k\) ports. Choose a bit per matching edge
 and an even mask on the edges from arms to hubs in each block.
 Parity fixes the other bits. Select a slot if its port bit equals its sign.
@@ -120,12 +124,12 @@ change can spoil at most one row, so the rounded assignment satisfies
 \(p(95131r+2842)+2842q<96552qr\), proving the test.
 \end{proof}
 
-\subsection*{The common hub for mixed trees}
+\subsection*{The common hub for trees}
 \begin{proof}[Proof of Theorem~\ref{thm:hardness}]\leavevmode\phantomsection\label{proof:thm:hardness}
 Choose integers \(0<q\le p\) with \(\rho\le p/q<96552/95131\).
 Put \(r=2845p+128736q+5\). Use the balancing above with
 \(t=1421s\) and take \(s\) sufficiently large for
-Proposition~\ref{prop:matching} with \(k=sD\) and \(B=r\).
+Proposition~\ref{prop:matching} with \(k=sD\) mixed groups and \(B=r\).
 
 Pair the first sockets of the two leaves on each arm and pair the
 remaining sockets within each leaf. As in Appendix~\ref{app:network},
@@ -176,9 +180,28 @@ as the second index of the last vertex.
 The template is fixed before the input, so the polynomial time bound
 and the source hardness theorem apply as for stars. In particular
 \(68\cdot95131<67\cdot96552\).
+
+\smallskip
+For the single tree take \(68p<69q\), \(r=4p+92q+5\), \(t=3s\)
+and \(k=2sD\). Pair the last two sockets of each leaf and the two
+sockets of each \(C_i\). Pair the first sockets of the leaves at each
+outer \(A_i\), and pair the remaining first sockets across consecutive
+trees in a bank. Use Hall's theorem as above and give each leaf edge
+the sign opposite its first socket. Alternate signs along the spine.
+Give each outer port the sign opposite its spine edge and the middle
+port the sign of its leaf's first socket. Each vertex sees each sign
+twice, and the ports split equally by sign.
+
+The closed-set argument applies to these trees as well. For decoding,
+the socket and port bits force every parent bit by parity, and the two
+computations of the shared edge agree, as in Appendix~\ref{app:tree}.
+Here \(6kn=3M\), \(J=20kn=10M\), and the \(43kn\) rails fit the same
+size bound. Thus \(C_0=68M\), \(4kn=2M\) and \(8J+10M=90M\).
+The yes and no bounds become \((68r+4)M\) and \((69r-92)M\).
+The choice of \(r\) gives \(p(68r+4)<q(69r-92)\).
 \end{proof}
 
-\Needspace{12\baselineskip}
+\Needspace{25\baselineskip}
 \subsection*{Preserving the gap at degree three}
 Replace each city by a path, using the integer gap to pay for detours.
 

@@ -8,3 +8,4 @@ public import TSP.Parity.Bill
 public import TSP.Parity.TreeMetric
 public import TSP.Parity.GraphLimit
 public import TSP.Parity.WeightedGap
+public import TSP.Parity.SingleMetric
