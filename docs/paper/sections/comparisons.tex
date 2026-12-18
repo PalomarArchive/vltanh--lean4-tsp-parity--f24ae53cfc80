@@ -1,0 +1,58 @@
+\section{Comparing block choices}\label{sec:comparisons}
+
+How much of the gain comes from enforcing evenness alone? Consider
+the tree in Figure~\ref{fig:block}. Its ten vertices serve three ports,
+so it needs ten checker pairs per row. Here the sum over all even
+completions is already small enough. We can compare it with the star
+by the same integer calculation.
+
+For each row of Table~\ref{tab:individual}, \(P^2/H\) is the normalized
+squared count. The row specifies an interval \((a/c,b/c]\) and
+degrees \(n,2n\) for \(P,H\). Put \(X=c(U+V)\), \(Y=aU+bV\),
+\(\widehat P=X^n P(Y/X)\) and \(\widehat H=X^{2n} H(Y/X)\).
+
+\begin{lemma}\label{lem:uniform}
+For each row and integers \(U\ge0,V>0\),
+\[
+ 32X^2\widehat P^2+Y^2\widehat H < 32X^2\widehat H,\qquad
+ (32X^2\widehat P^2)^j\le ((32X^2-Y^2)\widehat H)^j\quad(j\ge0).
+\]
+\end{lemma}
+
+\sketch{lem:uniform}
+Eliminate the leaves first, keeping a sum for each possible bit on
+the edge to the parent. After the interval substitution, the difference
+has nonnegative coefficients and a positive pure power of \(V\).
+
+\consequence{A single tree}
+The coefficient signs work over the reals too. The normalized squared
+count is at most \(1-x^2/32\) at \(x=Y/X\). Thus the matching argument
+applies with this tree alone, giving a candidate metric ratio of
+\(69/68\).
+
+\subsection*{Smaller mixtures}
+Can a short list of blocks approach the full gain? In the interval
+calculation of Appendix~\ref{app:profiles}, \(P_h\) bounds the
+weighted count from above after clearing denominators and \(Q_h\)
+is its normalizing factor. Their ratio bounds \(R_h\).
+
+\Needspace{11\baselineskip}
+\begin{lemma}\label{lem:mixtures}
+For \((p,q)=(7,2)\) or \((46,13)\), take the corresponding interval
+substitutions of Appendix~\ref{app:cert}. For all integers
+\(U\ge0,V>0\) and \(j>0\),
+\[
+                  (P_4^p P_6^q)^j < (Q_4^p Q_6^q)^j .
+\]
+\end{lemma}
+
+\sketch{lem:mixtures}
+For \((7,2)\), group the factors as five copies of \(P_4\) and two
+of \(P_4P_6\), and compare each with its denominator. For \((46,13)\),
+a weighted arithmetic mean bounds the product. Euclid's algorithm
+on the exponents gives a proof using only integers.
+
+\consequence{The gain from mixing}
+These mixtures give metric ratios \(1359/1339\) and \(8901/8770\).
+The latter is close to \(96552/95131\). To turn any such calculation
+into a tour bound we need to relate the baseline to an actual graph.

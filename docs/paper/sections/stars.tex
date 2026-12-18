@@ -1,9 +1,17 @@
-\section{Pairing stars}
-Take two banks of \(k\) stars. Each center has a port and three leaves.
-A leaf has three free sockets. Match the \(N=9k\) left sockets bijectively
-to the right sockets. There are \(8k\) vertices, with parallel edges
-allowed and no loops.
+\section{The star construction}\label{sec:network}
 
+\subsection*{Choosing a variable graph}
+A single star has a center with a port and three leaves, each with
+three free sockets. Take a left and a right bank of \(k\) stars each.
+A bijection between their \(N=9k\) sockets per bank gives a graph on
+\(8k\) vertices with \(2k\) ports. Parallel edges are allowed.
+
+The minority inequality controls the cost of decoding a tour. Building
+a tour poses a different problem. Even a consistent assignment can
+leave cycles of selected edges with no way out to a row. We want
+few such pieces so that joining them costs little.
+
+\Needspace{13\baselineskip}
 \begin{theorem}\label{thm:star}
 For every integer \(B\ge0\) and every sufficiently large \(k\), a connected
 pairing exists with the minority inequality for every labeling. After
@@ -12,69 +20,17 @@ trails has size at most \(k/B\) when \(B>0\). More generally, any
 packing of disjoint nonempty matching-edge sets, each having no vertex
 of degree one after contraction, satisfies \(B|\mathcal P|\le k\).
 \end{theorem}
-\begin{proof}
-For one star let \(t\) count nonconstant socket triples, \(a\) indicate
-the absence of an all-zero triple and \(c\) indicate the presence of
-both constant triples. With port bit \(p\) and mixed count \(M_0\),
-\[
-           M_0\ge t+c,\qquad p+t\le M_0+a .
-\]
-Split triples force mixed leaves. Opposite constant triples, or a
-one-port with a zero triple, force a further mixed vertex. Writing
-\(T,A,C\) for the respective totals of \(t,a,c\), a violation implies
-\(A>T\) and \(T+C<k\).
 
-For \(0<x\le1\) sum \(x^j v^a(b/v)^t b^c\) over socket strings on one
-star, where \(j\) counts ones. Call the sum \(W\). Choose
-\[
- (b,v)=
- \begin{cases}
- (1,4/x^4)&x\le3/5,\\
- (1/(32x^6),1/x^6)&x>3/5 .
- \end{cases}
- \qquad
- W^2\le b(1-x^2/32)(1+x^2)^9 .
-\]
-For the inequality, collect the terms of \(16W\) and \(32^3x^3W\)
-respectively in ascending powers of \(x\). The resulting lists are
-\begin{align*}
- &(16,0,0,48,0,100,84,144,216,180,243,189,108,81,27),\\
- &(3099,657,1521,37595,19296,19296,34496,864).
-\end{align*}
-Indeed a triple with \(i\) ones has multiplicity \(\binom3i\).
-Substitute \(x=3y/(5+5y)\) or \(x=(3+5y)/(5+5y)\), respectively.
-Clearing denominators in the claimed inequality gives a polynomial
-with nonnegative coefficients on subtracting left from right.
-This proves it for \(y\ge0\), with the upper endpoints by direct evaluation.
+\sketch{thm:star}
+A nonconstant triple of socket bits forces a mixed leaf. This observation
+bounds the number of boundary strings that could violate the inequality.
+A random matching preserves a given pair with \(j\) ones per bank with
+probability \(1/\binom Nj\). Summing the weighted counts makes the
+expected number of surviving violations tend to zero. In the same
+matching, the expected number of short closed sets stays bounded.
+Long disjoint ones are few because only \(9k\) matching edges are available.
 
-Choose a uniform pairing. By complementation it suffices to count pairs
-of strings with \(j\le N/2\) ones per bank. Each pair survives with
-probability at most \(1/\binom Nj\), since permuting the right sockets
-gives equally many matchings for each image of the left support.
-There is no violation at \(j=0\). For \(j>0\) put \(x^2=j/(N-j)\).
-A violating pair contributes at least \(x^{2j}vb^{k-1}\) to \(W^{2k}\).
-The term \(\binom Nj x^{2j}\) is maximal in \((1+x^2)^N\) by consecutive
-ratios. Since \(b/v\le x^4\), the expected number surviving at \(j\) is at most
-\[
- (N+1)x^4(1-x^2/32)^k\le (8j^2/k)\exp(-j/288).
-\]
-Summation gives \(O(1/k)\).
-
-Set \(L=18B\) and take \(k\ge L\). For an edge set of size \(j\le L\)
-with no degree one, each side uses at most \(\lfloor j/2\rfloor\) stars.
-Record their indices and nine bits, padding with empty stars. At most
-\((512k)^j\) records on the two sides survive with probability at most
-\(j!/k^j\) each. For a trail of length \(2i\), \(i\le L\), at most
-\((81k)^{2i}\) words specify the successive stars and their entry and
-exit sockets. Prescribing \(2i\) distinct matches costs probability at
-most \(k^{-2i}\), since at least \(k\) choices remain at each exposure.
-Thus the expected total \(Z\) of these short sets and trails is bounded
-in terms of \(B\) alone.
-
-Choose a pairing for which the surviving violation count plus \(2BZ/k\)
-is below one, possible by the mean. The short members of either packing
-then contribute at most \(k/2\) to \(B|\mathcal P|\), and the others at
-most \(BN/L=k/2\) by disjointness for \(B>0\). Finally, with no mixed
-vertices all ports agree by the minority inequality, hence every incidence
-agrees. Coloring components separately proves connectivity.
-\end{proof}
+\consequence{Cost of joining pieces}
+We can choose \(B\) as large as needed before fixing the star graph.
+A bounded cost per closed piece then adds arbitrarily little per port,
+while the minority inequality still holds for every labeling.

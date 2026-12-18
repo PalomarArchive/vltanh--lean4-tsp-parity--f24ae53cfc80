@@ -1,0 +1,45 @@
+\section{The obstruction at a fixed cut}\label{app:ceiling}
+
+\begin{proof}[Proof of Proposition~\ref{prop:barrier}]\leavevmode\phantomsection\label{proof:prop:barrier}
+In each profile use its first pair \((m,d)\) in place of the maximum.
+For the product with exponents \(p,q\), the resulting lower bound has the form
+\(F=P/(D(ZV)^k)\), where \(Z=10^6z,\ V=10^6v,\ k=2p+3q\).
+Here \(P\) has nonnegative coefficients. Clear denominators by multiplying
+each leaf factor by \(80^3\,10^6\) and each \(z^m v^d\) by \(10^{18h}\)
+in a block with \(h\) arms. This gives
+\(D=D_4^pD_6^q\) with \(D_h=10^{24h}(80^2+79^2)^{3h}\).
+
+At positive \(s,t\) record the value \(N=P(s,t)\) and the sums \(U,W\)
+of the monomial values times their respective exponents in \(Z,V\).
+These triples add componentwise, and multiplication uses the product rule.
+For \(N>0\),
+\[
+ N\log\frac{P(Z,V)}{N}\ge U\log\frac Zs+W\log\frac Vt.
+\]
+This is equality for a monomial and is preserved by multiplication.
+For a sum, apply \(\log y\le y-1\) to each positive summand's growth factor divided
+by the total growth factor and sum with the initial summand values as weights.
+
+For \(i,j\in\{-1,1\}\) evaluate at \(s=A+10i,\ t=B+100j\), using
+\[
+\begin{array}{c|rr}
+(p,q)& A&B\\ \hline
+(1,0)&66837&1056712\\
+(85,24)&66249&1054863
+\end{array}
+\]
+Integer evaluation gives
+\[
+ 2001D(st)^k<2000N,\quad
+ 0\le25i(U-kN)\le N,\quad 0\le25j(W-kN)\le N .
+\]
+Choose \(i=1\) for \(Z\ge A\) and \(-1\) otherwise, and similarly
+\(j\) for \(V,B\). By \(\log y\le y-1\), the terms \(i\log(Z/s)\)
+and \(j\log(V/t)\) are at least \(-1/1000\). Therefore
+\[
+ \log F\ge \log(2001/2000)-2/25000\ge 1/2001-2/25000>0.
+\]
+For \(24a\ge85c\), raising the mixture to power \(24\) gives
+\((R_4^{85}R_6^{24})^cR_4^{24a-85c}>1\).
+The bound on the cost ratio follows by cross multiplication.
+\end{proof}

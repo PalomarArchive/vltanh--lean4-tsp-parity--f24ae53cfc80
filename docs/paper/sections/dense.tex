@@ -1,10 +1,8 @@
-\section{Matching the blocks}\label{sec:matching}
-
-Put \(499\) copies of \(H_4\) and \(141\) of \(H_6\) in a group.
-This gives \(9307\) vertices, \(2842\) ports and \(17052\) sockets.
-Take a left and a right bank of \(k\) groups each. A bijection between
-the \(N=17052k\) sockets of the two banks gives matching edges with
-distinct endpoints. Parallel edges are allowed.
+\Needspace{12\baselineskip}
+\subsection*{Finding a matching}\label{sec:matching}
+Match the \(N=17052k\) sockets of \(k\) groups per bank by a
+bijection. As \(x\) tends to zero the decay weakens. Can we still
+exclude violations with very few ones?
 
 \begin{theorem}\label{thm:matching}
 For every nonnegative integer \(B\) and all sufficiently large \(k\),
@@ -15,68 +13,18 @@ pairwise disjoint nonempty sets of matching edges, each meeting every
 group either zero or at least twice, then \(B|\mathcal P|\le k\).
 \end{theorem}
 
-\begin{proof}
-Use a uniform random bijection. Compatible boundary strings have the
-same number \(j\) of one-sockets in each bank. Complementing every bit
-preserves evenness, the minority and the mixed count, so a violation
-would give one with \(2j\le N\). Call a pair of strings bad if it has an
-even completion with \(M<d\) and \(M<2842k\). This includes every
-violation. Let \(A_j\) count bad pairs with \(j\) ones on each side.
+\sketch{thm:matching}
+For \(0<j\le N/2\) ones per bank, take \(x^2=j/(N-j)\). This makes
+the \(j\)th term largest in the binomial expansion of \((1+x^2)^N\).
+After twice that index the tail decreases geometrically. Combined
+with Theorem~\ref{thm:dense} and the extra factor \(z\le x^2\)
+from a strict violation, this gives a summable bound of order
+\(j^2 e^{-cj}/N\) for an absolute \(c>0\). Counting short edge sets
+in the same random matching gives the packing condition.
 
-For \(0<x\le1\) choose \(z,v\) by Theorem~\ref{thm:dense}. A bad pair
-has a completion with
-\[
- z^M v^d=(zv)^M v^{d-M}\ge (zv)^{2842k-1}v=(zv)^{2842k}/z .
-\]
-The product of the block maxima on one bank sums over its strings
-to at most \((W_4^{499}W_6^{141})^k\), by distributing the independent
-block sums. Thus
-\[
- A_j x^{2j}\le
- \frac{z(W_4^{499}W_6^{141})^{2k}}{(zv)^{2842k}}
- \le x^2(1-x^2/100000)^{2k}(1+x^2)^N .
-\]
-Sending \(x\) to zero shows \(A_0=0\).
-
-Each pair survives with probability at most \(1/\binom Nj\). Indeed,
-for each right support of size \(j\), fix a permutation taking the given
-right support to it. Postcomposing the compatible bijections gives
-disjoint copies indexed by the image of the left support.
-For \(0<2j\le N\) put \(x^2=j/(N-j)\) and
-\(f_i=\binom Ni x^{2i}\). The recurrence
-\((i+1)f_{i+1}=x^2(N-i)f_i\) gives a maximum at \(j\) and
-\(2f_{i+1}\le f_i\) for \(i\ge2j\). Hence
-\(\sum_{a=0}^i f_a+f_i\) is nonincreasing from \(2j\) onwards and
-\((1+x^2)^N\le(2j+2)f_j\). Using \(j/N\le x^2\le2j/N\) gives
-\[
- \frac{A_j}{\binom Nj}
- \le (2j+2)x^2(1-x^2/100000)^{2k}
- \le \frac{8j^2}{N}\exp(-j/852600000).
-\]
-Thus the expected number of surviving bad pairs with \(2j\le N\)
-tends to zero by summability.
-
-Put \(L=34104B\) and take \(k\ge L\). Let \(Z\) count all matching
-edge sets of size at most \(L\) with no group of degree one, including
-the empty set. Fix a size \(j\le L\).
-In each bank at most \(\lfloor j/2\rfloor\) groups are active. Record
-their indices and socket strings, padding with zero groups to this
-length. The banks together admit at most \((k2^{17052})^j\) records.
-Since \(j!\binom Nj\ge k^j\), the expectation of \(Z\) is at most
-\(\sum_{j=0}^L 2^{17052j}j!\).
-
-For large \(k\) the number of surviving bad pairs with \(2j\le N\)
-plus \(2BZ/k\) has mean below one. Choose a matching below this threshold.
-It avoids every such pair, and the members of \(\mathcal P\) of size
-at most \(L\) contribute at most \(k/2\) to \(B|\mathcal P|\).
-Larger members contribute at most \(k/2\) by disjointness and
-\(N=17052k\).
-\end{proof}
-
-The graph has \(18614k\) vertices and \(5684k\) ports. Each component
-contains an entire block and hence ports. Coloring one component with
-ones and all others with zeros would violate the minority inequality if the graph
-were disconnected. Identifying the vertices of each group sends a cycle
-to a nonempty closed trail of matching edges, since the blocks are trees.
-Each group then has even degree on these edges. Edge-disjoint cycles
-give disjoint edge sets, so the same packing bound applies.
+\consequence{Connectivity and cycles}
+Every component contains a block and hence ports. Coloring components
+differently would give a nonconstant port labeling without a mixed
+vertex, so the graph is connected. Contracting each group sends a
+cycle to a nonempty closed trail of matching edges, since the blocks
+are trees. Thus the packing bound controls edge-disjoint cycles.

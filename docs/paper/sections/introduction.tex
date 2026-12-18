@@ -1,42 +1,84 @@
 \section{Introduction}
-In the metric traveling salesman problem (TSP) we seek a cyclic ordering
-of the cities minimizing the sum of consecutive distances, including the
-return. In the path version the first and last cities are prescribed and
-the return is omitted.
+In the metric traveling salesman problem (TSP) a tour visits every city
+once and returns to its start. Its cost is the sum of the distances
+traveled. A path visits every city once between prescribed endpoints.
+For either problem, approximation within any fixed factor
+\(1\le\rho<81/80\) is NP-hard, even for integer distances.
 
-\subsection*{The basic result}
-For every fixed \(1\le\rho<81/80\), approximating either problem
-within \(\rho\) is NP-hard, even for integer distances.
-In a signed XOR system with \(m\) rows,
-one checker per vertex of a variable graph tests the literal occurrences.
-With \(J\) checkers, the baseline cost is \(3J+4m\). Each failed row
-costs at least one extra unit after decoding. Stars give \(J=12m\), so
-the cost per row goes from \(40\) to \(40+1/2\), up to arbitrarily
-small losses. Theorems~\ref{thm:metric} and~\ref{thm:path} make these
-losses explicit. The rest of the paper asks how far one can lower \(J/m\).
-
-\subsection*{Why parity helps}
-A port is a half-edge representing an occurrence. Give every edge
-and port a bit, shared by both ends of an edge. Each vertex has four
-incidences. Call it mixed if both bits occur and call a labeling even if
-each vertex sees an even number of ones. With \(2K\) ports, \(d\) of
-them ones, the required inequality is
+Where does \(81/80\) come from? Suppose a system of parity equations
+costs \(40\) per row to encode, and a tour pays one extra unit for
+each failed row. If almost satisfiable systems are hard to distinguish
+from those in which every assignment misses nearly half the rows,
+the limiting cost ratio is
 \[
-             \#\{\text{mixed vertices}\}\ \ge\ \min(d,2K-d).
+                     \frac{40+1/2}{40}=\frac{81}{80}.
 \]
-The right side counts the changes needed to give the variable a consistent
-value. The star construction works for all labelings. In the metric
-reduction even degrees force even labelings, so a graph that passes
-only the even test suffices. This is where the saving comes from.
+What if the tour uses different values of the same variable in different rows?
+
+\subsection*{Prior work}
+Karlin, Klein and Oveis Gharan \cite{kko} gave a randomized metric TSP
+algorithm with approximation ratio strictly below \(3/2\).
+On the hardness side, Papadimitriou and Yannakakis \cite{py} proved
+MAX SNP-hardness even when the only distances are one and two.
+An explicit hardness factor depends on how cheaply the reduction
+can enforce consistency. A large baseline dilutes the penalty for
+each failure.
+
+In the amplifier approach, each occurrence of a variable has its own
+copy. The weight of the cut between copies with opposite values
+pays for changing the minority. Karpinski, Lampis and
+Schmied \cite{kls} used bi-wheel amplifiers to obtain \(123/122\)
+for symmetric metric TSP. Chleb\'ik and Chleb\'ikov\'a \cite{cc}
+assigned weights to the intervening constraints, obtaining \(117/116\).
+Nagda, Raghavan and Thakurta \cite[Section 4]{nrt} kept the reduction
+to a sparse system and redesigned the gadget for an equation, reporting
+\(111/110\).
+
+Lavergne \cite{lav} reduced the average cost of an amplifier by varying
+the spacing of its contacts periodically. The resulting certificates
+give \(105/104\) for metric tours and prescribed paths and \(241/240\)
+for graphic TSP. The metric path argument duplicates a city, a device
+we use in Theorem~\ref{thm:path}. To compare the metric ratios,
+write \(105/104=(52+1/2)/52\). With the penalty normalized to one,
+our first target is to bring the baseline down to \(40\).
+
+For restricted metrics, Karpinski and Schmied \cite{ks} obtained
+\(685/684\) for subcubic graphic TSP and \(673/672\) for
+\((1,2)\)-TSP with subcubic unit edges. Liu, Spalding-Jamieson and
+Zheng \cite{lsz} proved \(2639/2634\) for unrestricted \((1,2)\)-TSP
+and transferred the bound to the strengthened triangle inequality.
+Theorem~\ref{thm:hardness} treats these restrictions by varying the
+cost of a checker and the way a failed row is detected.
+
+\subsection*{The minority inequality}
+Our reduction assigns bits to edges. The tour pays
+for disagreements at vertices, which allows us to use the parity of
+its degrees when testing for consistency.
+
+Represent a variable by a graph with a half-edge, called a \emph{port},
+for each occurrence. Each vertex has four incidences. Give each edge
+and port a bit, shared by both ends of an edge. Call a vertex
+\emph{mixed} if it sees both bits. If \(d\) of the \(2K\) ports carry
+a one, the desired inequality is
+\[
+          \#\{\text{mixed vertices}\}\ \ge\ \min(d,2K-d).
+\]
+Rounding to a majority value changes exactly the number of occurrences
+on the right. Each change can spoil at most one row. Thus a unit charge
+per mixed vertex pays for making the variable consistent.
+
+The stars of Section~\ref{sec:network} enforce the inequality for every
+labeling. They account for \(36\) of the \(40\) units per row.
+Section~\ref{sec:density} reduces this cost by testing only \emph{even}
+labelings, in which every vertex sees an even number of ones. Counting
+each pattern visible to a matching just once lets us use denser trees
+and reach \(96552/95131\).
 
 \subsection*{Source promise}
-For each \(0<\epsilon<1/4\) there is a fixed \(D>0\) for which it is
-NP-hard to distinguish regular ternary XOR instances with at most
-\(\epsilon m\) failures under some assignment from instances with at
-least \((1/2-\epsilon)m\) failures under every assignment. Each variable
-occurs exactly \(D\) times \cite[Theorem 1]{occ}, using H{\aa}stad's
-gap theorem \cite{has}. We use the amplification and forced-edge approach
-to TSP \cite{cc,kls}. Nagda, Raghavan and Thakurta
-\cite{nrt} report a metric threshold of \(111/110\), and Lavergne's
-certificates \cite{lav} give \(105/104\). The parity construction charges disagreement
-through vertex counts with one rail per occurrence.
+A regular ternary XOR instance has \(m\) equations over bits, with
+three slots per equation and \(D\) occurrences per variable. For every
+\(0<\epsilon<1/4\) there is a fixed \(D>0\) for which it is NP-hard to
+distinguish at most \(\epsilon m\) failures under some assignment from
+at least \((1/2-\epsilon)m\) failures under every assignment
+\cite[Theorem 1]{occ}, building on H{\aa}stad's gap theorem \cite{has}.
+Regularity lets us use the same variable graph throughout an instance.

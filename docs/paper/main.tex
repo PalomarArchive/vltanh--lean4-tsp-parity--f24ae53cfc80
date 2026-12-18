@@ -1,7 +1,7 @@
 \documentclass[reqno]{amsart}
 
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amssymb,mathtools,graphicx,microtype}
+\usepackage{lmodern,amssymb,mathtools,graphicx,microtype,needspace}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
 \hypersetup{pdftitle={A parity framework for approximation hardness in TSP},
@@ -12,6 +12,11 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \numberwithin{equation}{section}
 \allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\sketch}[1]{\par\smallskip\noindent
+  \textit{Proof sketch} (\hyperref[proof:#1]{details on p.~\pageref*{proof:#1}}).\enspace\ignorespaces}
+\newcommand{\consequence}[1]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
 
 \title[Parity and approximation hardness in TSP]{A parity framework for\\ approximation hardness in TSP}
 \author{The-Anh Vu-Le}
@@ -38,13 +43,22 @@ paths, and the mixed construction through its labeling gap.
 \input{sections/network}
 \input{sections/compressed}
 \input{sections/dense}
-\input{sections/ceiling}
 \input{sections/bill}
+\input{sections/ceiling}
+\input{sections/comparisons}
 \input{sections/transfer}
 \input{sections/applications}
 \input{sections/verification}
 
+\clearpage
 \appendix
+\input{appendices/stars}
+\input{appendices/network}
+\input{appendices/profiles}
+\input{appendices/matching}
+\input{appendices/ceiling}
 \input{appendices/certificate}
+\input{appendices/transfer}
+\input{appendices/applications}
 \input{references}
 \end{document}

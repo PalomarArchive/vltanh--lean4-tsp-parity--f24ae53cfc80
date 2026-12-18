@@ -4,12 +4,23 @@
 
 Theorem 1 of [Chlebík and Chlebíková](https://eccc.weizmann.ac.il/report/2002/073/) supplies the hardness promise. For arbitrarily small fixed $\epsilon>0$, distinguishing at most $\epsilon m$ failures from at least $(1/2-\epsilon)m$ failures remains NP-hard with a fixed occurrence count per variable. [Lean's source definition](../TSP/Parity/Spec.lean) records the occurrence bijection. The reduction takes the promise as input.
 
-## Traveling salesman reductions
+## Metric TSP
 
-[Chlebík and Chlebíková](https://doi.org/10.1007/s10878-020-00659-0) use weighted amplifiers to charge inconsistent occurrences. [Karpinski, Lampis and Schmied](https://arxiv.org/abs/1303.6437) give bounded-degree constructions. In the [parity construction](paper/main.pdf), the minority inequality charges inconsistent occurrences to vertices that see both labels.
+[Karlin, Klein and Oveis Gharan](https://arxiv.org/abs/2007.01409) give a randomized approximation algorithm with ratio strictly below $3/2$. In hardness reductions, the cost of keeping different occurrences of a variable consistent affects how much each failed equation changes the approximation ratio.
 
-[Nagda, Raghavan and Thakurta](https://arxiv.org/abs/2509.18057v7) give a metric threshold of $111/110$. [Liu, Spalding-Jamieson and Zheng](https://arxiv.org/abs/2611.09421) study the strengthened triangle inequality. The [transfer argument](paper/sections/transfer.tex) treats that variant by rescaling a two-distance metric.
+| Source | Metric threshold | Construction |
+| --- | --- | --- |
+| [Karpinski, Lampis and Schmied](https://arxiv.org/abs/1303.6437) | $123/122$ | A bi-wheel amplifier enforces consistency using bounded-degree constraints. |
+| [Chlebík and Chlebíková](https://doi.org/10.1007/s10878-020-00659-0) | $117/116$ | Weights allow different costs for the constraints in the amplifier. |
+| [Nagda, Raghavan and Thakurta, Section 4](https://arxiv.org/pdf/2509.18057v7#page=12) | $111/110$ | An equation gadget reduces the cost of representing a row of the sparse system. |
+| [Lavergne](https://github.com/latentspacetime/tsp-inapproximability/blob/main/paper/proof_body.tex) | $105/104$ | Varying the spacing of contacts periodically lowers the average cost of the amplifier. |
+
+The [parity construction](paper/sections/introduction.tex) assigns bits to edges. A mixed vertex pays for changing one minority occurrence. The [star bound](paper/sections/network.tex) uses this charge for every labeling. The [mixed construction](paper/sections/compressed.tex) counts only the even labelings that can arise from a tour.
+
+## Restricted metrics
+
+[Papadimitriou and Yannakakis](https://doi.org/10.1287/moor.18.1.1) proved MAX SNP-hardness for distances one and two. [Karpinski and Schmied](https://doi.org/10.1051/ro/2014062) give thresholds of $673/672$ for subcubic unit edges and $685/684$ for subcubic graphic TSP. [Liu, Spalding-Jamieson and Zheng](https://arxiv.org/abs/2611.09421) prove $2639/2634$ for unrestricted $(1,2)$-TSP and transfer the result to the strengthened triangle inequality. The [cost transfer](paper/appendices/transfer.tex) uses the same affine rescaling.
 
 ## Formal precedents
 
-[Lavergne's TSP inapproximability repository](https://github.com/latentspacetime/tsp-inapproximability) contains proofs and certificates for metric and graphic TSP using stratified amplifiers. The [Lean library](../TSP.lean) here constructs its own pairings and derives the costs from regular XOR.
+[Lavergne's certificate repository](https://github.com/latentspacetime/tsp-inapproximability) includes Lean proofs and independent verifiers for metric and graphic TSP. The [Lean library](../TSP.lean) here constructs its own pairings and derives the costs from regular XOR. The [proof map](results.md) identifies the realization and complexity arguments that remain on paper.

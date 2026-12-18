@@ -17,7 +17,7 @@ The [manuscript](paper/main.pdf) uses the same minority inequality in different 
 | Mixed labeling gap | [Dense.Bill.reduction](../TSP/Parity/Bill.lean) | Use the mixed matching. Constant assignments preserve the balanced XOR cost, and majority rounding loses at most the mixed count. |
 | Conditional transfer | [TSP.Mixed.transfer](../TSP/Mixed.lean) | Bound the trace on yes instances. Charge failed rows and minority changes to a ledger or to jump deficits on no instances. |
 | Individual blocks | [TSP.Rates.uniformDecay](../Palomar/Solution.lean) | Reconstruct the tree and star recurrences, clear the interval substitution and check coefficient margins in the kernel. |
-| Hardness applications | [Mathematical proof](paper/sections/applications.tex) | The pairing, network and transfer arguments require the realization and complexity steps below. |
+| Hardness applications | [Mathematical proof](paper/appendices/applications.tex) | The pairing, network and transfer arguments require the realization and complexity steps below. |
 
 ## Reading the statements
 

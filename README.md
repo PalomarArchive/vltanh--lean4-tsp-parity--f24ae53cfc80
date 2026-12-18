@@ -35,7 +35,7 @@ The Challenge states the bounds independently of the proof library. The Solution
 | `TSP.Rates.uniformDecay`, `TSP.Rates.mixture`, `TSP.Rates.weightedMixture` | Integer polynomial inequalities certify individual blocks and additional mixtures. |
 | `TSP.Mixed.decision`, `TSP.Mixed.ratios` | Given a realization, a cost test transfers the promise to metric, graphic and two-distance instances at the corresponding ratios. |
 
-For the mixed construction, the Lean proof stops before joining components into tours. The [application proof](docs/paper/sections/applications.tex) supplies the realization. The NP-hardness interpretation uses the external XOR theorem and polynomial-time arguments on paper.
+For the mixed construction, the Lean proof stops before joining components into tours. The [application proof](docs/paper/appendices/applications.tex) supplies the realization. The NP-hardness interpretation uses the external XOR theorem and polynomial-time arguments on paper.
 
 ## Proof outline
 

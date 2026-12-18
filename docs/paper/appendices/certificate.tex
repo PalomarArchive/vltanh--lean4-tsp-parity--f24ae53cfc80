@@ -1,4 +1,4 @@
-\section{Integer certificates for individual blocks}\label{app:cert}
+\section{Integer certificates for blocks and mixtures}\label{app:cert}
 
 Figure~\ref{fig:block} gives the tree for \(J/m=10\).
 Its spine is \(A_1,C_1,A_2,C_2,A_3\). The tree has ten vertices,
@@ -21,25 +21,21 @@ With \(X=(1,x),\,P=(1,v)\), eliminate the leaves first. This gives
 \]
 Take \((v,z)=(10/x^2,x^2/10)\) up to \(1/2\), then \((x^{-4},1/17)\).
 
-\begin{lemma}\label{lem:uniform}
-In the table, \(W_*\) denotes the star sum. For integers \(U\ge0,V>0\)
-set \(X=c(U+V),\,Y=aU+bV\) and homogenize \(P,H\) to degrees \(n,2n\)
-at \(x=Y/X\). Then
-\[
- 32X^2\widehat P^2+Y^2\widehat H < 32X^2\widehat H,\qquad
- (32X^2\widehat P^2)^j\le ((32X^2-Y^2)\widehat H)^j\quad(j\ge0).
-\]
-\[
-\begin{array}{crll}
+Let \(W_*\) denote the weighted sum \(W\) for the star in Appendix~\ref{app:star}.
+The rows for Lemma~\ref{lem:uniform} use the following polynomials.
+\begin{table}[htbp]
+\caption{Homogeneous comparisons for the single tree and the star.}\label{tab:individual}
+\centering
+\(\begin{array}{crll}
 (c,a,b)&n&P&H\\ \hline
 (2,0,1)&28&10^{10}W&10^{20}(1+x^2)^{19}\\
 (2,1,2)&29&17^{10}x^{11}W&17^{17}x^{10}(1+x^2)^{19}\\
 (5,0,3)&14&16W_*&256(1+x^2)^9\\
 (5,3,5)&9&32^3 x^3 W_*&32^5(1+x^2)^9
-\end{array}
-\]
-\end{lemma}
-\begin{proof}
+\end{array}\)
+\end{table}
+
+\begin{proof}[Proof of Lemma~\ref{lem:uniform}]\leavevmode\phantomsection\label{proof:lem:uniform}
 For the tree, clear the vertex weights with the pairs \((10,x^2)\)
 or \((17,1)\), and the ports with \((x^2,10)\) or \((x^4,1)\).
 The recurrence gives \(x^6 P\) or \(xP\), respectively. For the star
@@ -59,3 +55,27 @@ Theorem~\ref{thm:matching} applies with a tree per group, replacing
 \(17052\) by \(19\), \(2842\) by \(3\), and the factor \(x^2\) by
 \(O(x^2)\). The single-tree matching argument here uses the real extension of
 Lemma~\ref{lem:uniform}. Its Lean statement concerns integer inputs.
+
+\subsection*{Smaller mixtures}
+Use the polynomials \(P_h,Q_h\) in Appendix~\ref{app:profiles}.
+For \((p,q)=(46,13)\) take every row of the substitution table there.
+For \((p,q)=(7,2)\) keep the lower rows and replace the upper rows
+by \(3/5<x\le1\) with \(D=5(U+V),\,Y=3U+5V\) and
+\((N,C,i,A,k,s,f)=(1,15,4,1,4,4h,0)\).
+
+\begin{proof}[Proof of Lemma~\ref{lem:mixtures}]\leavevmode\phantomsection\label{proof:lem:mixtures}
+The lower rows give \(P_h\prec Q_h\). For the single upper row
+\(10000P_4\prec10535Q_4\) and \(10000P_4P_6\prec8775Q_4Q_6\).
+Take powers five and two and use \(10535^5\,8775^2<10000^7\).
+
+For \((46,13)\) the upper comparison is
+\(K(46bP_4Q_6+13aP_6Q_4)\prec59abQ_4Q_6\) with
+\(a=105335,\ b=83200\) and \(K=100000\).
+Use the integral rule \(iX+jY\le(i+j)T\Rightarrow X^iY^j\le T^{i+j}\).
+It starts at \((0,1)\) and permits swaps and \((i,j)\mapsto(i+j,j)\)
+for \(j>0\), reaching \((46,13)\) by Euclid's algorithm.
+Indeed if \(X,Y\le T\) the conclusion is immediate. Otherwise they straddle
+\(T\), so \(XY\le T(X+Y-T)\) and the preceding rule applies to
+\(X,X+Y-T\). Take \(X=KbP_4Q_6,\ Y=KaP_6Q_4,\ T=abQ_4Q_6\).
+Cancel the positive common factors and use \(a^{46}b^{13}<K^{59}\).
+\end{proof}

@@ -1,18 +1,17 @@
-\section{The mixed block bill}\label{sec:bill}
+\subsection*{The gap before joining components}\label{sec:bill}
+First charge only for local choices. Balance as in
+Section~\ref{sec:network} with \(t=1421s\), \(M=4tm\) and \(k=sD\)
+groups per bank per variable. Map each variable's signed slots
+bijectively to its \(5684k\) ports. Choose a bit per matching edge
+and an even mask on the edges from arms to hubs in each block.
+Parity fixes the other bits. Select a slot if its port bit equals its sign.
 
-Use the XOR notation and balancing of Section~\ref{sec:network}, with
-\(t=1421s\), \(M=4tm\) and \(k=sD\) groups per bank per variable.
-Each variable has \(2tD=2842k\) slots of each sign. Fix a bijection
-from these signed slot indices to the \(5684k\) ports. A feasible labeling
-assigns a bit to each matching edge and an even hub mask to each block.
-The port bit of an arm is the parity of its hub bit and its two leaf
-parities. Select a slot if its port bit equals its sign. For \(J=18614kn\)
-vertices, \(X\) mixed vertices and \(Y\) rows with even selected count,
-minimize the bill in half-units
+With \(J=18614kn\) vertices, \(X\) mixed vertices and \(Y\) rows
+having an even number of selected slots, the cost in half-units is
 \[
- C=6J+8M+2(X+Y).
+                         C=6J+8M+2(X+Y).
 \]
-This optimization omits the cost of joining components.
+Can inconsistent occurrences beat the best Boolean assignment?
 
 \begin{lemma}\label{lem:bill}
 For integers \(0<q\le p\) with \(95131p<96552q\), there exists \(r>0\)
@@ -27,15 +26,14 @@ matching and port bijection work for every input. They give the bounds
 For \(m>0\) the test \(1421qrC\le p(95131r+2842)M\) distinguishes the
 promises given a \(p/q\)-approximate labeling.
 \end{lemma}
-\begin{proof}
-Put \(r=2842(p+q)+1\). Theorem~\ref{thm:matching} with \(B=r\)
-gives the matching. Choose any port bijection. Constant bits throughout
-each variable give \(X=0\) and \(Y=4t e(a)\) for assignment \(a\).
-Conversely, rounding to each variable's majority port bit, with ties
-false, changes at most \(X\) slots by the minority inequality. Each
-change can spoil at most one row, so the rounded assignment satisfies
-\(4t e(a)\le X+Y\). Since \(5684kn=3M\), we have
-\(1421(6J+8M)=95131M\), giving both bounds. Finally,
-\(95131p+1\le96552q\) implies
-\(p(95131r+2842)+2842q<96552qr\), proving the test.
-\end{proof}
+
+\sketch{lem:bill}
+A constant bit per variable gives \(X=0\) and \(Y=4t e(a)\).
+Conversely, Theorem~\ref{thm:matching} lets us round to a majority
+by changing at most \(X\) slots. The resulting assignment has
+\(4t e(a)\le X+Y\).
+
+\consequence{Origin of the ratio}
+Each failure costs two half-units. At half a failure per row the
+average cost rises from \(95131/1421\) to \(96552/1421\) half-units.
+We still have to pay for joining components.
