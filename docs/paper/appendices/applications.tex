@@ -212,11 +212,12 @@ one and all other distinct pairs to two. With row size \(r=4,6\)
 there are \(v=(96+r+1/2)m\) cities. Use \(C=4\,\mathrm{cost}\).
 Choose rails and checker paths as above. Use the satisfied row paths
 or matchings and both links of their stems. Omit failed rows' internal
-edges and stem links. The maximum degree is two. At most
-\((r+1/2)u\le7u\) components touch failed rows or their stem middles.
-The rest are cycles counted by the same \(S\). Break each cycle and
-join all paths, including singletons, into a tour. Each component
-costs at most one above the baseline \(v\).
+edges and stem links. At most \((r+1)u\le7u\) components touch failed
+rows or their stem middles. The rest give pieces as before.
+Each component has maximum degree two, so a longest simple path
+covers it. Join the paths, including singletons, by steps of length
+at most two. Starting and ending at a fixed city costs at most
+\(v+7u+S+2\) after shortcutting.
 
 Deleting the \(j\) length-two steps of an arbitrary tour leaves degree
 deficit \(2j\). Each checker without a deficit gives a path cover as
@@ -225,8 +226,8 @@ uses a deficit. A row with even \(h\) either has a deficit or omits its
 stem link by parity. Each omitted link consumes a separate deficit
 at its middle. This is the jump certificate, using the unrestricted
 minority bound of Lemma~\ref{lem:star}. Closing a path costs at most
-two. To prescribe endpoints, remove them from a tour by shortcutting,
-break the remaining order and reattach them for at most four.
+two. For a path from \(x\) to \(y\), append \(y\) to the tour
+rooted at \(x\) and shortcut repetitions at extra cost at most two.
 
 \subsection*{Parameters}
 Fix a rational factor strictly below the chosen limit. For the
@@ -234,14 +235,11 @@ strengthened inequality first choose a rational \(\beta'\le\beta\)
 close enough to retain the strict gap, then use the transformed
 \(p',q'\) from Appendix~\ref{app:transfer}. Use precision
 \(k\) from Proposition~\ref{prop:transfer}. Take \(\epsilon\le1/(42k)\).
-Choose \(B,g\) large, then \(K\) large.
-Since \(n/m=3/(2K)\),
+Take \(B=g=24k\) and \(K\ge3BB_g\). Since \(2Kn=3m\),
 \[
- 4S/m\le 6/B+12B_g/K+8/g.
+ B(S+4)\le nK+B(2nB_g+4)+2m\le 2nK+2m=5m.
 \]
-The component, bridge and endpoint allowances satisfy \(k(4S+b)\le m\)
-and the projection loss is at most \(m/k\). All choices are fixed
-before the input. Pairings can be found by finite search, and slot
-routing and metric closure take polynomial time. The cost test proves
-the stated hardness.
+Thus \(k(4S+16)\le m\). For graphic metrics, enlarge \(K\) to absorb
+\(4n+6\) in the same budget. Pairings are fixed before the input.
+Routing and metric closure take polynomial time.
 \end{proof}

@@ -44,12 +44,15 @@ theorem copies (A : XOR m n d) (t : ℕ) :
     ((wire A (2*t) (i,j)).1,(wire A (2*t) (i,j)).2.1)
   simp [wire,twin]
 
+def Aligned (F F' : Formula m n k) :=
+  ∀ x, ((F x).1,(F x).2.1) = ((F' x).1,(F' x).2.1)
+
 theorem routed (A : XOR m n d) (t g : ℕ) (T : Pairs (2*((2*t)*d))) :
     ∃ F : Formula (4*(2*t)*m) n (2*((2*t)*d)),
-      Packed (duplicates m t) T F g ∧ RowsEqual (duplicates m t) F ∧
+      Aligned F (balanceXOR A (2*t)) ∧ Packed (duplicates m t) T F g ∧ RowsEqual (duplicates m t) F ∧
       ∀ a, violations F a = 4*(2*t)*errors A a := by
   obtain ⟨F,sparse,h⟩ := route (duplicates m t) T (balanceXOR A (2*t)) g
-  refine ⟨F,sparse,?_,?_⟩
+  refine ⟨F,h,sparse,?_,?_⟩
   · intro i j
     rw [h,h]
     exact copies A t i j

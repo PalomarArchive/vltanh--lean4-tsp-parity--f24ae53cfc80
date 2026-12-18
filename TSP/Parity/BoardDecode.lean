@@ -42,11 +42,15 @@ theorem even_read (h : Tally G) (a : legal T F r c) (x : Fin n) :
 
 def maj (a : E ⊕ P → Bool) := decide (Fintype.card P < 2 * ∑ p, (a (.inr p)).toNat)
 
+def minority (a : E ⊕ P → Bool) :=
+  let d := ∑ p, (a (.inr p)).toNat
+  min d (Fintype.card P - d)
+
 omit [Fintype E] in
-theorem maj_cost (g : Good G) {a : E ⊕ P → Bool} (ha : Even G a) :
-    (∑ p, Star.changeBit (maj a) (a (.inr p))) ≤ mixed G a := by
-  have u := g a ha
-  dsimp only at u
+theorem maj_cost (a : E ⊕ P → Bool) :
+    (∑ p, Star.changeBit (maj a) (a (.inr p))) ≤ minority a := by
+  unfold minority
+  dsimp only
   have z (b : Bool) : Star.changeBit false b = b.toNat := by cases b <;> rfl
   have o (b : Bool) : Star.changeBit true b + b.toNat = 1 := by cases b <;> rfl
   unfold maj
@@ -58,9 +62,10 @@ theorem maj_cost (g : Good G) {a : E ⊕ P → Bool} (ha : Even G a) :
   simp only [decide_eq_false hm,z]
   omega
 
-theorem decode (h : Tally G) (g : Good G) (a : legal T F r c) :
-    Star.violations F (fun x => maj (read T r x)) ≤
-      Star.score (hit T F r) + ∑ x, mixed G (read T r x) := by
+omit [Fintype V] [Fintype E] in
+theorem round_cost (T : Signed G k) (F : Star.Formula m n k) (r : Rails n E P → ℕ)
+    (loss : Fin n → ℕ) (pay : ∀ x, minority (read T r x) ≤ loss x) :
+    Star.violations F (fun x => maj (read T r x)) ≤ Star.score (hit T F r) + ∑ x, loss x := by
   apply (Star.score_change _ _).trans
   apply Nat.add_le_add_left
   let f (u : Fin n × Star.Port k) :=
@@ -77,7 +82,12 @@ theorem decode (h : Tally G) (g : Good G) (a : legal T F r c) :
   intro x _
   change (∑ p, Star.changeBit (maj (read T r x)) (read T r x (.inr (T.slots p)))) ≤ _
   rw [Equiv.sum_comp T.slots (fun p => Star.changeBit (maj (read T r x)) (read T r x (.inr p)))]
-  exact maj_cost g (even_read h a _)
+  exact (maj_cost _).trans (pay x)
+
+theorem decode (h : Tally G) (g : Good G) (a : legal T F r c) :
+    Star.violations F (fun x => maj (read T r x)) ≤
+      Star.score (hit T F r) + ∑ x, mixed G (read T r x) := by
+  exact round_cost T F r _ fun x => g _ (even_read h a x)
 
 theorem isolated (h : Tally G) (T : Signed G k) (r : Rails n E P → ℕ) (x : Fin n)
     (hd : Served G (bit r x) (extra r x)) :

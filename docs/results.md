@@ -22,7 +22,7 @@ The [manuscript](paper/main.pdf) uses the same minority inequality in different 
 | Signed network | [Board.upper](../TSP/Parity/BoardUpper.lean), [Board.lower](../TSP/Parity/BoardLower.lean) | Join disconnected pieces by doubling exit rails. Recover a Boolean assignment using the parity of the expanded walk and the cost of isolated vertices. |
 | Conditional transfer | [TSP.Mixed.transfer](../TSP/Mixed.lean) | Bound the trace on yes instances. Charge failed rows and minority changes to a ledger or to jump deficits on no instances. |
 | Individual blocks | [TSP.Rates.uniformDecay and realUniformDecay](../Palomar/Solution.lean), [real interval proof](../TSP/Parity/RealIntervals.lean) | Reconstruct the tree and star recurrences, clear the interval substitution and check coefficient margins in the kernel. |
-| Restricted metrics | [Mathematical proof](paper/appendices/applications.tex) | The pairing, network and transfer arguments require the realization and complexity steps below. |
+| Two distances | [Fixture.jump_four and Fixture.jump_three](../TSP/Parity/JumpGap.lean) | Place signed occurrences, assemble the graph, cover components by paths and round using degree deficits. [Fixture.scaled_test](../TSP/Parity/TwoScale.lean) handles the strengthened triangle inequality. |
 
 ## Reading the statements
 
@@ -63,6 +63,6 @@ For the [restricted metrics](paper/appendices/applications.tex), the [routing le
 
 ## Checks and comparison with the paper
 
-[Audit.lean](../scripts/Audit.lean) imports the library and the Solution with proof bodies visible. It checks every declaration for axioms beyond `propext`, `Classical.choice` and `Quot.sound`. It writes the proof dependencies of the named results to `.lake/route_deps.tsv`. [check_sync.py](../scripts/check_sync.py) reads the TeX inputs, pairs labeled statements with proofs and compares their citations with this table. The restricted metrics proposition has a paper proof. The audit compares dependencies. It cannot determine whether the individual proof steps express the same argument.
+[Audit.lean](../scripts/Audit.lean) imports the library and the Solution with proof bodies visible. It checks every declaration for axioms beyond `propext`, `Classical.choice` and `Quot.sound`. It writes the proof dependencies of the named results to `.lake/route_deps.tsv`. [check_sync.py](../scripts/check_sync.py) reads the TeX inputs, pairs labeled statements with proofs and compares their citations with this table. The audit excludes the restricted metrics proposition because the graphic construction has a paper proof. The audit compares dependencies. It cannot determine whether the individual proof steps express the same argument.
 
 [Local verification](verification.md) covers the integer calculations and proof replay in Lean and NanoDa.

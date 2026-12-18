@@ -7,7 +7,8 @@ project:
     tours and paths with prescribed endpoints. The cost tests apply
     below 81/80, 69/68 and 96552/95131 respectively, including 68/67 for the
     mixed trees. Weighted graphs of maximum degree three preserve these
-    tests. Graphic and two-distance bounds use a realization hypothesis.
+    tests. Two-distance instances give 403/402 at degree four and 411/410
+    at degree three.
     The minority inequality and sublinear vertex-disjoint cycle packing
     limit the asymptotic metric factor to 36/35.
   authors:
@@ -68,7 +69,7 @@ automation:
 
 fidelity:
   divergences: >-
-    The graphic and two-distance realizations are on paper. Lean starts
+    The graphic realizations are on paper. Lean starts
     from the regular XOR promise.
     The source hardness theorem and machine complexity are external.
 review:

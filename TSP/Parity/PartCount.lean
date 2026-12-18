@@ -81,10 +81,11 @@ theorem placement (h : Board.Tally G) (T : Board.Signed G (2*((2*t)*d)))
     (hb : 0 < B) (hg : 0 < g)
     (thin : ∀ b : Bool, Board.Sparse G (fun e => T.sign e == b) B (2*((2*t)*d)))
     (A : Star.XOR m n d) :
-    ∃ F : Star.Formula (4*(2*t)*m) n (2*((2*t)*d)), RowsEqual (duplicates m t) F ∧
+    ∃ F : Star.Formula (4*(2*t)*m) n (2*((2*t)*d)),
+      Aligned F (Star.balanceXOR A (2*t)) ∧ RowsEqual (duplicates m t) F ∧
       (∀ a, Star.violations F a = 4*(2*t)*Star.errors A a) ∧
       Limited (duplicates m t) T F (allowance n (2*((2*t)*d)) B (4*(2*t)*m) g) := by
   obtain ⟨r,res⟩ := pair_ports h T
-  obtain ⟨F,pack,rows,cost⟩ := routed A t (2*g) r
-  exact ⟨F,rows,cost,fun _ _ _ _ => part_count hb hg thin res pack _⟩
+  obtain ⟨F,same,pack,rows,cost⟩ := routed A t (2*g) r
+  exact ⟨F,same,rows,cost,fun _ _ _ _ => part_count hb hg thin res pack _⟩
 end Routing

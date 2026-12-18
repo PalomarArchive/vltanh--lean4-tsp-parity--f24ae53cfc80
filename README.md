@@ -49,7 +49,7 @@ The Challenge states the bounds independently of the proof library. The Solution
 | `TSP.Parity.frameworkBound` | For $P$ ports, $V$ vertices and disjoint collision packing bounded by $b$, the incidence conditions imply $3P \le 2V+48+20b$. |
 | `TSP.Mixed.decision`, `TSP.Mixed.ratios` | Given a realization, a cost test transfers the promise to metric, graphic and two-distance instances at the corresponding ratios. |
 
-Lean constructs the metric reductions for stars, three-port trees and mixed trees. The [restricted metrics proof](docs/paper/appendices/applications.tex) supplies the graphic and two-distance realizations. The NP-hardness interpretation uses the external XOR theorem and polynomial-time arguments on paper.
+Lean constructs the metric reductions for stars, three-port trees and mixed trees. The [two-distance reductions](TSP/Parity/JumpGap.lean) give $403/402$ at degree four and $411/410$ at degree three. The [graphic constructions](docs/paper/appendices/applications.tex) are proved on paper. The NP-hardness interpretation uses the external XOR theorem and polynomial-time arguments on paper.
 
 ## Proof outline
 
