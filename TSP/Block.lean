@@ -86,9 +86,8 @@ theorem highStarExpansion : star false = starHighP := by decide +kernel
 
 /-- Both RHS tables come from the coefficients of (1+X²)^n,
     with an integer factor and possibly a leading monomial. -/
-def binomial : Nat → Poly
-  | 0 => [1]
-  | n+1 => mul (binomial n) [1,0,1]
+def binomial (n : Nat) : Poly :=
+  Nat.rec (motive := fun _ => Poly) [1] (fun _ q => mul q [1,0,1]) n
 
 theorem rhsTrees :
     treeLowR = scale (10^20) (binomial 19) ++ List.replicate 18 0 ∧

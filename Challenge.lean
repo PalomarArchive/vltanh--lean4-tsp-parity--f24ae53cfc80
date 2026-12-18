@@ -27,10 +27,6 @@ def scale (a : Nat) : Poly → Poly
   | [] => []
   | b :: t => (a*b) :: scale a t
 
-def times (b : Nat) (q : Poly) : Poly → Poly
-  | [] => List.replicate q.length 0
-  | a :: t => plus (scale a ((b :: q) ++ List.replicate t.length 0)) (0 :: times b q t)
-
 def line (a b : Nat) (p : Poly) : Poly :=
   plus (scale a (p ++ [0])) (0 :: scale b p)
 
@@ -41,6 +37,10 @@ def lp (a b : Nat) : Nat → Poly
 def change (c d a b : Nat) : Poly → Poly
   | [] => []
   | i :: t => plus (scale i (lp c d t.length)) (line a b (change c d a b t))
+
+def times (b : Nat) (q : Poly) : Poly → Poly
+  | [] => List.replicate q.length 0
+  | a :: t => plus (scale a ((b :: q) ++ List.replicate t.length 0)) (0 :: times b q t)
 
 end TSP.Hom
 
@@ -113,9 +113,8 @@ def star (low : Bool) : Poly :=
 
 /-- Both RHS tables come from the coefficients of (1+X²)^n,
     with an integer factor and possibly a leading monomial. -/
-def binomial : Nat → Poly
-  | 0 => [1]
-  | n+1 => mul (binomial n) [1,0,1]
+def binomial (n : Nat) : Poly :=
+  Nat.rec (motive := fun _ => Poly) [1] (fun _ q => mul q [1,0,1]) n
 
 end TSP.Block
 
