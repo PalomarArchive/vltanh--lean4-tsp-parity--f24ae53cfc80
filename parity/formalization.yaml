@@ -1,0 +1,33 @@
+project:
+  name: Arbitrarily large parity graphs for all bit assignments
+  description: >-
+    For every positive integer B and all sufficiently large k, two banks of
+    k four-vertex stars admit a loopless matching of their free sockets.
+    The graph is connected. For every labeling, the minority count on the
+    2k ports is at most the number of mixed vertices. Every packing of
+    edge-disjoint nonempty closed trails after contracting the stars has
+    size at most k/B. No complexity assumption or approximation hardness
+    premise enters the theorem.
+  authors:
+    - The-Anh Vu-Le
+  responsible_maintainers:
+    - name: The-Anh Vu-Le
+      github: vltanh
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, cs.DS, cs.CC]
+sources:
+  - type: original-proof
+    relationship: other
+    title: Bipartite matching of four-vertex stars for arbitrary labelings
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        OpenAI Codex (GPT-6) developed the bipartite construction and its
+        counting proof, wrote the Lean declarations and proofs and used
+        compiler feedback. Finite enumerations use kernel reduction.
+review:
+  status: unchecked
+repository:
+  role: substantive-development

@@ -1,0 +1,105 @@
+name: Palomar parity graph preflight
+on:
+  push:
+    branches: [main, research/parity-graphs]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PALOMAR_EXECUTION_PROFILE: palomar-standard-v1
+      PALOMAR_EXECUTION_BUDGET_SECONDS: 19800
+    steps:
+      - name: Record start
+        run: echo "PALOMAR_JOB_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
+      - name: Checkout submission pipeline
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: PalomarRegistry/PalomarSubmission
+          ref: 371b10270cd842146ac1d535cfa756092da526ff
+          path: pipeline
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        id: python
+        with:
+          python-version: "3.11.18"
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b # v1.321.0
+        id: ruby
+        with:
+          ruby-version: "3.3.12"
+          bundler-cache: true
+          working-directory: pipeline
+
+      - name: Install verifier dependencies
+        id: dependencies
+        run: python -m pip install --disable-pip-version-check --require-hashes --no-deps -r pipeline/requirements.txt
+
+      # Pass a repository-scoped read credential to the trusted fetch only.
+      # No dispatch to the registry, no visibility changes.
+      - name: Run Palomar preflight on the exact commit
+        id: prepare
+        env:
+          BUNDLE_GEMFILE: ${{ github.workspace }}/pipeline/Gemfile
+          READ_TOKEN: ${{ github.token }}
+        run: |
+          header="$(printf 'x-access-token:%s' "$READ_TOKEN" | base64 -w0)"
+          echo "::add-mask::$header"
+          unset READ_TOKEN
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.https://github.com/$GITHUB_REPOSITORY.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $header"
+          python - <<'PY'
+          import json, os, pathlib
+          opts = {"project_path": "parity", "comparator_config_path": "parity/comparator.json",
+                  "authorization_relationship": "I have approval from a responsible author or maintainer"}
+          inputs = dict(repository=os.environ["GITHUB_REPOSITORY"], commit=os.environ["GITHUB_SHA"],
+                        request_id="preflight001", mode="preflight", options=json.dumps(opts),
+                        execution_profile=os.environ["PALOMAR_EXECUTION_PROFILE"],
+                        pipeline_commit="371b10270cd842146ac1d535cfa756092da526ff")
+          for mode in ("preflight",):
+              path = pathlib.Path(os.environ["RUNNER_TEMP"], mode + ".json")
+              path.write_text(json.dumps({"inputs": dict(inputs, mode=mode)}))
+          PY
+          for mode in preflight; do
+            target="$GITHUB_OUTPUT"
+            GITHUB_OUTPUT="$target" python pipeline/scripts/verify_submission.py prepare \
+              --event "$RUNNER_TEMP/$mode.json" --work-dir "$RUNNER_TEMP/palomar-$mode" \
+              --output "$RUNNER_TEMP/$mode-report.json" --licensee "$(command -v bundle)"
+            python -c 'import json,sys; d=json.load(open(sys.argv[1])); print(sys.argv[1],d.get("status"),d.get("warnings"))' "$RUNNER_TEMP/$mode-report.json"
+          done
+
+      - name: Summarize reports
+        if: always()
+        run: |
+          python - <<'PY'
+          import os, json, pathlib
+          for path in pathlib.Path(os.environ["RUNNER_TEMP"]).glob("*-report.json"):
+              d = json.loads(path.read_text())
+              print(path.name, list(d))
+              for k,v in d.items():
+                  if any(s in k for s in ("status","warning","error","diagnostic","kernel","finding","failure","result")):
+                      print(k,str(v)[:2000])
+          PY
+      - name: Save private reports
+        id: upload1
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: palomar-parity-checks
+          path: ${{ runner.temp }}/*-report.json
+          retention-days: 30
+
+      - name: Apply Palomar preflight gate
+        if: always()
+        env:
+          PALOMAR_STEPS: ${{ toJSON(steps) }}
+          PALOMAR_INPUTS: '{"mode":"preflight"}'
+        run: python pipeline/scripts/workflow_report.py gate --report "$RUNNER_TEMP/preflight-report.json"
