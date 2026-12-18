@@ -30,3 +30,5 @@ import TSP
 #print axioms TSP.Cert.treeHighMargin
 #print axioms TSP.Cert.starLowMargin
 #print axioms TSP.Cert.starHighMargin
+#print axioms TSP.Balance.exact_gap
+#print axioms TSP.Rescale.beta

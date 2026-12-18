@@ -11,3 +11,5 @@ import TSP.Amplifier
 import TSP.Completeness
 import TSP.Tail
 import TSP.Quantitative
+import TSP.Balance
+import TSP.Rescale
