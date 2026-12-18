@@ -1,6 +1,6 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["Star.arbitrarilyLarge"],
+  "theorem_names": ["Star.arbitrarilyLarge", "Star.unboundedGap", "Star.xorGap", "Star.compareCost"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

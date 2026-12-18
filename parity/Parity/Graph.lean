@@ -83,7 +83,7 @@ theorem connected {π : Pairing k} (good : Good π) : Connected π := by
     simp [mixed] at hp'
     have hall := (sum_eq_zero_iff_of_nonneg (s := univ)
       (f := fun j => mixed (s.spoke i j) (s.stub i j)) (by intros; omega)).mp
-      (by omega) 
+      (by omega)
     refine ⟨hp i, fun j => (hp' j).trans (hp i), fun j l => ?_⟩
     have hh := hall j (mem_univ _)
     simp [mixed] at hh

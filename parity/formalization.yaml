@@ -1,13 +1,19 @@
 project:
-  name: Arbitrarily large parity graphs for all bit assignments
+  name: Parity graphs and a gap reduction to subdivided weighted networks
   description: >-
     For every positive integer B and all sufficiently large k, two banks of
     k four-vertex stars admit a loopless matching of their free sockets.
     The graph is connected. For every labeling, the minority count on the
     2k ports is at most the number of mixed vertices. Every packing of
     edge-disjoint nonempty closed trails after contracting the stars has
-    size at most k/B. No complexity assumption or approximation hardness
-    premise enters the theorem.
+    size at most k/B. The second theorem constructs signed templates for
+    all sufficiently large even k and transfers balanced three-variable XOR
+    gaps to connected even edge multiplicities on subdivided networks at
+    every rational ratio below 81/80. The third handles arbitrary regular XOR inputs.
+    The fourth proves decision separation.
+    The statements cover the network formulation. The source NP-hardness,
+    polynomial running time and conversion to Hamiltonian metric tours are
+    outside the formal claims.
   authors:
     - The-Anh Vu-Le
   responsible_maintainers:
@@ -19,7 +25,7 @@ classification:
 sources:
   - type: original-proof
     relationship: other
-    title: Bipartite matching of four-vertex stars for arbitrary labelings
+    title: Bipartite star pairings and a common hub for the equation stems
 automation:
   methods:
     - method: agent
