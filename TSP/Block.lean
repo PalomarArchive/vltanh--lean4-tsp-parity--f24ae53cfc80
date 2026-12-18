@@ -12,9 +12,7 @@ open TSP.Hom TSP.Cert
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 16000
 
-def mul (p : Poly) : Poly → Poly
-  | [] => []
-  | a :: q => times a q p
+def mul (p q : Poly) : Poly := List.casesOn q [] (fun a t => times a t p)
 
 def mono (n k c : Nat) : Poly :=
   List.replicate k 0 ++ c :: List.replicate (n-k) 0

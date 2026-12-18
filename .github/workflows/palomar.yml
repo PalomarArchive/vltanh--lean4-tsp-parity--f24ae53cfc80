@@ -35,7 +35,6 @@ jobs:
         id: ruby
         with:
           ruby-version: "3.3.12"
-          # A confidential run writes no Actions cache.
           bundler-cache: true
           working-directory: pipeline
 
@@ -70,7 +69,9 @@ jobs:
               path.write_text(json.dumps({"inputs": dict(inputs, mode=mode)}))
           PY
           for mode in preflight full; do
-            python pipeline/scripts/verify_submission.py prepare \
+            target="$GITHUB_OUTPUT"
+            if [ "$mode" = full ]; then target="$RUNNER_TEMP/full-outputs"; fi
+            GITHUB_OUTPUT="$target" python pipeline/scripts/verify_submission.py prepare \
               --event "$RUNNER_TEMP/$mode.json" --work-dir "$RUNNER_TEMP/palomar-$mode" \
               --output "$RUNNER_TEMP/$mode-report.json" --licensee "$(command -v bundle)"
             python -c 'import json,sys; d=json.load(open(sys.argv[1])); print(sys.argv[1],d.get("status"),d.get("warnings"))' "$RUNNER_TEMP/$mode-report.json"
@@ -132,6 +133,7 @@ jobs:
                       print(k,str(v)[:2000])
           PY
       - name: Save private reports
+        id: upload1
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -139,3 +141,15 @@ jobs:
           path: ${{ runner.temp }}/*-report.json
           retention-days: 30
 
+      - name: Apply Palomar preflight gate
+        if: always()
+        env:
+          PALOMAR_STEPS: ${{ toJSON(steps) }}
+          PALOMAR_INPUTS: '{"mode":"preflight"}'
+        run: python pipeline/scripts/workflow_report.py gate --report "$RUNNER_TEMP/preflight-report.json"
+      - name: Apply Palomar full verification gate
+        if: always()
+        env:
+          PALOMAR_STEPS: ${{ toJSON(steps) }}
+          PALOMAR_INPUTS: '{"mode":"full"}'
+        run: python pipeline/scripts/workflow_report.py gate --report "$RUNNER_TEMP/full-report.json"

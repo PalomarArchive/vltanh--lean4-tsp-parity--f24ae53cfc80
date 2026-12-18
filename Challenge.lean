@@ -36,9 +36,7 @@ end TSP.Hom
 namespace TSP.Block
 open TSP.Hom
 
-def mul (p : Poly) : Poly → Poly
-  | [] => []
-  | a :: q => times a q p
+def mul (p q : Poly) : Poly := List.casesOn q [] (fun a t => times a t p)
 
 def mono (n k c : Nat) : Poly :=
   List.replicate k 0 ++ c :: List.replicate (n-k) 0
