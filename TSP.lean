@@ -13,3 +13,4 @@ import TSP.Tail
 import TSP.Quantitative
 import TSP.Balance
 import TSP.Rescale
+import TSP.Assembly

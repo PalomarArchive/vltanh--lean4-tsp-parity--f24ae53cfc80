@@ -133,7 +133,7 @@ theorem no (solve : Solver kind path) (hk : 2*p + 2*q < k)
 end Construction
 
 /-- Formal interface to the external complexity theorem. Efficient is a
-    class of decision procedures on source inputs. No complexity axiom is
+    class of decision procedures on source inputs. No complexity postulate is
     introduced in the Lean environment. -/
 structure GapFamily (I X : Type) (k : Nat) where
   source : I → Source X

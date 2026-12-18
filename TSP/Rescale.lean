@@ -53,11 +53,28 @@ theorem along_open (g : Metric) (i : Fin g.n) (tail : List (Fin g.n))
     rw [Metric.along, List.length_cons]
     omega
 
+theorem labels_unique (n : Nat) : (List.finRange n).Nodup := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [List.finRange_succ, List.nodup_cons]
+    constructor
+    · intro h
+      obtain ⟨u,_,hu⟩ := List.mem_map.mp h
+      have hh : u.val + 1 = 0 := congrArg Fin.val hu
+      omega
+    · unfold List.Nodup at *
+      apply List.pairwise_map.mpr
+      apply ih.imp
+      intro i j ne eq
+      have he : i.val + 1 = j.val + 1 := congrArg Fin.val eq
+      exact ne (Fin.ext (Nat.succ.inj he))
+
 theorem tour_lower {t : Target kind path} (ref : Tour t) :
     (if path then t.g.n - 1 else t.g.n) ≤ ref.cost := by
   have len := ref.visits.length_eq
   rw [List.length_finRange] at len
-  have nd := ref.visits.symm.nodup (List.nodup_finRange t.g.n)
+  have nd := ref.visits.symm.nodup (labels_unique t.g.n)
   have size := t.g.size
   unfold Tour.cost
   cases ho : ref.order with

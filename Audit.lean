@@ -32,3 +32,6 @@ import TSP
 #print axioms TSP.Cert.starHighMargin
 #print axioms TSP.Balance.exact_gap
 #print axioms TSP.Rescale.beta
+#print axioms TSP.reduction
+#print axioms TSP.target99_98
+#print axioms TSP.onePercent

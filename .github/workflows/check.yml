@@ -15,12 +15,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Reproduce the two exact enumerations
-        run: |
-          set -eo pipefail
-          cd scripts
-          python3 -I verify.py | diff -u verification.txt -
-          python3 -I verify_more.py | diff -u verification_more.txt -
-          python3 -I make_intervals.py | diff -u ../TSP/Intervals.lean -
+        run: bash scripts/check.sh
       - name: Install pinned Lean
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
