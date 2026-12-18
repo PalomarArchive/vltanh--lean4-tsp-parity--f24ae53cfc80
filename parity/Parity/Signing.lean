@@ -76,11 +76,6 @@ def numbering (l : ℕ) : Group l × Bool ≃ Stub (2*l) :=
 def paint (s : Bank k) : Side k :=
   ⟨fun i => s i 2 0, fun i j => !(s i j 0), s⟩
 
-def Balanced (a : Side k) :=
-  (∀ i, (a.port i).toNat + count3 (a.spoke i) = 2) ∧
-  (∀ i j, (a.spoke i j).toNat + count3 (a.stub i j) = 2) ∧
-  2 * D a = k
-
 def dye (x : Group l × Bool → Bool) : Bank (2*l) :=
   fun i j r => x ((numbering l).symm (i,j,r))
 

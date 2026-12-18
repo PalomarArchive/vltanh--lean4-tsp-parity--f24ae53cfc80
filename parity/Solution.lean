@@ -39,4 +39,11 @@ theorem compareCost {T : Template k} {p q : ℕ} (_hq : 0 < q)
     (Yes r F → q * networkCost T F w ≤ p * ((80*r+8)*m)) ∧
     (No r F → p * ((80*r+8)*m) < q * networkCost T F w) := by
   exact distinguish _hq sep gap hm F w he hs approx
+
+theorem metricTSP (p q : ℕ) (hp : q ≤ p) (hq : 0 < q) (ratio : 80*p < 81*q) :
+    Reduction p q := by
+  exact reduction p q hp hq ratio
+
+theorem ratio99 : Reduction 99 98 := by
+  exact metricTSP 99 98 (by decide) (by decide) (by decide)
 end Star

@@ -1,10 +1,12 @@
 # Parity graphs and approximation hardness for TSP
 
-[Manuscript](paper/metric_tsp_69_68.pdf) · [Sections 14–16](paper/compressed.tex) · [Palomar submission](PALOMAR.md) · [Challenge](Challenge.lean) · [Solution](Solution.lean) · [Proof coverage](PROOFS.md)
+[Lean metric reduction](parity/README.md) · [Manuscript](paper/metric_tsp_69_68.pdf) · [Sections 14–16](paper/compressed.tex) · [Palomar submission](PALOMAR.md) · [Challenge](Challenge.lean) · [Solution](Solution.lean) · [Proof coverage](PROOFS.md)
 
 The main question is how far above one the approximation hardness of symmetric metric TSP can be pushed. Section 15 of the manuscript proposes NP-hardness at every fixed ratio strictly below **8901/8770**, approximately **1.01493729**. This includes 68/67, 69/68, 99/98 and 101/100. The endpoint is open in this argument. The manuscript awaits independent review.
 
-**Palomar scope.** The selected Lean theorems prove unconditional polynomial inequalities for unbounded repetition counts. They reconstruct block profiles from bit choices and establish contraction on transformed rational intervals, including the balanced endpoint. The NP-hardness claims are paper results under review. The Lean development still lacks an end-to-end formalization of the random matching argument, the actual graph reduction and the complexity-theoretic inputs.
+**Lean reduction.** The [standalone Mathlib project](parity/README.md) proves unbounded all-label parity graph existence and the reduction from regular three-variable XOR to **Hamiltonian tours in explicit integer metrics** at every fixed rational ratio strictly below **81/80**, including **99/98**. It uses four-vertex stars, forced literal arms and a common hub. This variant has a different baseline from the manuscript's denser templates. The source NP-hardness theorem is external. Lean bounds the distance-table work and does not formalize machine-level running time.
+
+**Palomar scope.** Use [parity/comparator.json](parity/comparator.json) for the graph and metric reduction. The repository-root entry verifies the three polynomial inequalities for the stronger proposed manuscript bounds. The 8901/8770 reduction remains a paper claim under review.
 
 ## Proposed limiting ratios
 
@@ -34,7 +36,7 @@ The separate star template handles arbitrary, possibly odd, assignments in the t
 
 ## Reproduce
 
-Use Lean 4.36.0 with the bundled standard library and Python 3.10 or later. With Elan installed, run these commands from the repository root.
+For the root proofs use Lean 4.36.0 with the bundled standard library and Python 3.10 or later. With Elan installed, run these commands from the repository root.
 
 ```sh
 bash scripts/check.sh

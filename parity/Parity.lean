@@ -1,2 +1,2 @@
 module
-public import Parity.Source
+public import Parity.Decision

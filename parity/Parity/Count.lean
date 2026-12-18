@@ -12,8 +12,6 @@ private theorem count_filter {α : Type} (f : α → Bool) (l : Finset α) :
   have hb (b : Bool) : b.toNat = if b then 1 else 0 := by cases b <;> rfl
   simp only [hb, sum_boole, Nat.cast_id]
 
-def support (s : Bank k) : Finset (Stub k) := univ.filter (fun e => readBit s e)
-
 theorem card_support (s : Bank k) : (support s).card = weight s := by
   unfold support weight
   rw [count_filter, Fintype.sum_prod_type]

@@ -9,13 +9,6 @@ set_option maxHeartbeats 4000000
 set_option synthInstance.maxSize 1024
 variable {k B n m : ℕ}
 
-/-- Single-rail incidence counts at the positive and negative checkers. -/
-def uses (s : Bool) (t : Triple) (p : Bool) (u : Triple) (b : Bool) : ℕ :=
-  ((s == b) && (p == b)).toNat + count3 (fun j => (t j == b) && (u j == b))
-
-def loadAt (T : Template k) (a : Label k) (v : V k) (b : Bool) :=
-  uses (first T.signs v) (rest T.signs v) (first a v) (rest a v) b
-
 def Legal (T : Template k) (a : Label k) :=
   Coherent T.π a ∧ ∀ v, loadAt T a v true % 2 = loadAt T a v false % 2
 

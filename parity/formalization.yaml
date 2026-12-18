@@ -1,19 +1,16 @@
 project:
-  name: Parity graphs and a gap reduction to subdivided weighted networks
+  name: Parity graph existence and a reduction from regular three-variable XOR to metric TSP
   description: >-
-    For every positive integer B and all sufficiently large k, two banks of
-    k four-vertex stars admit a loopless matching of their free sockets.
-    The graph is connected. For every labeling, the minority count on the
-    2k ports is at most the number of mixed vertices. Every packing of
-    edge-disjoint nonempty closed trails after contracting the stars has
-    size at most k/B. The second theorem constructs signed templates for
-    all sufficiently large even k and transfers balanced three-variable XOR
-    gaps to connected even edge multiplicities on subdivided networks at
-    every rational ratio below 81/80. The third handles arbitrary regular XOR inputs.
-    The fourth proves decision separation.
-    The statements cover the network formulation. The source NP-hardness,
-    polynomial running time and conversion to Hamiltonian metric tours are
-    outside the formal claims.
+    The first result constructs connected loopless graphs at all sufficiently
+    large sizes, controls every edge labeling and bounds disjoint closed trails.
+    The main reduction maps arbitrary regular three-variable XOR instances
+    to explicit integer metrics. At every fixed rational ratio from one up
+    to but excluding 81/80, an approximating Hamiltonian tour distinguishes
+    the two source score ranges. The proof includes graph existence, signs,
+    connectivity costs, subdivisions, both directions of the shortest-path
+    conversion, a quartic bound on the number of table offers, and 99/98
+    as a separate specialization. Source NP-hardness and a machine-level
+    polynomial running-time proof are outside the formal claims.
   authors:
     - The-Anh Vu-Le
   responsible_maintainers:

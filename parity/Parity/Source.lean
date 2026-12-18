@@ -9,53 +9,8 @@ set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 1024
 variable {m n D t : ℕ}
 
-/-- A labelled occurrence bijection and one target bit per row. -/
-structure XOR (m n D : ℕ) where
-  occ : (Fin m × I) ≃ (Fin n × Fin D)
-  rhs : Fin m → Bool
-
-def miss (b : Bool) (u : Triple) : ℕ := if count3 u % 2 = b.toNat then 0 else 1
-def errors (A : XOR m n D) (d : Fin n → Bool) :=
-  ∑ i, miss (A.rhs i) (fun j => d (A.occ (i,j)).1)
-
-abbrev Copies (m t : ℕ) := Fin m × Fin t × Bool × Bool
-def locate (m t : ℕ) : Fin (4*t*m) ≃ Copies m t :=
-  Fintype.equivOfCardEq (by simp [Copies]; ring)
-def locateSlot (D t : ℕ) : Fin D × Fin t × Bool ≃ Fin (2*(t*D)) :=
-  Fintype.equivOfCardEq (by simp;ring)
-
-def pattern (b x y : Bool) (j : I) :=
-  if j = 0 then x else if j = 1 then y else b ^^ x ^^ y
-def leftOver (x y : Bool) (j : I) := if j = 0 then y else x
-
-theorem patterns : ∀ (b x y z w : Bool) (j : I),
-    pattern b x y j = pattern b z w j → leftOver x y j = leftOver z w j →
-    x = z ∧ y = w := by decide +kernel
-
 theorem same_score : ∀ (b x y : Bool) (u : Triple),
     bad (fun j => decide (u j = pattern b x y j)) = miss b u := by decide +kernel
-
-def wire (A : XOR m n D) (t : ℕ) (p : Fin (4*t*m) × I) :
-    Fin n × Port (2*(t*D)) :=
-  let q := locate m t p.1
-  let x := A.occ (q.1,p.2)
-  (x.1,pattern (A.rhs q.1) q.2.2.1 q.2.2.2 p.2,
-    locateSlot D t (x.2,q.2.1,leftOver q.2.2.1 q.2.2.2 p.2))
-
-theorem wire_injective (A : XOR m n D) (t : ℕ) : Function.Injective (wire A t) := by
-  rintro ⟨i,j⟩ ⟨u,v⟩ h
-  simp only [wire,Prod.mk.injEq,Equiv.apply_eq_iff_eq] at h
-  obtain ⟨e1,hp,e2,et,ho⟩ := h
-  obtain ⟨ef,rfl⟩ := Prod.mk.inj (A.occ.injective (Prod.ext e1 e2))
-  rw [ef] at hp
-  obtain ⟨a,b⟩ := patterns _ _ _ _ _ _ hp ho
-  exact Prod.ext ((locate m t).injective (Prod.ext ef (Prod.ext et (Prod.ext a b)))) rfl
-
-def balanceXOR (A : XOR m n D) (t : ℕ) : Formula (4*t*m) n (2*(t*D)) :=
-  Equiv.ofBijective (wire A t) ((Fintype.bijective_iff_injective_and_card _).mpr ⟨wire_injective A t,by
-    have h := Fintype.card_congr A.occ
-    simp only [I,Port,Fintype.card_prod,Fintype.card_fin,Fintype.card_bool] at *
-    nlinarith [congrArg (fun z => 4*t*z) h]⟩)
 
 theorem score_balance (A : XOR m n D) (t : ℕ) (d : Fin n → Bool) :
     violations (balanceXOR A t) d = 4*t*errors A d := by

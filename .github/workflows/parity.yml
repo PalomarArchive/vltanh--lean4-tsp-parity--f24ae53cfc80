@@ -1,4 +1,4 @@
-name: Palomar parity graph preflight
+name: Palomar graph and metric TSP preflight
 on:
   push:
     branches: [main, research/parity-graphs]

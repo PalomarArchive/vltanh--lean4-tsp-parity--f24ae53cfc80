@@ -9,22 +9,6 @@ open Finset
 set_option maxHeartbeats 2500000
 variable {k B : ℕ}
 
-abbrev V (k : ℕ) := Bool × Fin k × Option I
-abbrev Region (k : ℕ) := Finset (V k)
-def c (b : Bool) (i : Fin k) : V k := (b,i,none)
-def leaf (b : Bool) (e : Stub k) : V k := (b,e.1,some e.2.1)
-def first (a : Label k) (v : V k) :=
-  match v.2.2 with
-  | none => (a v.1).port v.2.1
-  | some j => (a v.1).spoke v.2.1 j
-def rest (a : Label k) (v : V k) :=
-  match v.2.2 with
-  | none => (a v.1).spoke v.2.1
-  | some j => (a v.1).stub v.2.1 j
-def mark (x y : Bool) := decide (x = y)
-def rail (T : Template k) (a : Label k) (b : Bool) (e : Stub k) :=
-  mark (readBit (T.signs b).stub e) (readBit (a b).stub e)
-
 /-- A set of checker pairs closed under all single rails and disjoint
     from the hub. Every selected port reaches the hub via a forced arm
     and stem. The two checker nodes of a pair have already been joined. -/

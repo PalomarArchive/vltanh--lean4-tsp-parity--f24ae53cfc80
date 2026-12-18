@@ -8,34 +8,6 @@ open Finset
 set_option maxHeartbeats 1800000
 variable {k n m : ℕ}
 
-/-- Ports are indexed by bank and center. A balanced formula bijectively
-    numbers the k occurrences of each variable with each polarity.
-    Literal (x,p) is true iff the value of x equals p. -/
-abbrev Port (k : ℕ) := Bool × Fin k
-abbrev Formula (m n k : ℕ) := (Fin m × I) ≃ (Fin n × Port k)
-abbrev Label (k : ℕ) := Bool → Side k
-def atPort (a : Label k) (q : Port k) : Bool := (a q.1).port q.2
-def Coherent (π : Pairing k) (a : Label k) := agrees π (a true).stub (a false).stub
-def Mixed (a : Label k) := M (a true) + M (a false)
-
-structure Template (k : ℕ) where
-  π : Pairing k
-  signs : Label k
-  slots : Equiv.Perm (Port k)
-  common : Coherent π signs
-  balanced : ∀ b, Balanced (signs b)
-  polarity : ∀ q, atPort signs (slots q) = q.1
-
-def lit (F : Formula m n k) (v : Fin n → Bool) (p : Fin m × I) : Bool :=
-  decide (v (F p).1 = (F p).2.1)
-def bad (t : Triple) : ℕ := if count3 t % 2 = 0 then 1 else 0
-def score (z : Fin m × I → Bool) := ∑ i, bad (fun j => z (i,j))
-def violations (F : Formula m n k) (v : Fin n → Bool) := score (lit F v)
-
-def singles (T : Template k) (F : Formula m n k) (a : Fin n → Label k)
-    (p : Fin m × I) : Bool :=
-  decide (atPort (a (F p).1) (T.slots (F p).2) = (F p).2.1)
-
 def paintAll (v : Bool) : Label k :=
   fun _ => ⟨fun _ => v,fun _ _ => v,fun _ _ _ => v⟩
 def majority (a : Label k) : Bool := decide (k < D (a true) + D (a false))

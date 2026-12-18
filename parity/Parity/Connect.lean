@@ -8,19 +8,6 @@ open Finset
 set_option maxHeartbeats 3000000
 variable {k : ℕ} {T : Template k} {a : Label k}
 
-abbrev Link (k : ℕ) := Port k ⊕ (Bool × Fin k × I) ⊕ Stub k
-def src : Link k → V k
-  | .inl (b,i) => c b i
-  | .inr (.inl (b,i,_)) => c b i
-  | .inr (.inr e) => leaf true e
-def dst (T : Template k) : Link k → Option (V k)
-  | .inl _ => none
-  | .inr (.inl (b,i,j)) => some (b,i,some j)
-  | .inr (.inr e) => some (leaf false (T.π e))
-def chosen (T : Template k) (a : Label k) : Link k → Prop
-  | .inl (b,i) => (T.signs b).port i = (a b).port i
-  | .inr (.inl (b,i,j)) => (T.signs b).spoke i j = (a b).spoke i j
-  | .inr (.inr e) => rail T a true e = true
 def internal (T : Template k) (e : Link k) (R : Region k) :=
   src e ∈ R ↔ ∃ w ∈ R, dst T e = some w
 

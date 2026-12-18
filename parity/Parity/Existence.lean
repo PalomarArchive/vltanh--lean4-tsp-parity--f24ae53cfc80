@@ -9,15 +9,6 @@ namespace Star
 variable {k B : ℕ}
 set_option maxHeartbeats 2000000
 
-abbrev Trail (k : ℕ) := Σ n : ℕ, Route k n
-def edges (p : Trail k) : Finset (Stub k) := univ.image (left p.2)
-
-/-- Bound edge-disjoint closed trails after contracting each star. The left
-    socket identifies its matching edge. A trail uses at least two edges. -/
-def Sparse (π : Pairing k) (B : ℕ) :=
-  ∀ P : Finset (Trail k), (∀ p ∈ P, 0 < p.1 ∧ Live π p.2) →
-    (P : Set (Trail k)).PairwiseDisjoint edges → B * P.card ≤ k
-
 def brief (π : Pairing k) (L : ℕ) := ∑ n ∈ range (L+1), (active π n).card
 
 theorem sparse_of_brief {π : Pairing k} (h : 2*B * brief π (18*B) ≤ k) : Sparse π B := by

@@ -8,15 +8,6 @@ open Finset
 set_option maxHeartbeats 2000000
 variable {k j B : ℕ}
 
-/-- A nonempty group of matched edges with no star of degree one.
-    No ordering, connectivity or evenness assumption is needed. -/
-def Dense (s : Bank k) : Prop := ∀ i, ones (s i) ≠ 1
-def Island (π : Pairing k) (a : Bank k × Bank k) : Prop :=
-  agrees π a.1 a.2 ∧ 0 < weight a.1 ∧ Dense a.1 ∧ Dense a.2
-def Thin (π : Pairing k) (B : ℕ) : Prop :=
-  ∀ P : Finset (Bank k × Bank k), (∀ a ∈ P, Island π a) →
-    (P : Set (Bank k × Bank k)).PairwiseDisjoint (fun a => support a.1) → B * P.card ≤ k
-
 open scoped Classical in
 def light (k j : ℕ) : Finset (Bank k) := univ.filter fun s => Dense s ∧ weight s = j
 

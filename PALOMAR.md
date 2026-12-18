@@ -1,5 +1,7 @@
 # Palomar submission record
 
+There are two independent entries. For the unbounded graph and metric TSP reduction, see [parity/README.md](parity/README.md). Set project path to `parity`, comparator path to `parity/comparator.json` and formalization metadata path to `parity/formalization.yaml`. The remainder of this page describes the root polynomial entry.
+
 ## What is being submitted
 
 **Uniform decay for parity blocks in TSP inapproximability.** A perfect matching of stubs sees only their bits. Assignments that induce the same bit string therefore survive precisely the same matchings. Taking the most favorable completion of each boundary string leads to two block enumerators. A four-port block can exceed its probabilistic budget near the balanced cut. The pointwise product with a six-port block stays within budget. A comparison of the two polynomials at a common point is essential.

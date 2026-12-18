@@ -9,33 +9,6 @@ variable {k : ℕ}
 set_option maxHeartbeats 10000000
 set_option maxRecDepth 5000
 
-/-- Each side has k disjoint stars. For star i the three sorts of edges
-    are its port, the three spokes, and the three stubs at each leaf. -/
-structure Side (k : ℕ) where
-  port : Fin k → Bool
-  spoke : Fin k → Triple
-  stub : Bank k
-
-def mixed (b : Bool) (t : Triple) : ℕ :=
-  if ∀ i, t i = b then 0 else 1
-
-def cost (p : Bool) (a : Triple) (s : Bits) : ℕ :=
-  mixed p a + ∑ i, mixed (a i) (s i)
-def M (a : Side k) := ∑ i, cost (a.port i) (a.spoke i) (a.stub i)
-def D (a : Side k) := ∑ i, (a.port i).toNat
-
-/-- The matching is a bijection from left to right stubs, so endpoints
-    are always distinct. A labeling has the same bit at both ends. -/
-def Good (π : Pairing k) := ∀ a b : Side k, agrees π a.stub b.stub →
-    min (D a + D b) (2*k - (D a + D b)) ≤ M a + M b
-
-/-- Connectivity via the zero-boundary criterion for vertex cuts.
-    Constancy at each vertex equates all four incidence bits. -/
-def uniform (a : Side k) (v : Bool) :=
-  ∀ i, a.port i = v ∧ (∀ j, a.spoke i j = v) ∧ ∀ j l, a.stub i j l = v
-def Connected (π : Pairing k) := ∀ a b : Side k, agrees π a.stub b.stub →
-    M a + M b = 0 → ∃ v, uniform a v ∧ uniform b v
-
 private theorem local_bounds : ∀ (p : Bool) (a : Triple) (s : Bits),
     split s + opp s ≤ cost p a s ∧ p.toNat + split s ≤ cost p a s + pos s := by
   decide +kernel

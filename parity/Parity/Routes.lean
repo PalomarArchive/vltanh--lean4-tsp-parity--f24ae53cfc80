@@ -73,26 +73,6 @@ theorem hit_bound [Fintype J] (inj : Function.Injective src) (size : Fintype.car
       (hit_step src dst inj i s hi))) ih
 end
 
-/-- An occurrence in a closed trail is specified by a star index and
-    two of its nine sockets. The two sides alternate. -/
-abbrev Visit (k : ℕ) := Fin k × (I × I) × (I × I)
-abbrev Route (k n : ℕ) := Fin n → Visit k × Visit k
-
-def advance (i : Fin n) : Fin n := ⟨(i.val+1)%n, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩
-
-def left (r : Route k n) (j : Fin n × Bool) : Stub k :=
-  let v := (r j.1).1
-  (v.1, if j.2 then v.2.2 else v.2.1)
-
-def right (r : Route k n) (j : Fin n × Bool) : Stub k :=
-  if j.2 then ((r j.1).2.1, (r j.1).2.2.1)
-  else ((r (advance j.1)).2.1, (r (advance j.1)).2.2.2)
-
-/-- Equality of all matched incidences and no reuse of a matching edge.
-    Repeated visits to a star are allowed. -/
-def Live (π : Pairing k) (r : Route k n) : Prop :=
-  Function.Injective (left r) ∧ ∀ j, π (left r j) = right r j
-
 open scoped Classical in
 def active (π : Pairing k) (n : ℕ) := univ.filter (fun r : Route k n => Live π r)
 

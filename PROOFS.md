@@ -1,5 +1,11 @@
 # What the Lean development establishes
 
+## The independent metric reduction
+
+[The proof guide for the Mathlib project](parity/README.md) follows the unconditional existence proof, graph construction, integer metric and Hamiltonian tour comparison. The bound is strict below 81/80. The checker model uses a common hub. All results below describe the separate root project for the manuscript templates.
+
+## Root certificates
+
 The three unconditional [Palomar statements](Challenge.lean) have matching proofs in [Solution.lean](Solution.lean). See [the submission record](PALOMAR.md) for the scope of each theorem. No external Lean packages are required.
 
 ## The stronger metric construction
@@ -36,7 +42,7 @@ For a proposed ratio $p/q$ with $q>0$, set $k=2p+2q+1$. Here $k$ controls precis
 
 The graph-facing theorem `reduction` takes a `Realization` for each input. Its two directions are represented by a trace for every assignment and a readout for every tour. The five named bounds expose the slightly shorter `Construction` interface. `Realization.compile` discharges the latter from the former. The predicate `Excluded` is a conditional incompatibility with an efficient gap decision procedure. It does not define a Turing-machine model or prove P ≠ NP.
 
-## Remaining proof obligations
+## Remaining obligations for the denser manuscript templates
 
 - **Random matching.** Connect actual pairings to the local recurrences and show the class-by-class first-moment bounds. This includes the compatibility probability, estimates for short cycles and forbidden pairs, and simultaneous existence. The real-variable extension and the exponential inequality in the [quantitative note](paper/quantitative.md) are mathematical arguments outside Lean.
 - **Graph construction.** Construct the signed paths, pair occurrence slots with the required girth bound and implement every target graph. Prove the graph produces the trace and wiring data for each source assignment and candidate tour. Account for connectivity, actual subdivision paths, path endpoints and degree restrictions. The statements about local degree counts and additive budgets take their listed hypotheses explicitly.

@@ -7,18 +7,6 @@ namespace Star
 set_option maxHeartbeats 2000000
 variable {k m n r : ℕ}
 
-def Yes (r : ℕ) (F : Formula m n k) :=
-  ∃ d, r * violations F d ≤ m
-def No (r : ℕ) (F : Formula m n k) :=
-  ∀ d, r*m ≤ 2*r*violations F d + 2*m
-
-def Gap (T : Template k) (r : ℕ) :=
-  ∀ {m n : ℕ} (F : Formula m n k),
-    (Yes r F → ∃ w : Flow n m k r, EvenFlow T F w ∧ Spanning T F w ∧
-      networkCost T F w ≤ (80*r+8)*m) ∧
-    (No r F → ∀ w : Flow n m k r, EvenFlow T F w → Spanning T F w →
-      81*r*m ≤ networkCost T F w + 108*m)
-
 theorem gap_of_graph {T : Template k} (hr : 3 ≤ r)
     (g : Good T.π) (h : Thin T.π r) : Gap T r := by
   intro m n F
