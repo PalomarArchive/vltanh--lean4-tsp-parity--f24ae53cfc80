@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="330" viewBox="0 0 1080 330" role="img" aria-labelledby="title description">
+  <title id="title">Stars and trees before the sockets are matched</title>
+  <desc id="description">Orange tips are ports. Open teal segments are sockets. The star has one port and three leaves. A tree arm carries a port and two leaves. Four arms meet one hub in the middle tree. Two adjacent hubs carry three arms each on the right.</desc>
+  <defs>
+    <circle id="vertex" r="6" fill="#132d47" stroke="none"/>
+    <g id="port" stroke="#a34218" stroke-width="4">
+      <path d="M0 0H41"/>
+      <circle cx="41" r="5" fill="#a34218" stroke="none"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0H45"/>
+      <path d="M62 -10L45 0H65 M45 0L62 10" stroke="#007872" stroke-width="3.5"/>
+      <use xlink:href="#vertex" x="45"/>
+    </g>
+    <g id="arm">
+      <path d="M0 0H60"/>
+      <g transform="translate(60)">
+        <use xlink:href="#port"/>
+        <use xlink:href="#leaf" transform="rotate(-40)"/>
+        <use xlink:href="#leaf" transform="rotate(40)"/>
+        <use xlink:href="#vertex"/>
+      </g>
+    </g>
+    <g id="half">
+      <use xlink:href="#arm" transform="rotate(-80)"/>
+      <use xlink:href="#arm"/>
+      <use xlink:href="#arm" transform="rotate(80)"/>
+      <use xlink:href="#vertex"/>
+    </g>
+  </defs>
+  <rect width="1080" height="330" fill="white"/>
+  <g stroke="#132d47" stroke-width="3.5" fill="none" stroke-linecap="round">
+    <g transform="translate(146 125) scale(1.5)">
+      <use xlink:href="#port" transform="rotate(-90)"/>
+      <use xlink:href="#leaf" transform="rotate(12)"/>
+      <use xlink:href="#leaf" transform="rotate(90)"/>
+      <use xlink:href="#leaf" transform="rotate(168)"/>
+      <use xlink:href="#vertex"/>
+    </g>
+    <g transform="translate(468 144)">
+      <use xlink:href="#arm" transform="rotate(45)"/>
+      <use xlink:href="#arm" transform="rotate(135)"/>
+      <use xlink:href="#arm" transform="rotate(225)"/>
+      <use xlink:href="#arm" transform="rotate(315)"/>
+      <use xlink:href="#vertex"/>
+    </g>
+    <g transform="translate(854 144)">
+      <path d="M-56 0H56"/>
+      <use xlink:href="#half" transform="translate(-56) rotate(180)"/>
+      <use xlink:href="#half" transform="translate(56)"/>
+    </g>
+  </g>
+  <g fill="#132d47" font-family="DejaVu Sans, sans-serif" font-size="23" text-anchor="middle">
+    <text x="146" y="305">Star</text>
+    <text x="468" y="305">Four-port tree</text>
+    <text x="854" y="305">Six-port tree</text>
+  </g>
+</svg>

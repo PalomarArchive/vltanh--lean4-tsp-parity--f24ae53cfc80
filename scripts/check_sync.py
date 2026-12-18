@@ -18,7 +18,7 @@ def read_tex(path):
 
 
 def paper_results():
-    tex = read_tex(Path("paper/parity_tsp.tex"))
+    tex = read_tex(Path("docs/paper/main.tex"))
     events = re.compile(
         r"\\begin\{(?:theorem|lemma|proposition|corollary)\}\s*\\label\{([^}]+)\}"
         r"|\\begin\{proof\}(?:\[(.*?)\])?(.*?)\\end\{proof\}", re.S
@@ -45,25 +45,24 @@ def paper_results():
 
 def audit_coverage():
     audit = Path("scripts/Audit.lean").read_text()
-    libs = {"Parity", "TSP"}
-    files = {f"{d}.{p.stem}" for d in libs for p in Path(d).glob("*.lean")}
-    entries, goals = set(), set()
-    for path in Path("palomar").glob("*/comparator.json"):
-        cfg = json.loads(path.read_text())
-        entries.add(cfg["solution_module"])
-        goals.update(cfg["theorem_names"])
-        for field in ("challenge_module", "solution_module"):
-            src = path.parent / (cfg[field].split(".")[-1] + ".lean")
-            statements = re.findall(r"^theorem (\w+)[^\n]*(.*?)(?=\n\S|\Z)",
-                                    src.read_text(), re.M | re.S)
-            names = {name for name, body in statements
-                     if field == "solution_module" or re.search(r"\bsorry\b", body)}
-            same(str(src), names, {g.split(".")[-1] for g in cfg["theorem_names"]})
-        metadata = (path.parent / "formalization.yaml").read_text()
-        same(str(path), set(re.findall(r"^\s+lean: (\S+)", metadata, re.M)),
-             set(cfg["theorem_names"]))
+    root = Path("Palomar")
+    cfg = json.loads((root / "comparator.json").read_text())
+    goals = set(cfg["theorem_names"])
+    for field, module in (("challenge_module", "Challenge"), ("solution_module", "Solution")):
+        same(field, cfg[field], f"Palomar.{module}")
+        src = root / f"{module}.lean"
+        statements = re.findall(r"^theorem (\w+)(.*?)(?=\n\S|\Z)",
+                                src.read_text(), re.M | re.S)
+        names = {name for name, body in statements
+                 if field == "solution_module" or re.search(r"\bsorry\b", body)}
+        same(str(src), names, {g.split(".")[-1] for g in goals})
+    metadata = (root / "formalization.yaml").read_text()
+    same("Metadata", set(re.findall(r"^\s+lean: (\S+)", metadata, re.M)), goals)
+    same("Solution modules", set(re.findall(r"^\s+module: (\S+)", metadata, re.M)),
+         {cfg["solution_module"]})
+    files = {".".join(p.with_suffix("").parts) for p in Path("TSP").rglob("*.lean")}
     same("Audit imports", set(re.findall(r"^import all (\S+)", audit, re.M)),
-         libs | files | entries)
+         {"TSP", cfg["solution_module"]} | files)
     block = audit.split("meta def solutionResults")[1].split("meta def standardAxioms")[0]
     same("Compared results", set(re.findall(r"\x60\x60([\w.]+)", block)), goals)
 

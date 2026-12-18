@@ -2,68 +2,6 @@ module
 
 public meta import Lean.Elab.Command
 public meta import Lean.DocString
-import all Parity
-import all Parity.Balance
-import all Parity.Bank
-import all Parity.Barrier
-import all Parity.BarrierCheck
-import all Parity.BarrierPlane
-import all Parity.BarrierRate
-import all Parity.BarrierWeights
-import all Parity.Base
-import all Parity.Bill
-import all Parity.Boundary
-import all Parity.BoundaryFlip
-import all Parity.BoundarySpec
-import all Parity.Bridge
-import all Parity.BridgePoly
-import all Parity.BridgeTerms
-import all Parity.Circuit
-import all Parity.Components
-import all Parity.Connect
-import all Parity.Contraction
-import all Parity.Cost
-import all Parity.Count
-import all Parity.Decision
-import all Parity.Degree
-import all Parity.DenseCount
-import all Parity.DenseExistence
-import all Parity.DenseIslands
-import all Parity.DenseMode
-import all Parity.DenseMoment
-import all Parity.DenseSpec
-import all Parity.Distances
-import all Parity.Envelope
-import all Parity.EnvelopeTests
-import all Parity.Euler
-import all Parity.Existence
-import all Parity.Formula
-import all Parity.Gap
-import all Parity.Graph
-import all Parity.Groups
-import all Parity.Incidence
-import all Parity.Islands
-import all Parity.Lift
-import all Parity.Mesh
-import all Parity.Mixture
-import all Parity.Mode
-import all Parity.Moment
-import all Parity.Network
-import all Parity.Path
-import all Parity.Payment
-import all Parity.Poly
-import all Parity.Product
-import all Parity.Projection
-import all Parity.Rate
-import all Parity.Readback
-import all Parity.Reduction
-import all Parity.Routes
-import all Parity.Shortcut
-import all Parity.Signing
-import all Parity.Source
-import all Parity.Spec
-import all Parity.Subdivision
-import all Parity.Weights
 import all TSP
 import all TSP.Amplifier
 import all TSP.Assembly
@@ -80,6 +18,68 @@ import all TSP.Intervals
 import all TSP.Local
 import all TSP.Mean
 import all TSP.Mixed
+import all TSP.Parity
+import all TSP.Parity.Balance
+import all TSP.Parity.Bank
+import all TSP.Parity.Barrier
+import all TSP.Parity.BarrierCheck
+import all TSP.Parity.BarrierPlane
+import all TSP.Parity.BarrierRate
+import all TSP.Parity.BarrierWeights
+import all TSP.Parity.Base
+import all TSP.Parity.Bill
+import all TSP.Parity.Boundary
+import all TSP.Parity.BoundaryFlip
+import all TSP.Parity.BoundarySpec
+import all TSP.Parity.Bridge
+import all TSP.Parity.BridgePoly
+import all TSP.Parity.BridgeTerms
+import all TSP.Parity.Circuit
+import all TSP.Parity.Components
+import all TSP.Parity.Connect
+import all TSP.Parity.Contraction
+import all TSP.Parity.Cost
+import all TSP.Parity.Count
+import all TSP.Parity.Decision
+import all TSP.Parity.Degree
+import all TSP.Parity.DenseCount
+import all TSP.Parity.DenseExistence
+import all TSP.Parity.DenseIslands
+import all TSP.Parity.DenseMode
+import all TSP.Parity.DenseMoment
+import all TSP.Parity.DenseSpec
+import all TSP.Parity.Distances
+import all TSP.Parity.Envelope
+import all TSP.Parity.EnvelopeTests
+import all TSP.Parity.Euler
+import all TSP.Parity.Existence
+import all TSP.Parity.Formula
+import all TSP.Parity.Gap
+import all TSP.Parity.Graph
+import all TSP.Parity.Groups
+import all TSP.Parity.Incidence
+import all TSP.Parity.Islands
+import all TSP.Parity.Lift
+import all TSP.Parity.Mesh
+import all TSP.Parity.Mixture
+import all TSP.Parity.Mode
+import all TSP.Parity.Moment
+import all TSP.Parity.Network
+import all TSP.Parity.Path
+import all TSP.Parity.Payment
+import all TSP.Parity.Poly
+import all TSP.Parity.Product
+import all TSP.Parity.Projection
+import all TSP.Parity.Rate
+import all TSP.Parity.Readback
+import all TSP.Parity.Reduction
+import all TSP.Parity.Routes
+import all TSP.Parity.Shortcut
+import all TSP.Parity.Signing
+import all TSP.Parity.Source
+import all TSP.Parity.Spec
+import all TSP.Parity.Subdivision
+import all TSP.Parity.Weights
 import all TSP.Problem
 import all TSP.Profiles
 import all TSP.Quantitative
@@ -87,11 +87,10 @@ import all TSP.Rescale
 import all TSP.Tail
 import all TSP.Transfer
 import all TSP.Weighted
-import all TSPBounds.Solution
-import all TSPMetric.Solution
+import all Palomar.Solution
 
 /-! Trace the paper's named results through the proof modules and audit the axioms
-of every library declaration, including private helpers and the comparator solutions. -/
+of every library declaration, including private helpers and the comparator solution. -/
 
 open Lean Elab Command
 namespace Audit
@@ -134,8 +133,7 @@ meta def solutionResults : List Name :=
 meta def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
 meta def isLibraryModule (m : Name) : Bool :=
-  (`TSP).isPrefixOf m || (`Parity).isPrefixOf m ||
-    [`TSPMetric.Solution, `TSPBounds.Solution].contains m
+  (`TSP).isPrefixOf m || m == `Palomar.Solution
 
 /-- The constants declared in the library. -/
 meta def libraryConstants (env : Environment) : NameSet := Id.run do

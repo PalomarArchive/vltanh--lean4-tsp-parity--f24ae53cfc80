@@ -1,0 +1,15 @@
+\section{Lean formalization}
+
+The \href{https://github.com/vltanh/lean4-tsp-approximation-hardness}{Lean development}
+uses the occurrence bijections of Section~\ref{sec:network}.
+Theorems~\ref{thm:metric} and~\ref{thm:path} include the distance table,
+the costs of Hamiltonian orders and the test separating the two promises.
+For mixed blocks, Lean proves the boundary identity, the rate estimate,
+the pairing theorem, the common-weight obstruction and the labeling gap
+of Lemma~\ref{lem:bill}.
+
+Theorem~\ref{thm:transfer} in Lean takes a realization as a hypothesis.
+The constructions in Section~\ref{sec:applications} that supply it,
+including the component and degree bounds, are proofs on paper.
+The source hardness theorem and the polynomial-time interpretation
+are external to Lean.

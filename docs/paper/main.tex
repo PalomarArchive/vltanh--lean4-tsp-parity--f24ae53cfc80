@@ -1,0 +1,50 @@
+\documentclass[reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\hypersetup{pdftitle={A parity framework for approximation hardness in TSP},
+  pdfauthor={The-Anh Vu-Le}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+
+\title[Parity and approximation hardness in TSP]{A parity framework for\\ approximation hardness in TSP}
+\author{The-Anh Vu-Le}
+\subjclass[2020]{Primary 68Q17, 68W25. Secondary 05C45, 90C27}
+\keywords{Traveling salesman problem, approximation hardness, parity, Lean~4}
+
+\begin{document}
+\begin{abstract}
+We give a reduction from regular ternary XOR to symmetric metric TSP
+using a graph that charges each minority occurrence of a variable to a
+vertex incident to both bits. Pairing stars gives hardness below
+\(81/80\) for tours and for paths with prescribed endpoints.
+Restricting the count to even labelings allows a denser graph.
+We weight each boundary string by its best completion and obtain
+\(96552/95131\) by mixing trees. We bound the improvement possible
+with common weights and give variants for graphic and two-distance
+metrics. The Lean proofs cover the star reduction through tours and
+paths, and the mixed construction through its labeling gap.
+\end{abstract}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/stars}
+\input{sections/network}
+\input{sections/compressed}
+\input{sections/dense}
+\input{sections/ceiling}
+\input{sections/bill}
+\input{sections/transfer}
+\input{sections/applications}
+\input{sections/verification}
+
+\appendix
+\input{appendices/certificate}
+\input{references}
+\end{document}

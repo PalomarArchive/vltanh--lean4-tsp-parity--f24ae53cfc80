@@ -1,0 +1,133 @@
+\section{A conditional transfer at arbitrary checker density}\label{sec:transfer}
+
+Let \(m>0\) be the number of signed ternary rows and \(u(\sigma)\) the
+number with an even count of true literals under assignment \(\sigma\).
+A target order is a permutation of at least three points of an integer
+metric, charged cyclically or from a prescribed start to a distinct
+prescribed end. In a graphic metric each pair \(x\ne y\) admits a unit
+step from \(x\) reducing the distance to \(y\) by one. Degree counts
+unit neighbors. Fix integers \(A\ge0,\ H>0\). Use the following constants.
+\[
+\begin{array}{lrrr}
+\text{Target} & D & \lambda & \nu\\ \hline
+\text{Metric} &6A+8H&2&1\\
+\text{Graphic, degree at most four} &14A+12H&6&1\\
+\text{Graphic, subcubic} &16A+16H&26&1\\
+\text{Distances one and two, degree at most four} &402H&0&7\\
+\text{Distances one and two, subcubic} &410H&0&7
+\end{array}
+\]
+A \emph{realization} at precision \(k>0\) supplies a target, positive
+integers \(U,R\) and the following data in nonnegative integers.
+Write \(C(o)=U\,\mathrm{cost}(o)/R\).
+
+\subsection*{Assignment data}
+For each assignment with \(u\) failed rows, supply an order and a trace
+with raw cost \(L\), component count \(P\), joined cost \(T\), and
+bridge allowance \(b\), satisfying
+\[
+ HL\le Dm+H\lambda u,\qquad P\le\nu u+S,\qquad
+ C(o)\le T\le L+4P+b,\qquad k(4S+b)\le m.
+\]
+Here \(S\) sums the short and marked counts and the length of a list
+of long cycle lengths. Each entry is at least a supplied cutoff \(g\)
+and their sum is at most \(2m\), so \(g\) times the list length is at most \(2m\).
+
+\subsection*{Order data}
+For each order supply a charge \(B\le C(o)+m/k\) and signed rows with
+the same size and score function as the source. Mark selected literal
+slots. The slots must be a permutation of the ports listed by variable,
+including signs and selection bits. Normalize a selection bit by
+complementing it at negative slots. For each variable the minority count
+of its normalized bits must be at most its mixed count. Write \(h\)
+for the selected count in a row. Supply either of the following certificates.
+
+\emph{Ledger.} Use any model in the table below giving the specified
+\(D\). There are \(J\) checkers grouped by variable with \(HJ=Am\).
+Each pays at least its base plus twice its mixed count, and these counts
+sum within each group to the variable's mixed count. Each row has stem
+multiplicity \(s\in\{1,2\}\) with \(h+s\) even, internal edge count \(e\)
+and isolation count \(a\). The charge covers all checker and row payments
+plus a subdivision cost of \(8J+2m\) for \(D=14A+12H\) and zero
+otherwise.
+\[
+\begin{array}{ccll}
+D &\text{Base}&\text{Degree condition}&\text{Row payment}\\ \hline
+6A+8H&6&e+h+2a\ge6&e+h+2s+4a\\
+14A+12H&6&2e+h+2a\ge6+(s\bmod2)&2e+h+3s+4a\\
+16A+16H&16&2e+h+2a+s\ge12&2e+h+4a+5+3[s=2]
+\end{array}
+\]
+
+\emph{Jumps.} For baseline \(v\) and jump count \(j\), require
+\(4Hv=Dm\) and \(4(v+j)\le B\). The total mixed count is at most
+\(d_c\), the number of rows with even \(h\) at most \(d_e+d_s\),
+and \(d_c+d_e+d_s\le 2j\).
+
+\begin{theorem}\label{thm:transfer}
+For nonnegative integers \(p,q\) with \(pD<q(D+H)\), set
+\(k=2H(p+q)+1\). Given a realization at precision \(k\), suppose an
+order \(o\) satisfies \(qC(o)\le pC(o')\) for every order \(o'\).
+The test
+\[
+ qkH C(o)\le p(kD+2H)m
+\]
+accepts if some assignment has \(42k u\le m\), and rejects if every
+assignment has \(42k u+m\ge21km\).
+\end{theorem}
+\begin{proof}
+Since \(\lambda+4\nu\le42\), the trace gives an order with
+\(HC\le Dm+42Hu+Hm/k\). The yes promise and the approximation
+inequality imply acceptance.
+
+Conversely set each variable to its normalized majority, breaking ties
+in favor of true. The permutation of slots ensures that the number of
+changes from the selected bits to the resulting literal values equals
+the sum of the minority counts. A failed row had even \(h\) or a changed
+slot. Thus \(u\) is at most the number of even rows plus the mixed count.
+
+In the ledger, substituting the degree bounds for \(s=1,2\) gives
+row payments at least \(8,10,16\), respectively by model, plus two
+when \(h\) is even. These and the checker payments, with the subdivision
+total and \(HJ=Am\), give \(HB\ge Dm+2Hu\). For jumps the same inequality
+follows from \(u\le2j\). The no promise gives \(km\le2ku+m\), hence
+\(kH C(o)+2Hm\ge k(D+H)m\). Finally \(pD+1\le q(D+H)\) implies
+\(p(kD+2H)+2Hq<qk(D+H)\), forcing rejection.
+\end{proof}
+
+A group with \(a\) four-port blocks and \(b\) six-port blocks has
+\(13a+20b\) vertices for \(4a+6b\) ports. With one checker per vertex
+and three ports per row, \(A/H=3(13a+20b)/(4a+6b)\).
+Substituting in \((D+H)/D\) gives the strict thresholds below.
+\[
+\begin{array}{ccccc}
+(a,b)& A/H &\text{Metric}&\text{Graphic}&\text{Subcubic graphic}\\ \hline
+\text{Single tree}&10&69/68&153/152&177/176\\
+(7,2)&393/40&1359/1339&3011/2991&871/866\\
+(46,13)&1287/131&8901/8770&19721/19590&22819/22688\\
+(499,141)&27921/2842&96552/95131&30560/30357&247525/246104
+\end{array}
+\]
+For two distances the thresholds are \(403/402\) and \(411/410\).
+All these implications require a realization. If a class of decision
+procedures excludes any test separating the source promises, and the
+composition of a realization map, solver and cost comparison lies in
+that class, the solver cannot guarantee the stated approximation.
+
+\subsection*{Strengthened triangle inequality}
+Following \cite{lsz}, for the two-distance targets take \(H=1\) and replace each off-diagonal length \(\ell\)
+by \(c\ell+d\), for integers \(c>0,\ d\ge0\). On pairwise distinct points the
+largest distance is at most \(2c+d\), while the sum of any two is at
+least \(2(c+d)\). This gives the triangle inequality with factor
+\(\beta=(2c+d)/(2(c+d))\).
+For \(q>0,\ r\ge0\) integral, the conditional exclusion applies to a
+\((q+r)/q\) approximation in the rescaled costs when
+\(Dr(c+d)<qc\), using the realization and test for
+\((p',q')=(qc+r(c+d),qc)\). Indeed every order has the same number
+\(N\) of steps and original cost at least \(N\). For output cost \(x\)
+and reference cost \(y\) in the original metric,
+\[
+ q(cx+dN)\le(q+r)(cy+dN)
+ \quad\Longrightarrow\quad qcx\le(qc+r(c+d))y .
+\]
+This gives the strict threshold \(1+(2\beta-1)/D\).

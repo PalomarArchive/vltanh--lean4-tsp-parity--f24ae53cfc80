@@ -1,0 +1,136 @@
+\section{Reducing the checker density}\label{sec:density}
+For a block with \(V\) vertices and \(P\) ports, \(3m\) occurrences
+require \(J=3mV/P\) checkers. The target ratio is
+\[
+             1+\frac{1}{2(4+9V/P)} .
+\]
+The star in Figure~\ref{fig:trees} has \(V/P=4\). A tree of ratio \(13/4\) would be cheaper,
+but its count fails near the balanced cut. A mixture with a tree of
+ratio \(20/6\) retains most of the saving. The key is to multiply their
+counts \emph{before} testing for decay. Throughout this construction
+only even completions enter the count.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{blocks.pdf}
+\caption{Blocks before matching. A tipped edge is a port. Each leaf
+has three free sockets. The trees \(H_4\) and \(H_6\) use \(13/4\)
+and \(20/6\) vertices per port.}
+\label{fig:trees}
+\end{figure}
+
+\subsection{Counting boundary strings}\label{compressed}
+
+A matching sees only the bits on the free sockets of a block. To count a
+boundary string once, give it the maximum weight of any even completion.
+Independent blocks then contribute a product of maxima.
+
+An arm has a port, two leaves and an edge to a hub. Each leaf has three
+sockets. The four arms of \(H_4\) meet one hub. In \(H_6\) each of two
+adjacent hubs has three arms. For \(h=4,6\) there are \(h\) ports, \(6h\)
+sockets and \(a_h\) vertices above the leaves, where \(a_4=5,\ a_6=8\).
+Assign weight \(x^j z^M v^d\) if \(j\) sockets and \(d\) ports have bit one
+and \(M\) vertices are mixed.
+
+Parity forces the bit from each leaf to its arm. Summing over the possible
+triples of socket bits gives \(L_0=1+3zx^2\) for bit zero and
+\(L_1=x^3+3zx\) for bit one. For each ordered word
+\(c\in\{0,1,2\}^h\) of sums of the two leaf bits at each arm, put
+\(u=\sum c_i\) and \(w=2^{|\{i:c_i=1\}|}\).
+Enumerate every word \(e\in\{0,1\}^h\) of even sum on the edges to the
+hubs. In \(H_6\) the common parity of its two triples fixes the central bit.
+The port bits are \((c_i+e_i)\bmod 2\). Record their sum \(d\) and the
+number \(m\) of mixed arms and hubs. An arm is mixed for \(c_i+e_i=1,2\).
+A hub is mixed for sum two in \(H_4\), or triple sum one or two in \(H_6\).
+
+Scan the pairs into a list \(F\) ordered by increasing \(m\).
+Skip a pair if a listed pair has no larger \(m\) and no smaller \(d-m\).
+Otherwise insert it and remove the pairs it dominates by this rule.
+Add weights \(w\) for equal \((u,F)\). Define
+\[
+ W_h=\sum_{(u,w,F)}wL_0^{2h-u}L_1^u\max_{(m,d)\in F} z^m v^d,
+ \qquad R_h=\frac{W_h}{(zv)^{h/2}(1+x^2)^{3h}} .
+\]
+For \(0<zv\le1\le v\), \(W_h\) equals the sum of boundary weights
+since the maximum is attained and \(z^m v^d=(zv)^m v^{d-m}\) cannot decrease under dominance.
+
+\begin{theorem}\label{thm:dense}
+For each real \(0<x\le1\) there are \(0<z\le x^2,\ zv\le1\le v\) with
+\[
+ R_4^{499}R_6^{141}\le1-x^2/100000 .
+\]
+\end{theorem}
+\begin{proof}
+Take \(zv=N/(Cx^i)\), \(v=A/x^k\) as follows, using \(s,f\)
+to clear powers of \(x\).
+\[
+\begin{array}{c|rrrrr|cc}
+20x&N&C&i&A&k&s&f\\ \hline
+(0,9]&1&1&0&5&2&0&3\\
+(9,12]&1&6&2&2&3&3h&0\\
+(12,19]&10&151&4&1&4&4h&0\\
+(19,20]&10&151&4&1&4&4h&0
+\end{array}
+\]
+Here \(z\) is respectively \(x^2/5,x/12,10/151,10/151\), giving the
+required weight bounds. In a row \((l,r]\), set \(D=20(U+V),\ Y=lU+rV\)
+and \(T_n(x^j)=Y^j D^{n-j}\), extended linearly.
+Use \(U\ge0,V>0\) with \(D=1,\ Y=x\), obtained by taking
+\(V=(20x-l)/(20(r-l))\) and \(U=1/20-V\).
+
+Set \(n_0=k-i+2,\ n_1=3-f,\ n=10h-n_0(2h-u)-n_1u\), and form
+\begin{align*}
+ E&=T_{n_0}(CA+3Nx^{n_0}),\\
+ O&=T_{n_1}(CAx^{n_1}+3Nx^{k-i+1-f}),\\
+ B_{md}&=T_n\big(N^m C^{a_h-m}A^{a_h+d-m}x^{s+fu+km-im-kd}\big).
+\end{align*}
+All powers fit the indicated degrees by enumeration.
+Let \(\widehat B_F\) take the largest coefficient of the \(B_{md}\) at each
+index separately. For \(S=(CA)^{2h+a_h}x^s\) put
+\[
+ P_h=\sum w E^{2h-u}O^u\widehat B_F,\qquad
+ Q_h=T_{10h}\big(S(zv)^{h/2}(1+x^2)^{3h}\big).
+\]
+At the chosen point \(E=CA L_0,\ x^fO=CA L_1\) and
+\(B_{md}=(CA)^{a_h}x^{s+fu}z^m v^d\).
+Since \(U,V\ge0\), \(\widehat B_F\ge B_{md}\) for each option.
+Thus \(SW_h\le P_h\) and \(R_h\le P_h/Q_h\).
+
+Write \(P\prec Q\) for coefficientwise inequality with strict inequality
+at the pure \(V\) power. Expanding the above finite sums by polynomial
+convolution gives the following tests on the lower and upper intervals,
+respectively, with \((a,b,K)=(105333,83204,100000)\).
+\begin{align*}
+ 5D^2P_h+Y^2Q_h&\prec5D^2Q_h \qquad(h=4,6),\\
+ K(499bP_4Q_6+141aP_6Q_4)&\prec640abQ_4Q_6.
+\end{align*}
+On the lower intervals each ratio is below \(1-x^2/5\). On the upper
+intervals put \(X=KP_4/(aQ_4)\), \(Y'=KP_6/(bQ_6)\).
+Then \(499X+141Y'<640\). Applying \(\log t\le t-1\) gives
+\(X^{499}(Y')^{141}\le1\), also immediate if a factor vanishes.
+Finally \(a^{499}b^{141}/K^{640}\le99999/100000\le1-x^2/100000\).
+\end{proof}
+
+\begin{lemma}\label{lem:mixtures}
+For integers \(U\ge0,V>0\), every positive integer power of
+\(P_4^p P_6^q\) is strictly less than the same power of \(Q_4^p Q_6^q\)
+for \((p,q)=(46,13)\) on the displayed rows. For \((p,q)=(7,2)\) use the
+lower rows and the single upper row \(3/5<x\le1\) with
+\(D=5(U+V),\,Y=3U+5V\) and \((N,C,i,A,k,s,f)=(1,15,4,1,4,4h,0)\).
+\end{lemma}
+\begin{proof}
+The lower rows give \(P_h\prec Q_h\). For the single upper row
+\(10000P_4\prec10535Q_4\) and \(10000P_4P_6\prec8775Q_4Q_6\).
+Take powers five and two and use \(10535^5\,8775^2<10000^7\).
+
+For \((46,13)\) the upper comparison is
+\(K(46bP_4Q_6+13aP_6Q_4)\prec59abQ_4Q_6\) with
+\(a=105335,\ b=83200\) and \(K=100000\).
+Use the integral rule \(iX+jY\le(i+j)T\Rightarrow X^iY^j\le T^{i+j}\).
+It starts at \((0,1)\) and permits swaps and \((i,j)\mapsto(i+j,j)\)
+for \(j>0\), reaching \((46,13)\) by Euclid's algorithm.
+Indeed if \(X,Y\le T\) the conclusion is immediate. Otherwise they straddle
+\(T\), so \(XY\le T(X+Y-T)\) and the preceding rule applies to
+\(X,X+Y-T\). Take \(X=KbP_4Q_6,\ Y=KaP_6Q_4,\ T=abQ_4Q_6\).
+Cancel the positive common factors and use \(a^{46}b^{13}<K^{59}\).
+\end{proof}

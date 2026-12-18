@@ -1,0 +1,173 @@
+version: "v0.4"
+
+project:
+  name: A parity framework for approximation hardness in TSP
+  description: >-
+    Pairing stars turns a regular ternary XOR promise into a gap for
+    metric tours and paths with prescribed endpoints at every rational
+    factor from one up to but excluding 81/80. Mixing trees raises the
+    limiting factor for the labeling problem to 96552/95131. A transfer
+    theorem gives bounds for metric, graphic and two-distance costs
+    given a realization of the labels by tours or paths.
+  authors:
+    - The-Anh Vu-Le
+  responsible_maintainers:
+    - name: The-Anh Vu-Le
+      github: vltanh
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, cs.CC]
+  msc2020: ["05C45", "68Q17", "68W25", "90C27"]
+
+sources:
+  - title: A parity framework for approximation hardness in TSP
+    type: original-proof
+    relationship: other
+    note: The manuscript and proof sources are part of this repository.
+  - title: Approximation hardness for small occurrence instances of NP-hard problems
+    type: article
+    authors: [Miroslav Chlebík, Janka Chlebíková]
+    location: https://eccc.weizmann.ac.il/report/2002/073/
+    relationship: background
+    note: The paper uses Theorem 1 to interpret its XOR promise. Lean treats the promise as input.
+related_formalizations:
+  - id: https://github.com/latentspacetime/tsp-inapproximability
+    relationship: independent
+    note: Background comparison with the stratified amplifier construction. No code dependency.
+
+status:
+  scope: >-
+    The star construction gives an integer metric, a cost comparison
+    and a bound on distance-table updates. For mixed blocks Lean proves
+    the boundary identity, matching existence, disjoint packings, the
+    common-weight ceiling and a labeling gap. The transfer theorem assumes
+    assignment and order maps, component bounds and decoding costs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: Codex
+      tool_setup: >-
+        Lean 4.36.0 with kernel reduction for finite tables, separate Python
+        calculations and proof dependency checks. Automated review of the
+        mathematical arguments and the statements.
+      cost:
+        wall_time: not tracked across the original development
+        spend_usd: not tracked
+        hardware: local machine
+      prompting_notes: Compare the proof arguments and retain the strongest justified statements.
+  spend_usd: not tracked
+  notes: The maintainer specified the scope and presentation of the framework.
+
+fidelity:
+  divergences: >-
+    The paper constructs tours and paths for mixed blocks and proves the
+    component and degree bounds that supply the transfer hypotheses.
+    Lean treats mixed matchings as boundary strings with even masks.
+    The single-tree certificate uses integer homogeneous coordinates in
+    Lean and extends to real arguments on paper. The external XOR hardness
+    theorem and the polynomial-time interpretation are outside Lean.
+review:
+  status: agent-reviewed
+  reviewers:
+    - Automated mathematical review of the block counts, costs and scope
+  notes: No independent human review is claimed.
+
+alignment:
+  namespace: TSP
+  statements:
+    - source: "thm:star"
+      lean: Star.arbitrarilyLarge
+      module: Palomar.Solution
+      status: proved
+      note: All labelings, connectivity and disjoint packings.
+    - source: "thm:metric"
+      lean: Star.unboundedGap
+      module: Palomar.Solution
+      status: proved
+      note: Uniform network gap for balanced wirings.
+    - source: "thm:metric"
+      lean: Star.xorGap
+      module: Palomar.Solution
+      status: proved
+      note: Exact balancing of regular XOR and network costs.
+    - source: "thm:metric"
+      lean: Star.compareCost
+      module: Palomar.Solution
+      status: proved
+      note: Decision from an approximate connected even flow.
+    - source: "thm:metric"
+      lean: Star.metricTSP
+      module: Palomar.Solution
+      status: proved
+      note: Integer metric, Hamiltonian tours and cost test.
+    - source: "thm:metric"
+      lean: Star.ratio99
+      module: Palomar.Solution
+      status: proved
+      note: Specialization to 99/98.
+    - source: "thm:path"
+      lean: Star.pathTSP
+      module: Palomar.Solution
+      status: proved
+      note: A terminal duplicating the hub preserves costs.
+    - source: "thm:dense"
+      lean: TSP.Barrier.realDecay
+      module: Palomar.Solution
+      status: proved
+      note: Joint real decay for 499 and 141 blocks.
+    - source: "prop:barrier"
+      lean: TSP.Barrier.strictBounds
+      module: Palomar.Solution
+      status: proved
+      note: Strict lower bounds at 79/80.
+    - source: "prop:barrier"
+      lean: TSP.Barrier.commonCeiling
+      module: Palomar.Solution
+      status: proved
+      note: Obstruction for common weights.
+    - source: "thm:matching"
+      lean: Dense.mixedGraph
+      module: Palomar.Solution
+      status: proved
+      note: Minority inequality for even completions and disjoint packings.
+    - source: "compressed"
+      lean: Dense.Block.profileIdentity
+      module: Palomar.Solution
+      status: proved
+      note: The profile sum equals the sum of boundary maxima under the weight bounds.
+    - source: "lem:bill"
+      lean: Dense.Bill.billGap
+      module: Palomar.Solution
+      status: proved
+      note: The objective charges mixed vertices and failed rows. It omits connectivity.
+    - source: "lem:uniform"
+      lean: TSP.Rates.uniformDecay
+      module: Palomar.Solution
+      status: proved
+      note: Quantitative tree and star comparisons and powers.
+    - source: "lem:mixtures"
+      lean: TSP.Rates.mixture
+      module: Palomar.Solution
+      status: proved
+      note: The mixture with multiplicities 7 and 2.
+    - source: "lem:mixtures"
+      lean: TSP.Rates.weightedMixture
+      module: Palomar.Solution
+      status: proved
+      note: The mixture with multiplicities 46 and 13.
+    - source: "thm:transfer"
+      lean: TSP.Mixed.decision
+      module: Palomar.Solution
+      status: proved
+      note: Decision given a realization and approximation guarantee.
+    - source: "sec:transfer"
+      lean: TSP.Mixed.ratios
+      module: Palomar.Solution
+      status: proved
+      note: Exact baseline ratios for the listed densities.

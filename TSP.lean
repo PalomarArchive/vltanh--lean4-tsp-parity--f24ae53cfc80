@@ -21,3 +21,4 @@ public import TSP.Profiles
 public import TSP.Mean
 public import TSP.Weighted
 public import TSP.Mixed
+public import TSP.Parity

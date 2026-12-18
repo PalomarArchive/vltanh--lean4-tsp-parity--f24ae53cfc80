@@ -1,0 +1,42 @@
+\section{Introduction}
+In the metric traveling salesman problem (TSP) we seek a cyclic ordering
+of the cities minimizing the sum of consecutive distances, including the
+return. In the path version the first and last cities are prescribed and
+the return is omitted.
+
+\subsection*{The basic result}
+For every fixed \(1\le\rho<81/80\), approximating either problem
+within \(\rho\) is NP-hard, even for integer distances.
+In a signed XOR system with \(m\) rows,
+one checker per vertex of a variable graph tests the literal occurrences.
+With \(J\) checkers, the baseline cost is \(3J+4m\). Each failed row
+costs at least one extra unit after decoding. Stars give \(J=12m\), so
+the cost per row goes from \(40\) to \(40+1/2\), up to arbitrarily
+small losses. Theorems~\ref{thm:metric} and~\ref{thm:path} make these
+losses explicit. The rest of the paper asks how far one can lower \(J/m\).
+
+\subsection*{Why parity helps}
+A port is a half-edge representing an occurrence. Give every edge
+and port a bit, shared by both ends of an edge. Each vertex has four
+incidences. Call it mixed if both bits occur and call a labeling even if
+each vertex sees an even number of ones. With \(2K\) ports, \(d\) of
+them ones, the required inequality is
+\[
+             \#\{\text{mixed vertices}\}\ \ge\ \min(d,2K-d).
+\]
+The right side counts the changes needed to give the variable a consistent
+value. The star construction works for all labelings. In the metric
+reduction even degrees force even labelings, so a graph that passes
+only the even test suffices. This is where the saving comes from.
+
+\subsection*{Source promise}
+For each \(0<\epsilon<1/4\) there is a fixed \(D>0\) for which it is
+NP-hard to distinguish regular ternary XOR instances with at most
+\(\epsilon m\) failures under some assignment from instances with at
+least \((1/2-\epsilon)m\) failures under every assignment. Each variable
+occurs exactly \(D\) times \cite[Theorem 1]{occ}, using H{\aa}stad's
+gap theorem \cite{has}. We use the amplification and forced-edge approach
+to TSP \cite{cc,kls}. Nagda, Raghavan and Thakurta
+\cite{nrt} report a metric threshold of \(111/110\), and Lavergne's
+certificates \cite{lav} give \(105/104\). The parity construction charges disagreement
+through vertex counts with one rail per occurrence.

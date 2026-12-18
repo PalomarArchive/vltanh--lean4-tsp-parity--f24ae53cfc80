@@ -1,6 +1,7 @@
 name = "tsp"
 version = "0.1.0"
-defaultTargets = ["TSP", "Parity", "Palomar"]
+keywords = ["math"]
+defaultTargets = ["TSP", "Palomar"]
 
 [[require]]
 name = "mathlib"
@@ -12,9 +13,5 @@ rev = "v4.36.0"
 name = "TSP"
 
 [[lean_lib]]
-name = "Parity"
-
-[[lean_lib]]
 name = "Palomar"
-srcDir = "palomar"
-roots = ["TSPMetric.Challenge", "TSPMetric.Solution", "TSPBounds.Challenge", "TSPBounds.Solution"]
+roots = ["Palomar.Challenge", "Palomar.Solution"]

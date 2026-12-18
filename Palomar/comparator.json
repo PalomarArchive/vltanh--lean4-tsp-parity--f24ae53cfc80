@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "definition_names": [],
+  "enable_nanoda": true,
+  "theorem_names": [
+    "Star.arbitrarilyLarge",
+    "Star.unboundedGap",
+    "Star.xorGap",
+    "Star.compareCost",
+    "Star.metricTSP",
+    "Star.ratio99",
+    "Star.pathTSP",
+    "TSP.Barrier.realDecay",
+    "TSP.Barrier.strictBounds",
+    "TSP.Barrier.commonCeiling",
+    "Dense.mixedGraph",
+    "Dense.Block.profileIdentity",
+    "Dense.Bill.billGap",
+    "TSP.Rates.uniformDecay",
+    "TSP.Rates.mixture",
+    "TSP.Rates.weightedMixture",
+    "TSP.Mixed.decision",
+    "TSP.Mixed.ratios"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

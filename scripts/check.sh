@@ -7,7 +7,7 @@ python3 -I scripts/compressed.py
 python3 -I scripts/check_profiles.py
 python3 -I scripts/barrier.py
 python3 -I scripts/make_intervals.py | diff -u TSP/Intervals.lean -
-if grep -Enw 'sorry|sorryAx|admit|axiom|native_decide|implemented_by' palomar/*/Solution.lean TSP.lean Parity.lean TSP/*.lean Parity/*.lean; then
+if grep -rEnw --include='*.lean' 'sorry|sorryAx|admit|axiom|native_decide|implemented_by' Palomar/Solution.lean TSP.lean TSP; then
   echo "Review proof placeholders or external computations." >&2
   exit 1
 fi
