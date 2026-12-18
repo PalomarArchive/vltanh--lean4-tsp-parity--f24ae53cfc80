@@ -1,6 +1,15 @@
 # What the Lean development establishes
 
-Start with [Assembly.lean](TSP/Assembly.lean) for the top-level statement, then [Transfer.lean](TSP/Transfer.lean) for the exact quantifiers. The main namespace is `TSP`. No external Lean packages are required.
+The three unconditional [Palomar statements](Challenge.lean) have matching proofs in [Solution.lean](Solution.lean). See [the submission record](PALOMAR.md) for the scope of each theorem. No external Lean packages are required.
+
+## The stronger metric construction
+
+- [Profiles](TSP/Profiles.lean) enumerates the ordered arm counts and every even mask of hub connections. It derives the profile lists with their multiplicities from these choices. The list equalities use kernel computation.
+- [Compressed](TSP/Compressed.lean) defines the local coefficient envelopes and proves strict contraction for the product with exponents 7 and 2 on three intervals. The proof uses a mixed product comparison of degree 100.
+- [Mean](TSP/Mean.lean) proves a two-point weighted arithmetic–geometric mean inequality on natural numbers by an addition chain. [Weighted](TSP/Weighted.lean) applies it with exponents 46 and 13 using the two separate upper intervals in Section 15. The solution substitutes the enumerated profiles and raises the inequalities to every positive power.
+- [compressed.py](scripts/compressed.py) independently generates the Pareto lists, checks the integer comparisons and evaluates both sets of cost ratios as exact fractions. The [cross-check](scripts/check_profiles.py) compares both generated lists with the Lean tables and independently enumerates all 4,096 and 524,288 internal edge strings. All certificate comparisons are exact.
+
+These results concern the exact envelopes specified by the definitions. The interpretation of the local bit enumeration as a bound on the event of a bad matching, and the transfer to the new graph sizes in Sections 14–15, are mathematical arguments in the paper. The older conditional reduction theorems still use the single-template constants. They are separate from the submission.
 
 ## Dependency map
 
@@ -14,7 +23,7 @@ Start with [Assembly.lean](TSP/Assembly.lean) for the top-level statement, then 
 | §§11–13 | [Gadgets](TSP/Gadgets.lean) | The checker endpoint patterns under the path-cover constraints, explicit paths in both gadgets, the checker charge and the two stem deficits. |
 | §§9–13 | [Problem](TSP/Problem.lean), [Transfer](TSP/Transfer.lean), [Assembly](TSP/Assembly.lean), [Rescale](TSP/Rescale.lean) | Integer metric targets, tour and path costs, the approximation-to-decision implication, all five conditional limits, the two original special cases and the affine cost change for the strengthened triangle inequality. |
 
-## How to read the final theorem
+## Reading the separate conditional transfer theorem
 
 For a proposed ratio $p/q$ with $q>0$, set $k=2p+2q+1$. Here $k$ controls precision. It differs from the port count parameter in the paper. The source promise uses $ε=1/(42k)$. Write $D$ for the denominator of a limit $(D+1)/D$ and $M$ for the number of equations multiplied by the scaling rate.
 

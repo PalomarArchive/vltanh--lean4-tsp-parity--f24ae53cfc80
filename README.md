@@ -1,42 +1,44 @@
 # Parity graphs and approximation hardness for TSP
 
-[Research manuscript](paper/metric_tsp_69_68.pdf) · [LaTeX source](paper/metric_tsp_69_68.tex) · [Explicit decay constant](paper/quantitative.md) · [Formalization guide](PROOFS.md) · [Lean imports](TSP.lean)
+[Manuscript](paper/metric_tsp_69_68.pdf) · [Sections 14–15](paper/compressed.tex) · [Palomar submission](PALOMAR.md) · [Challenge](Challenge.lean) · [Solution](Solution.lean) · [Proof coverage](PROOFS.md)
 
-**Research status.** The paper proposes reductions for five families of traveling salesman problems. The Lean development verifies parts of the construction and proves a conditional transfer theorem for each ratio. Full graph realization, the probability estimates and the complexity-theoretic reduction still need independent verification. A successful build checks the stated Lean theorems with their hypotheses.
+The main question is how far above one the approximation hardness of symmetric metric TSP can be pushed. Section 15 of the manuscript proposes NP-hardness at every fixed ratio strictly below **8901/8770**, approximately **1.01493729**. This includes 68/67, 69/68, 99/98 and 101/100. The endpoint is open in this argument. The manuscript awaits independent review.
 
-## Question and proposed bounds
+**Palomar scope.** The selected Lean theorems prove unconditional polynomial inequalities for unbounded repetition counts. They reconstruct block profiles from bit choices and establish contraction on transformed rational intervals, including the balanced endpoint. The NP-hardness claims are paper results under review. The Lean development still lacks an end-to-end formalization of the random matching argument, the actual graph reduction and the complexity-theoretic inputs.
 
-How close to optimal can a polynomial-time algorithm always get? For each problem below the manuscript argues NP-hardness at every fixed ratio strictly below the indicated limit, for both tours and prescribed-endpoint Hamiltonian paths.
+## Proposed limiting ratios
 
-| Problem | Limit | Lean theorem in namespace TSP |
-| --- | ---: | --- |
-| Symmetric metric TSP | 69/68 | `metricTSP` |
-| Graphic TSP, maximum degree four | 153/152 | `graphicTSP` |
-| Graphic TSP, maximum degree three | 177/176 | `subcubicTSP` |
-| Distances 1 and 2, at most four unit neighbors | 403/402 | `oneTwoTSP` |
-| Distances 1 and 2, at most three unit neighbors | 411/410 | `subcubicOneTwoTSP` |
+Each column applies to tours and prescribed-endpoint paths. The metric construction uses positive integer lengths on simple subcubic graphs. For two distances the degree restriction counts neighbors at distance one.
 
-The metric threshold is about 1.014706. It includes the original targets 99/98 and 101/100. The paper also explains a weighted degree-three realization. Lean models the general metric result and the stated unweighted degree restrictions. The two-distance rescaling gives the proposed bounds $1+(2β-1)/402$ and $1+(2β-1)/410$ for the strengthened triangle inequality.
+| Problem | Single template | 7 and 2 blocks | 46 and 13 blocks |
+| --- | ---: | ---: | ---: |
+| Symmetric metric | 69/68 | 1359/1339 | **8901/8770** |
+| Graphic, degree at most four | 153/152 | 3011/2991 | **19721/19590** |
+| Graphic, subcubic | 177/176 | 871/866 | **22819/22688** |
+| Distances 1 and 2, degree at most four | 403/402 | — | — |
+| Distances 1 and 2, degree at most three | 411/410 | — | — |
 
-## Idea
+## Why the mixture helps
 
-One edge represents each literal occurrence. Complementing the selected-edge bits on negative rails exposes an even parity condition at each checker. The first template is designed so that the number of mixed vertices covers the number of occurrences changed by majority decoding. It uses ten checker pairs per equation. With a star for each equation, the limiting cost is 34 in the yes case and at least 34.5 in the no case.
+An even labeling at a four-incidence vertex has zero, two or four selected incidences. At mixed vertices exactly two are selected. A useful variable graph charges every minority port to a mixed vertex. One rail then represents each literal occurrence. Negative rails are complemented for decoding.
 
-A second template permits arbitrary bits. This matters for two-distance instances because removing a distance-two edge can leave an odd degree at either endpoint. The small subcubic checker has only two possible endpoint patterns for an internal spanning path cover. These force consistent signs wherever the tour leaves no degree deficit.
+Randomly pairing the free stubs only tests the boundary bits. Multiple internal completions of a given string survive the same matchings. Taking the maximum weight among completions before summing over strings avoids an exponential overcount. A four-port tree alone fails the large-cut test. Combining it with a six-port tree controls the product at every point. A weighted arithmetic–geometric mean inequality allows 46 four-port and 13 six-port trees per group.
 
-The proof uses fixed finite graphs chosen independently of input size. Its target is hardness on unbounded families. The ordinary weighted cut question for the earlier bi-wheel is separate.
+That group has 858 vertices and 262 ports, or 1287/131 checker pairs per source equation. The metric baseline is three units per pair plus four per equation, totaling 4385/131. The limiting no case adds half a unit per equation. Dividing gives the first ratio above. The final improvement over 7 and 2 is small. The main gain comes from counting boundary strings.
+
+The separate star template handles arbitrary, possibly odd, assignments in the two-distance construction. Rescaling gives proposed limits $1+(2β-1)/402$ and $1+(2β-1)/410$ for the strengthened triangle inequality.
 
 ## Reproduce
 
-The Lean project uses Lean 4.19.0 and its bundled standard library. With Elan installed, run these commands from the repository root.
+Use Lean 4.36.0 with the bundled standard library and Python 3.10 or later. With Elan installed, run these commands from the repository root.
 
 ```sh
+bash scripts/check.sh
 lake build
 lake env lean Audit.lean
-bash scripts/check.sh
 ```
 
-The last command requires Python 3.10 or later and standard Unix tools. It reproduces both exact logs, regenerates the Lean interval inputs and checks for proof placeholders. The Lean build can run independently of Python. The audit prints the dependencies of selected theorems. The finite reflection proofs use kernel reduction.
+The script checks the original enumerations, verifies the compressed comparisons with integer arithmetic, regenerates the baseline tables and scans the proof files for placeholders. The Lean build needs no Python. See the [submission guide](PALOMAR.md) for the independent challenge, comparator and report gates. A green workflow is evidence for its named checks only.
 
 To rebuild the paper, run the following with TeX Live, AMS article and Latin Modern installed. The three vector figures are included. Regeneration with `python3 figures.py` is optional and requires ReportLab.
 

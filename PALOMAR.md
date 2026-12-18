@@ -16,7 +16,7 @@ See the [manuscript](paper/metric_tsp_69_68.pdf), especially Sections 14 and 15,
 
 ## How to audit the claims
 
-The [challenge](Challenge.lean) imports only Std. It defines coefficient evaluation, block recurrences, the full ordered arm enumeration, Pareto pruning, the interval maps and the three propositions. The statement placeholders appear only in the challenge, as required for a separate problem file. The [solution](Solution.lean) imports the proofs independently. The checker compares their definitions. It never uses the challenge as a proof dependency.
+The [challenge](Challenge.lean) imports only Std. It defines coefficient evaluation, block recurrences, the full ordered arm enumeration, Pareto pruning, the interval maps and the three propositions. Only the separate challenge uses statement placeholders. The [solution](Solution.lean) imports the proofs independently. The checker compares their definitions. It never uses the challenge as a proof dependency.
 
 For the mixture, U and V are the theorem arguments. The transformed coordinate is (lU + rV) / (D(U+V)). The endpoint V = 0 is omitted and the right endpoint U = 0 is included. Each omitted positive endpoint is covered by the previous row. For the first row the omitted point is zero. The proof computes the profiles from ordered words and checks the stored tables for equality by kernel reduction. The upper polynomial is an envelope since the largest coefficient can come from a different completion at each index. The role of this construction in the matching argument is explained on pages 17–21.
 
