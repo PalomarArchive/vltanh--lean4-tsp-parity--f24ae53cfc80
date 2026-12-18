@@ -76,9 +76,11 @@ theorem jump_reduction (Y : Cover R) (hr : r ≤ 6) (hb : 3 ≤ b) (cap : R.Cap 
   exact Wiring.jump_realization ⟨0,pos⟩ (tally s.π) (full g) Y hr lim sz base
     (allowance F pos hk (by unfold t at *;omega)) _ _
 
+/-- Two distances with unit degree at most four below 403/402. (`prop:restricted`) -/
 theorem jump_four (p q : ℕ) (h : 402*p < 403*q) : JumpReduction p q 4 clique :=
   jump_reduction plan4 (by decide) (by decide) cap4 _ _ (by omega)
 
+/-- Two distances with unit degree at most three below 411/410. (`prop:restricted`) -/
 theorem jump_three (p q : ℕ) (h : 410*p < 411*q) : JumpReduction p q 3 cubic :=
   jump_reduction plan6 (by decide) (by decide) cap6 _ _ (by omega)
 end Fixture

@@ -23,4 +23,4 @@ The [parity construction](paper/sections/introduction.tex) assigns bits to edges
 
 ## Formal precedents
 
-[Lavergne's certificate repository](https://github.com/latentspacetime/tsp-inapproximability) includes Lean proofs and independent verifiers for metric and graphic TSP. The [Lean library](../TSP.lean) here constructs its own pairings and derives the costs from regular XOR. The [proof map](results.md) identifies the realization and complexity arguments that remain on paper.
+[Lavergne's certificate repository](https://github.com/latentspacetime/tsp-inapproximability) includes Lean proofs and independent verifiers for metric and graphic TSP. The [Lean library](../TSP.lean) here constructs its own pairings and derives the costs from regular XOR. The [proof map](results.md) links the metric constructions and cost tests to their Lean statements.

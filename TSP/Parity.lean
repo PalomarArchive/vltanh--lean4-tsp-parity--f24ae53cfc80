@@ -10,3 +10,4 @@ public import TSP.Parity.GraphLimit
 public import TSP.Parity.WeightedGap
 public import TSP.Parity.SingleMetric
 public import TSP.Parity.TwoScale
+public import TSP.Parity.GraphicGap

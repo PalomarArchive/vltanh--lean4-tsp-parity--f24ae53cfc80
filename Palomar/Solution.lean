@@ -301,3 +301,25 @@ theorem singleTours (p q : ℕ) (_hp : q ≤ p) (_hq : 0 < q) (ratio : 68*p < 69
     Board.Reduction p q 1 68 4 := by
   exact reduction p q ratio
 end Single
+
+namespace Fixture
+theorem graphicTours (p q : ℕ) (h : 30357*p < 30560*q) :
+    GraphicReduction p q 14 6 424998 4 ringCheck clique := by exact graphic_four p q h
+theorem subcubicTours (p q : ℕ) (h : 246104*p < 247525*q) :
+    GraphicReduction p q 16 14 492208 3 checker cubic := by exact graphic_three p q h
+theorem twoTours (p q : ℕ) (h : 402*p < 403*q) : JumpReduction p q 4 clique := by exact jump_four p q h
+theorem twoSubcubicTours (p q : ℕ) (h : 410*p < 411*q) : JumpReduction p q 3 cubic := by exact jump_three p q h
+end Fixture
+namespace Fixture
+open Journey Weighted
+variable {X : Type} [DecidableEq X] {cost : X → X → ℕ} {c d b q r K D m : ℕ} {Y N : Prop}
+variable [Fintype X]
+theorem scaledTours (hc : 0 < c)
+    (h : PairTest (q*c+r*(c+d)) (q*c) D b K m Y N cost) :
+    let f := stretch cost c d
+    Metric f ∧ Sharp f c d ∧ Degree f (c+d) b ∧
+    ∀ x y l, Order x y l →
+      (∀ u, Order x y u → q * fare f x l y ≤ (q+r) * fare f x u y) →
+      (Y → q*c*(K*1*4*fare cost x l y) ≤ (q*c+r*(c+d))*((K*D+2*1)*m)) ∧
+      (N → (q*c+r*(c+d))*((K*D+2*1)*m) < q*c*(K*1*4*fare cost x l y)) := by exact scaled_test hc h
+end Fixture

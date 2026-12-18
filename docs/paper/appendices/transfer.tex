@@ -2,11 +2,10 @@
 
 Let \(m>0\) be the number of signed ternary rows and \(u(\sigma)\) the
 number with an even count of true literals under assignment \(\sigma\).
-A target order is a permutation of at least three points of an integer
-metric, charged cyclically or from a prescribed start to a distinct
-prescribed end. In a graphic metric each pair \(x\ne y\) admits a unit
-step from \(x\) reducing the distance to \(y\) by one. Degree counts
-unit neighbors. Fix integers \(A\ge0,\ H>0\). Use the following constants.
+An order visits every point of an integer metric once, cyclically or
+between prescribed endpoints. Assume at least three points.
+For integers \(A\ge0,\ H>0\) use the bounds below. Degree counts
+unit neighbors.
 \[
 \begin{array}{lrrr}
 \text{Target} & D & \lambda & \nu\\ \hline
@@ -65,12 +64,16 @@ D &\text{Base}&\text{Degree condition}&\text{Row payment}\\ \hline
 and \(d_c+d_e+d_s\le 2j\).
 
 \subsection*{The comparison test}
-The precision must absorb both the price of connecting pieces and the loss in decoding.
+We need just these bounds, from assignment to order on the left
+and from order to assignment on the right.
+\[
+ HC(o)\le Dm+42Hu+Hm/k,\qquad Dm+2Hu\le HC(o)+Hm/k.
+\]
 
 \begin{proposition}\label{prop:transfer}
 For nonnegative integers \(p,q\) with \(pD<q(D+H)\), set
-\(k=2H(p+q)+1\). Given a realization at precision \(k\), suppose an
-order \(o\) satisfies \(qC(o)\le pC(o')\) for every order \(o'\).
+\(k=2H(p+q)+1\). Given these bounds at precision \(k\), suppose
+\(o\) satisfies \(qC(o)\le pC(o')\) for every order \(o'\).
 The test
 \[
  qkH C(o)\le p(kD+2H)m
@@ -80,28 +83,24 @@ assignment has \(42k u+m\ge21km\).
 \end{proposition}
 
 \begin{proof}[Proof of Proposition~\ref{prop:transfer}]\leavevmode\phantomsection\label{proof:prop:transfer}
-Since \(\lambda+4\nu\le42\), the trace gives an order with
-\(HC\le Dm+42Hu+Hm/k\). The yes promise and the approximation
-inequality imply acceptance.
+The trace implies the first bound since \(\lambda+4\nu\le42\).
+The yes promise gives \(kHC\le(kD+2H)m\) for this order, so the
+approximation passes the test.
 
-Conversely set each variable to its normalized majority, breaking ties
-in favor of true. The permutation of slots ensures that the number of
-changes from the selected bits to the resulting literal values equals
-the sum of the minority counts. A failed row had even \(h\) or a changed
-slot. Thus \(u\) is at most the number of even rows plus the mixed count.
+Conversely, round to a normalized majority bit, breaking ties
+arbitrarily. The slot permutation makes the number of changes exactly
+the sum of the minority counts. Each failure had even \(h\) or a
+changed slot, so \(u\) is at most the even row count plus the mixed count.
 
 In the ledger, substituting the degree bounds for \(s=1,2\) gives
 row payments at least \(8,10,16\), respectively by model, plus two
 when \(h\) is even. These and the checker payments, with the subdivision
 total and \(HJ=Am\), give \(HB\ge Dm+2Hu\). For jumps the same inequality
-follows from \(u\le2j\). The no promise gives \(km\le2ku+m\), hence
+follows from \(u\le2j\). Since \(B\le C(o)+m/k\), the second bound follows.
+The no promise gives \(km\le2ku+m\), hence
 \(kH C(o)+2Hm\ge k(D+H)m\). Finally \(pD+1\le q(D+H)\) implies
 \(p(kD+2H)+2Hq<qk(D+H)\), forcing rejection.
 \end{proof}
-
-With two distances the thresholds are \(403/402\) and \(411/410\).
-Any class containing the composed construction, solver and test
-must therefore admit a decision procedure for the promise.
 
 \subsection*{Strengthened triangle inequality}
 Following \cite{lsz}, take \(H=1\) and replace off-diagonal lengths

@@ -74,6 +74,7 @@ def Sharp (cost : X → X → ℕ) (c d : ℕ) :=
   ∀ x y z, x ≠ y → y ≠ z → x ≠ z →
     2*(c+d)*cost x z ≤ (2*c+d)*(cost x y + cost y z)
 
+/-- Preserve the decision test under the strengthened triangle inequality. (`prop:restricted`) -/
 theorem scaled_test (hc : 0 < c)
     (h : PairTest (q*c+r*(c+d)) (q*c) D b K m Y N cost) :
     let f := stretch cost c d

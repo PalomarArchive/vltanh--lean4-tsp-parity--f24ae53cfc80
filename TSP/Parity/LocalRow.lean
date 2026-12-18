@@ -15,7 +15,7 @@ def clique : Row 4 6 where
 
 def cubic : Row 6 7 where
   link := ![(0,1),(0,5),(1,4),(2,4),(2,5),(3,4),(3,5)]
-  port := fun j => j.elim 3 (fun i => ⟨i.val,by omega⟩)
+  port := fun j => j.elim 3 (fun i => i.castSucc.castSucc.castSucc)
 
 def route4 (t : Star.Triple) : Fin 6 → ℕ :=
   if t 0 then
@@ -48,6 +48,15 @@ def plan6 : Cover cubic where
 def middle : Stem 1 0 where
   link := Fin.elim0
   port := fun _ => 0
+
+/-- Each side of the cycle is a forced path of length three. -/
+def ringCheck : Check 6 6 where
+  link := ![(0,2),(2,3),(3,1),(0,4),(4,5),(5,1)]
+  port := fun i => if i.1 then 0 else 1
+
+def street : Stem 4 3 where
+  link := ![(0,1),(1,2),(2,3)]
+  port := fun b => if b then 0 else 3
 
 theorem mid (f : Fin 0 → ℕ) (p : Bool → ℕ) (i) :
     middle.degree f p i = p true + p false := by

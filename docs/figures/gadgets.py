@@ -1,7 +1,8 @@
 """Draw the block and gadget diagrams with ReportLab."""
+from reportlab import rl_config
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
-from math import hypot
+rl_config.useA85 = False
 navy='#132D47'
 green='#006E67'
 red='#9E481F'
@@ -18,12 +19,6 @@ def dot(x,y,color=navy,r=4):
     c.setFillColor(HexColor(color));c.circle(x,H-y,r,stroke=0,fill=1)
 def lab(x,y,s,color=navy,sz=10,b=''):
     c.setFont('Helvetica'+b,sz);c.setFillColor(HexColor(color));c.drawCentredString(x,H-y,s)
-def pack(x,y,X,Y,m):
-    L=hypot(X-x,Y-y)
-    nx,ny=(Y-y)/L,(x-X)/L
-    for j in range(m):
-        dx,dy=nx*(j-(m-1)/2)*3.3,ny*(j-(m-1)/2)*3.3
-        edge(x+dx,y+dy,X+dx,Y+dy,red,1.6)
 begin('block',142)
 for x in (42,136,230,324,418):
     if x<418:edge(x,65,x+94,65)
@@ -49,13 +44,18 @@ for x,l in zip((42,136,230,324,418),('A1','C1','A2','C2','A3')):
 c.save()
 begin('gadgets',123)
 lab(70,11,'Checker pair',navy,10,'-Bold')
-for x,X,s in [(45,10,'+'),(95,130,'-')]:
-    for y in (40,82):edge(x,61,X,y,green,1.5)
-    lab(x,50,s,navy,13,'-Bold')
-    dot(x,61,navy)
-pack(45,61,95,61,2)
-for x in [45,95]:dot(x,61)
-lab(70,110,'Two unit forced edges',gray,9)
+for y in (36,86):
+    edge(40,61,55,y,red,1.6)
+    edge(55,y,85,y,red,1.6)
+    edge(85,y,100,61,red,1.6)
+    for x in (55,85):
+        dot(x,y)
+for x,X,s in [(40,9,'+'),(100,131,'-')]:
+    for y in (40,82):
+        edge(x,61,X,y,green,1.5)
+    lab(x,49,s,navy,13,'-Bold')
+    dot(x,61)
+lab(70,110,'Six-cycle',gray,9)
 lab(218,11,'Metric equation',navy,10,'-Bold')
 lab(382,11,'Graphic equation',navy,10,'-Bold')
 for x in [204,365]:
@@ -71,7 +71,12 @@ for x in [204,365]:
     edge(x+28,61,x+75,61,red,2.0)
     for y in (29,61,93):dot(x-18,y)
     dot(x+28,61)
-    lab(x+54,53,'2' if x==204 else '3',red,10,'-Bold')
+    if x == 365:
+        for i in range(1,5):
+            dot(x+28+9.4*i,61,navy,2.7)
+        lab(x+54,50,'Stem',red,9,'-Bold')
+    else:
+        lab(x+54,53,'2',red,10,'-Bold')
 lab(219,110,'Star with half-unit arms',gray,9)
 lab(382,110,'Unit complete graph',gray,9)
 c.save()

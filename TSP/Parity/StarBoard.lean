@@ -86,18 +86,20 @@ theorem stub_sign (T : Template k) (b : Bool) (i : Fin k) (j l : I) :
   · simp only [sign,stub,Bool.false_eq_true,↓reduceIte,T.common _,Equiv.apply_symm_apply]; rfl
   rfl
 
+theorem sign_balanced (T : Template k) : Board.Balanced (shape T.π) (sign T) := by
+  have h : ∀ (v : Bool) (t : Triple), v.toNat + count3 t = 2 → ∀ b : Bool,
+      (v == b).toNat + count3 (fun j => t j == b) = 2 := by decide
+  rintro b ⟨d,i,_|j⟩
+  · simp only [shape,load,Fin.sum_univ_three]
+    exact h _ _ ((T.balanced d).1 i) b
+  simp only [shape,load,Fin.sum_univ_three,stub_sign]
+  exact h _ _ ((T.balanced d).2.1 i j) b
+
 def signing (T : Template k) : Board.Signed (shape T.π) k where
   sign := sign T
   slots := T.slots
   polarity := T.polarity
-  balanced := by
-    have h : ∀ (v : Bool) (t : Triple), v.toNat + count3 t = 2 → ∀ b : Bool,
-        (v == b).toNat + count3 (fun j => t j == b) = 2 := by decide +kernel
-    rintro b ⟨d,i,_|j⟩
-    · simp only [shape,load,Fin.sum_univ_three]
-      exact h _ _ ((T.balanced d).1 i) b
-    simp only [shape,load,Fin.sum_univ_three,stub_sign]
-    exact h _ _ ((T.balanced d).2.1 i j) b
+  balanced := sign_balanced T
 
 theorem sparse {T : Template k} (thin : Thin T.π B) (v : Bool) :
     Board.Sparse (shape T.π) (fun e => (signing T).sign e == v) B k := by

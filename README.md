@@ -48,8 +48,11 @@ The Challenge states the bounds independently of the proof library. The Solution
 | `TSP.Parity.PortGraph.graphBound`, `TSP.Parity.PortGraph.graphCeiling` | The minority inequality and sublinear vertex-disjoint cycle packing force asymptotic density at least $3/2$ and a factor at most $36/35$. |
 | `TSP.Parity.frameworkBound` | For $P$ ports, $V$ vertices and disjoint collision packing bounded by $b$, the incidence conditions imply $3P \le 2V+48+20b$. |
 | `TSP.Mixed.decision`, `TSP.Mixed.ratios` | Given a realization, a cost test transfers the promise to metric, graphic and two-distance instances at the corresponding ratios. |
+| `Fixture.graphicTours`, `Fixture.subcubicTours` | [Graphic tours and prescribed paths](TSP/Parity/GraphicGap.lean) give $30560/30357$ at degree four and $247525/246104$ at degree three. |
+| `Fixture.twoTours`, `Fixture.twoSubcubicTours` | [Distances one and two](TSP/Parity/JumpGap.lean) give $403/402$ at unit degree four and $411/410$ at unit degree three. |
+| `Fixture.scaledTours` | [Affine rescaling](TSP/Parity/TwoScale.lean) gives the corresponding factors for a strengthened triangle inequality. |
 
-Lean constructs the metric reductions for stars, three-port trees and mixed trees. The [two-distance reductions](TSP/Parity/JumpGap.lean) give $403/402$ at degree four and $411/410$ at degree three. The [graphic constructions](docs/paper/appendices/applications.tex) are proved on paper. The NP-hardness interpretation uses the external XOR theorem and polynomial-time arguments on paper.
+Lean starts from the regular XOR promise. The NP-hardness interpretation uses the external XOR theorem and the polynomial running time arguments in the paper.
 
 ## Proof outline
 

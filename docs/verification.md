@@ -10,7 +10,7 @@ Run the checks from the repository root with Elan, Python 3 and bubblewrap on Li
 | `lake build` | Compile the proof library and Palomar modules. |
 | `bash scripts/check.sh` | Recompute the integer bounds, profile counts and interval tables. Scan the library and Solution for proof placeholders. |
 | `lake env lean scripts/Audit.lean` | Check axiom dependencies of all library and Solution declarations and write `.lake/route_deps.tsv`. |
-| `python3 scripts/check_sync.py` | Compare the recorded dependencies with proof citations in the manuscript and check coverage of the comparison targets. |
+| `python3 scripts/check_sync.py` | Compare proof citations with the recorded dependencies. Check comparison targets, reduced factors, decimals and percentage gaps. |
 | `lake env lake comparator --config=Palomar/comparator.json` | Compare statements and replay the proofs with Lean and NanoDa. |
 
 The audit and Comparator permit `propext`, `Classical.choice` and `Quot.sound`. The [Challenge](../Palomar/Challenge.lean) imports Mathlib and uses `sorry` for the comparison targets. The [Solution](../Palomar/Solution.lean) imports the proof library. The [result map](results.md) distinguishes the explicit metric construction from the transfer theorem with realization hypotheses.

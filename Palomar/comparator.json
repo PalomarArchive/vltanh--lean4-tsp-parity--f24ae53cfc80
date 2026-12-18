@@ -29,7 +29,12 @@
     "TSP.Rates.mixture",
     "TSP.Rates.weightedMixture",
     "TSP.Mixed.decision",
-    "TSP.Mixed.ratios"
+    "TSP.Mixed.ratios",
+    "Fixture.graphicTours",
+    "Fixture.subcubicTours",
+    "Fixture.twoTours",
+    "Fixture.twoSubcubicTours",
+    "Fixture.scaledTours"
   ],
   "permitted_axioms": [
     "propext",

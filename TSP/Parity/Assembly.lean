@@ -51,7 +51,7 @@ def link : Road n m e u h V E P L → City n m c r s V L × City n m c r s V L
   | .inr (.inr (.inr (.inr (l,j)))) => (stem l (S.link j).1,stem l (S.link j).2)
 
 def graph : Net (City n m c r s V L) (Road n m e u h V E P L) :=
-  ⟨fun j => (w.link C R S j).1,fun j => (w.link C R S j).2,fun _ => 1,fun _ => by decide⟩
+  ⟨fun j => (w.link C R S j).1,fun j => (w.link C R S j).2,fun _ => 1,fun _ => Nat.zero_lt_one⟩
 
 variable (f : Road n m e u h V E P L → ℕ)
 def cp (x : Fin n) (v : V) (b : Bool × Bool) := f (rail x (w.pin.wire v b.1 b.2))

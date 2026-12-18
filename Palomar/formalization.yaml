@@ -7,8 +7,9 @@ project:
     tours and paths with prescribed endpoints. The cost tests apply
     below 81/80, 69/68 and 96552/95131 respectively, including 68/67 for the
     mixed trees. Weighted graphs of maximum degree three preserve these
-    tests. Two-distance instances give 403/402 at degree four and 411/410
-    at degree three.
+    tests. Graphic instances give 30560/30357 at degree four and
+    247525/246104 at degree three. With distances one and two the
+    corresponding factors are 403/402 and 411/410.
     The minority inequality and sublinear vertex-disjoint cycle packing
     limit the asymptotic metric factor to 36/35.
   authors:
@@ -44,8 +45,9 @@ status:
     size bounds, tour and path gaps, and comparison tests. Each tree
     proof includes signing, packing, connection and decoding. An integer
     scaling gives graphs of maximum degree three. The density
-    bound starts from the loopless variable graph. The restricted
-    transfer assumes assignment and order maps and their cost bounds.
+    bound starts from the loopless variable graph. For graphic and two-distance
+    metrics the proofs route occurrences, construct the graph and
+    derive the cost test for tours and prescribed paths.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -69,8 +71,7 @@ automation:
 
 fidelity:
   divergences: >-
-    The graphic realizations are on paper. Lean starts
-    from the regular XOR promise.
+    Lean starts from the regular XOR promise.
     The source hardness theorem and machine complexity are external.
 review:
   status: agent-reviewed
@@ -211,3 +212,28 @@ alignment:
       module: Palomar.Solution
       status: proved
       note: Exact baseline ratios for the listed densities.
+    - source: "prop:restricted"
+      lean: Fixture.graphicTours
+      module: Palomar.Solution
+      status: proved
+      note: Graphic tours and prescribed paths below 30560/30357 at degree four.
+    - source: "prop:restricted"
+      lean: Fixture.subcubicTours
+      module: Palomar.Solution
+      status: proved
+      note: Subcubic graphic tours and prescribed paths below 247525/246104.
+    - source: "prop:restricted"
+      lean: Fixture.twoTours
+      module: Palomar.Solution
+      status: proved
+      note: Distances one and two below 403/402 at unit degree four.
+    - source: "prop:restricted"
+      lean: Fixture.twoSubcubicTours
+      module: Palomar.Solution
+      status: proved
+      note: Distances one and two below 411/410 at unit degree three.
+    - source: "prop:restricted"
+      lean: Fixture.scaledTours
+      module: Palomar.Solution
+      status: proved
+      note: The affine change of distances gives the strengthened triangle inequality and the transformed test.

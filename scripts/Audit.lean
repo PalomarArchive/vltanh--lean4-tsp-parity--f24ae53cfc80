@@ -50,10 +50,13 @@ import all TSP.Parity.Close
 import all TSP.Parity.Compare
 import all TSP.Parity.Components
 import all TSP.Parity.Connect
+import all TSP.Parity.Connected
 import all TSP.Parity.Contraction
 import all TSP.Parity.Cost
 import all TSP.Parity.Count
+import all TSP.Parity.Credits
 import all TSP.Parity.CubicCheck
+import all TSP.Parity.Cyclic
 import all TSP.Parity.Decision
 import all TSP.Parity.Degree
 import all TSP.Parity.DenseCount
@@ -75,9 +78,19 @@ import all TSP.Parity.GraphCycles
 import all TSP.Parity.GraphLabels
 import all TSP.Parity.GraphLimit
 import all TSP.Parity.GraphTable
+import all TSP.Parity.GraphicAssign
+import all TSP.Parity.GraphicBill
+import all TSP.Parity.GraphicGap
+import all TSP.Parity.GraphicLocal
+import all TSP.Parity.GraphicMetric
+import all TSP.Parity.GraphicPlan
+import all TSP.Parity.GraphicRead
+import all TSP.Parity.GraphicRow
+import all TSP.Parity.GraphicTest
 import all TSP.Parity.Groups
 import all TSP.Parity.Incidence
 import all TSP.Parity.Islands
+import all TSP.Parity.Join
 import all TSP.Parity.Jump
 import all TSP.Parity.JumpGap
 import all TSP.Parity.JumpMetric
@@ -127,6 +140,7 @@ import all TSP.Parity.Sockets
 import all TSP.Parity.Source
 import all TSP.Parity.Spec
 import all TSP.Parity.StarBoard
+import all TSP.Parity.Strip
 import all TSP.Parity.Subdivision
 import all TSP.Parity.TreeIncidence
 import all TSP.Parity.TreeLabels
@@ -138,6 +152,7 @@ import all TSP.Parity.UnitAssign
 import all TSP.Parity.UnitNet
 import all TSP.Parity.UnitPieces
 import all TSP.Parity.UnitRead
+import all TSP.Parity.UnitShortest
 import all TSP.Parity.UnitSimple
 import all TSP.Parity.Weighted
 import all TSP.Parity.WeightedGap
@@ -183,13 +198,24 @@ meta def paperResults : List (String × Name) :=
    ("Terminal distances", ``Board.paths),
    ("Mixed metric reduction", ``Dense.Tree.reduction),
    ("Labeling gap", ``Dense.Bill.reduction),
+   ("Order comparison", ``Fixture.transfer),
+   ("Degree four graphic", ``Fixture.graphic_four),
+   ("Degree three graphic", ``Fixture.graphic_three),
+   ("Degree four jumps", ``Fixture.jump_four),
+   ("Degree three jumps", ``Fixture.jump_three),
+   ("Affine distances", ``Fixture.scaled_test),
    ("Routing", ``Routing.placement),
    ("Transfer", ``TSP.Mixed.transfer),
    ("Real intervals", ``TSP.Rates.realUniformDecay),
    ("Individual blocks", ``TSP.Rates.uniformDecay)]
 
 meta def solutionResults : List Name :=
-  [``TSP.Rates.uniformDecay,
+  [``Fixture.graphicTours,
+   ``Fixture.subcubicTours,
+   ``Fixture.twoTours,
+   ``Fixture.twoSubcubicTours,
+   ``Fixture.scaledTours,
+   ``TSP.Rates.uniformDecay,
    ``TSP.Rates.realUniformDecay,
    ``TSP.Rates.mixture,
    ``TSP.Rates.weightedMixture,
