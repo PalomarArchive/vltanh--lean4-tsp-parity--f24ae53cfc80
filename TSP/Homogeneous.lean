@@ -15,6 +15,8 @@ def ev (x y : Nat) : Poly → Nat
   | [] => 0
   | a :: t => a * x ^ t.length + y * ev x y t
 
+theorem ev_cons (x y a : Nat) (t : Poly) : ev x y (a :: t) = a * x ^ t.length + y * ev x y t := rfl
+
 def plus : Poly → Poly → Poly
   | a :: p, b :: q => (a+b) :: plus p q
   | _, _ => []
@@ -144,7 +146,7 @@ theorem ev_times (x y b : Nat) (q p : Poly) :
   | cons i t ih =>
     rw [times, ev_plus _ _ _ _ (by simp only [len_scale, List.length_append,
       List.length_cons, List.length_replicate, len_times]; omega), ev_scale, ev_pad,
-      ev x y  (0 :: _), ih, Nat.zero_mul, Nat.zero_add, ev x y (i :: _), Nat.add_mul]
+      ev_cons x y 0 _, ih, Nat.zero_mul, Nat.zero_add, ev_cons x y i _, Nat.add_mul]
     ac_rfl
 
 def square : Poly → Poly
@@ -174,11 +176,13 @@ theorem strict (x y : Nat) (hy : 0 < y) (p q : Poly) (ok : below p q = true) :
           (a::p).length = (b::q).length ∧ ev x y (a::p) < ev x y (b::q) := by
         obtain ⟨he, hlt⟩ := ih q hrec
         simp only [List.length_cons, ev, he]
-        exact ⟨rfl, Nat.add_lt_add_of_le_of_lt (Nat.mul_le_mul_right _ hle)
+        exact ⟨True.intro, Nat.add_lt_add_of_le_of_lt (Nat.mul_le_mul_right _ hle)
           (Nat.mul_lt_mul_of_pos_left hlt hy)⟩
       cases p <;> cases q <;> simp only [below, Bool.and_eq_true, decide_eq_true_eq] at ok
       · simpa [ev] using ok
-      all_goals exact step ok.1 ok.2
+      · cases ok.2
+      · cases ok.2
+      · exact step ok.1 ok.2
 
 /-- This theorem turns a Boolean coefficient check into a strict
     inequality for every natural pair, including the upper endpoint x = 0. -/
