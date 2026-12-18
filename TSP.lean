@@ -9,3 +9,4 @@ import TSP.Transfer
 import TSP.Gadgets
 import TSP.Amplifier
 import TSP.Completeness
+import TSP.Tail

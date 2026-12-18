@@ -15,7 +15,7 @@ def selected (i : Nat) := 2-i
     at the exposed ends and no complete cycle is present. -/
 theorem checker_cover (a b c d e f g h i : Nat)
     (ha : a ≤ 1) (hb : b ≤ 1) (hc : c ≤ 1) (hd : d ≤ 1)
-    (he : e ≤ 1) (hf : f ≤ 1) (hg : g ≤ 1) (hh : h ≤ 1) (hi : i ≤ 1)
+    (_he : e ≤ 1) (hf : f ≤ 1) (hg : g ≤ 1) (_hh : h ≤ 1) (_hi : i ≤ 1)
     (d4 : a+b = 2) (d5 : c+d+i = 2) (d6 : d+e+h = 2) (d7 : f+g = 2)
     (cycleL : a+b+c+d+h < 5) (cycleR : e+f+g+i+d < 5) (exposed : c+e+h+i < 4) :
     (a+h = 1 ∧ g+i = 1 ∧ b+c = 2 ∧ e+f = 2) ∨

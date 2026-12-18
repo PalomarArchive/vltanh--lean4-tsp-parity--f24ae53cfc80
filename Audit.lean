@@ -25,3 +25,4 @@ import TSP
 #print axioms TSP.Amp.choose
 #print axioms TSP.Encode.Trace.scaled
 #print axioms TSP.Encode.beta_cost
+#print axioms TSP.Amp.choose_of_decay
