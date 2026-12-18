@@ -7,3 +7,7 @@ import TSP
 #print axioms TSP.Cert.starHigh
 #print axioms TSP.Wiring.sound
 #print axioms TSP.Wiring.jump_bound
+#print axioms TSP.Block.lowTreeExpansion
+#print axioms TSP.Block.highTreeExpansion
+#print axioms TSP.Block.lowStarExpansion
+#print axioms TSP.Block.highStarExpansion
