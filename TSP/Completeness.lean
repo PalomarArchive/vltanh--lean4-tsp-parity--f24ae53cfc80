@@ -60,7 +60,7 @@ theorem Trace.upper {f : Family} {m u : Nat} (z : Trace f m u) :
   have h := z.parts
   have hh := z.localBound
   have := z.connect
-  cases f <;> simp only [Family.D, reduceCtorEq, false_or, or_false, true_or,
+  cases f <;> simp only [Family.D, reduceCtorEq, false_or, or_false,
     ite_true, ite_false] at * <;> omega
 
 theorem Trace.long_cost {f : Family} {m u : Nat} (z : Trace f m u) :

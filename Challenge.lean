@@ -31,6 +31,17 @@ def times (b : Nat) (q : Poly) : Poly → Poly
   | [] => List.replicate q.length 0
   | a :: t => plus (scale a ((b :: q) ++ List.replicate t.length 0)) (0 :: times b q t)
 
+def line (a b : Nat) (p : Poly) : Poly :=
+  plus (scale a (p ++ [0])) (0 :: scale b p)
+
+def lp (a b : Nat) : Nat → Poly
+  | 0 => [1]
+  | n+1 => line a b (lp a b n)
+
+def change (c d a b : Nat) : Poly → Poly
+  | [] => []
+  | i :: t => plus (scale i (lp c d t.length)) (line a b (change c d a b t))
+
 end TSP.Hom
 
 namespace TSP.Block
@@ -130,6 +141,140 @@ theorem uniformDecay (u v : Nat) (hv : 0 < v) :
       List.replicate 10 0) (2*u+2*v) (u+2*v) ∧
     decay (star true) (scale 256 (binomial 9) ++ List.replicate 10 0) (5*u+5*v) (3*v) ∧
     decay (star false) (scale (32^5) (binomial 9)) (5*u+5*v) (3*u+5*v) := by
+  sorry
+
+end TSP.Rates
+
+/-! A compressed upper bound on the weighted count of distinct boundary strings.
+    Each profile gives the number of odd leaves, multiplicity, and Pareto list
+    of (mixed upper vertices, selected ports). See scripts/compressed.py. -/
+namespace TSP.Mix
+open TSP.Hom TSP.Block
+
+abbrev Profile := Nat × Nat × List (Nat × Nat)
+
+def shapes4 : List Profile := [
+  (0, 1, [(0, 0)]),
+  (1, 8, [(1, 1)]),
+  (2, 4, [(1, 0), (2, 2), (3, 4)]),
+  (2, 24, [(2, 2)]),
+  (3, 24, [(2, 1), (3, 3)]),
+  (3, 32, [(3, 3)]),
+  (4, 6, [(1, 2), (2, 4)]),
+  (4, 48, [(3, 2), (4, 4)]),
+  (4, 16, [(4, 4)]),
+  (5, 24, [(2, 3)]),
+  (5, 32, [(3, 1), (4, 3)]),
+  (6, 4, [(1, 4)]),
+  (6, 24, [(2, 2), (3, 4)]),
+  (7, 8, [(1, 3)]),
+  (8, 1, [(0, 4)])]
+
+def shapes6 : List Profile := [
+  (0, 1, [(0, 0)]),
+  (1, 12, [(1, 1)]),
+  (2, 6, [(1, 0), (2, 2), (5, 6)]),
+  (2, 60, [(2, 2)]),
+  (3, 60, [(2, 1), (3, 3)]),
+  (3, 160, [(3, 3)]),
+  (4, 6, [(1, 2), (4, 6)]),
+  (4, 9, [(2, 2), (3, 4), (4, 6)]),
+  (4, 216, [(3, 2), (4, 4)]),
+  (4, 24, [(3, 2), (6, 6)]),
+  (4, 240, [(4, 4)]),
+  (5, 48, [(2, 3)]),
+  (5, 72, [(3, 3), (4, 5)]),
+  (5, 144, [(4, 3)]),
+  (5, 336, [(4, 3), (5, 5)]),
+  (5, 192, [(5, 5)]),
+  (6, 20, [(2, 4), (3, 6)]),
+  (6, 72, [(3, 2), (4, 4), (5, 6)]),
+  (6, 144, [(3, 4)]),
+  (6, 144, [(4, 4)]),
+  (6, 288, [(5, 4)]),
+  (6, 192, [(5, 4), (6, 6)]),
+  (6, 64, [(6, 6)]),
+  (7, 48, [(2, 3), (3, 5)]),
+  (7, 72, [(3, 5)]),
+  (7, 288, [(4, 3), (5, 5)]),
+  (7, 192, [(4, 5)]),
+  (7, 192, [(5, 1), (6, 5)]),
+  (8, 6, [(1, 4), (2, 6)]),
+  (8, 9, [(2, 6)]),
+  (8, 144, [(3, 4)]),
+  (8, 96, [(3, 4), (4, 6)]),
+  (8, 144, [(4, 2), (5, 4), (6, 6)]),
+  (8, 96, [(4, 2), (5, 6)]),
+  (9, 60, [(2, 5)]),
+  (9, 160, [(3, 3), (4, 5)]),
+  (10, 6, [(1, 6)]),
+  (10, 36, [(2, 4)]),
+  (10, 24, [(2, 4), (3, 6)]),
+  (11, 12, [(1, 5)]),
+  (12, 1, [(0, 6)])]
+
+structure Row where
+  lo : Nat
+  hi : Nat
+  den : Nat
+  c : Nat
+  i : Nat
+  a : Nat
+  k : Nat
+
+def first : Row := ⟨0,9,20,1,0,5,2⟩
+def middle : Row := ⟨9,12,20,6,2,2,3⟩
+def last : Row := ⟨3,5,5,15,4,1,4⟩
+
+def tr (r : Row) (p : Poly) := change r.den r.den r.lo r.hi p
+def powP (p : Poly) (n : Nat) := Nat.rec (motive := fun _ => Poly) [1] (fun _ q => mul p q) n
+
+def nodes (h : Nat) := h + (if h = 4 then 1 else 2)
+def shift (h : Nat) (r : Row) := if r.lo = 0 then 0 else r.k*h
+def remove (r : Row) := if r.lo = 0 then 3 else 0
+
+def upper (h : Nat) (r : Row) (f : Profile) : Poly :=
+  let u := f.1
+  let cut := remove r
+  let n0 := r.k-r.i+2
+  let n1 := 3-cut
+  let n := 10*h - n0*(2*h-u) - n1*u
+  let z := r.c*r.a
+  let even := tr r (plus (mono n0 0 z) (mono n0 n0 3))
+  let odd := tr r (plus (mono n1 n1 z) (mono n1 (r.k-r.i+1-cut) 3))
+  let option (md : Nat × Nat) :=
+    let m := md.1
+    let d := md.2
+    let e := shift h r + cut*u + r.k*m - r.i*m - r.k*d
+    let c := r.c^(nodes h-m)*r.a^(nodes h+d-m)
+    tr r (mono n e c)
+  let best := f.2.2.foldr (fun md prev => List.zipWith Nat.max (option md) prev)
+    (List.replicate (n+1) 0)
+  scale f.2.1 (mul (mul (powP even (2*h-u)) (powP odd u)) best)
+
+def top (h : Nat) (r : Row) : Poly :=
+  (if h = 4 then shapes4 else shapes6).foldr
+    (fun f p => plus (upper h r f) p) (List.replicate (10*h+1) 0)
+
+def base (h : Nat) (r : Row) : Poly :=
+  let e := shift h r - r.i*(h/2)
+  let c := (r.c*r.a)^(2*h+nodes h)/r.c^(h/2)
+  tr r (mul (mono (4*h) e c) (binomial (3*h)))
+
+def rate (r : Row) (x y : Nat) : Prop :=
+  ∀ n : Nat, 0 < n →
+    (ev x y (top 4 r) ^ 7 * ev x y (top 6 r) ^ 2)^n <
+    (ev x y (base 4 r) ^ 7 * ev x y (base 6 r) ^ 2)^n
+
+end TSP.Mix
+
+namespace TSP.Rates
+open TSP.Mix
+
+/-- Each of the three transformed envelopes gives strict decay for every
+    positive power of the seven-to-two product, including the last endpoint. -/
+theorem mixture (x y : Nat) (hy : 0 < y) :
+    rate first x y ∧ rate middle x y ∧ rate last x y := by
   sorry
 
 end TSP.Rates

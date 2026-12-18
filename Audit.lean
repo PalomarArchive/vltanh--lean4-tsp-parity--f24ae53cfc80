@@ -4,6 +4,7 @@ public import TSP
 public import Solution
 
 #print axioms TSP.Rates.uniformDecay
+#print axioms TSP.Rates.mixture
 
 #print axioms TSP.Checker.penalty
 #print axioms TSP.Equation.clique

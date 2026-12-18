@@ -3,9 +3,12 @@ project:
   description: >-
     The weighted enumerators of a ten-vertex parity tree and a star of triples
     satisfy a uniform quadratic deficit on four rational intervals. The bounds
-    hold for every power and include the endpoint one. This is the analytic
-    certificate inside the parity graph construction. The submitted theorem
-    makes no complexity assumption and claims no NP-hardness theorem.
+    hold for every power and include the endpoint one. In a second result,
+    explicit envelopes for four- and six-port blocks contract jointly in
+    the proportion seven to two over three intervals. Each selected theorem
+    is unconditional. The entry covers the polynomial inequalities. The
+    combinatorial derivation of the profile lists, probabilistic graph
+    construction and complexity reduction are outside its scope.
   authors:
     - The-Anh Vu-Le
   responsible_maintainers:
@@ -17,7 +20,7 @@ classification:
 sources:
   - type: original-proof
     relationship: other
-    title: Explicit quadratic margins for two parity block enumerators
+    title: Quadratic margins and joint decay of parity block enumerators
 automation:
   methods:
     - method: agent

@@ -1,6 +1,6 @@
 module
 
-public import TSP.Block
+public import TSP.Compressed
 public import TSP.Quantitative
 
 @[expose] public section
@@ -45,5 +45,16 @@ theorem uniformDecay (u v : Nat) (hv : 0 < v) :
   · simpa only [Nat.one_mul] using treeHighMargin u v hv
   · simpa only [Nat.zero_mul, Nat.zero_add] using starLowMargin u v hv
   · exact starHighMargin u v hv
+
+end TSP.Rates
+
+namespace TSP.Rates
+open TSP.Mix
+
+/-- Each of the three transformed envelopes gives strict decay for every
+    positive power of the seven-to-two product, including the last endpoint. -/
+theorem mixture (x y : Nat) (hy : 0 < y) :
+    rate first x y ∧ rate middle x y ∧ rate last x y := by
+  exact compressedDecay x y hy
 
 end TSP.Rates
