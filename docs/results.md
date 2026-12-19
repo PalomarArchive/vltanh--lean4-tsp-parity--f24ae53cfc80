@@ -35,6 +35,22 @@ In the mixed model a boundary string records a bit per matched socket. The leaf 
 
 The interval parameterization uses a nonnegative first coordinate and positive second coordinate. The right endpoint is included and the shared endpoint belongs to the interval on its left. The tree and star estimates use the same coefficient comparison over the integers and the reals. The [matching argument](../TSP/Parity/DenseExistence.lean) uses the same probability estimates for both block sizes. For the three-port tree each socket string contributes a sum over its even completions. For the mixture each block contributes only its maximum.
 
+### Tree witnesses and cost gaps
+
+[`Single.singleTours`, `Dense.Tree.mixedTours` and `Dense.Tree.ratio68`](../Palomar/Challenge.lean) each assert [`Board.Reduction`](../TSP/Parity/BoardMetric.lean). For a given factor $p/q$, the theorem fixes the number $r=\ell+1>4$ of links in each subdivided path. For every positive occurrence count $D$ and arbitrarily large repetition counts $t$, there exists a finite shape with a signing and a polarity-preserving slot bijection. The same choice works for every regular XOR instance with $D$ occurrences per variable and $m>0$ rows.
+
+`Board.Output` guarantees integer metrics, bounds on cities and roads, and a cost gap for both tours and paths with prescribed endpoints. Write $M=4tm$ and $U=(Ar+B)M$. In a yes instance some order has cost $C$ with $HC\le U$. In a no instance every order satisfies $qHC>pU$. Thus testing $qHC\le pU$ distinguishes the promises given a $p/q$-approximate order.
+
+| Result | Factor $p/q$ | $(H,A,B)$ | Blocks used in the proof |
+| --- | --- | --- | --- |
+| `Single.singleTours` | $1\le p/q<69/68$ | $(1,68,4)$ | Three-port trees |
+| `Dense.Tree.mixedTours` | $1\le p/q<96552/95131$ | $(1421,95131,2845)$ | Four-port and six-port trees |
+| `Dense.Tree.ratio68` | $68/67$ | $(1421,95131,2845)$ | Specialization of `Dense.Tree.mixedTours` |
+
+[`Board.Shape`](../TSP/Parity/Board.lean) supplies the load function separately from the edge endpoints and port attachments. `Board.Balanced` tests whether this function returns two at every vertex for each sign. Even a constant load of two passes that test for any signing. `Board.Reduction` requires neither an incidence formula for the load nor a decomposition into tree blocks.
+
+For the proof witnesses, [`Single.tally`](../TSP/Parity/SingleShape.lean) and [`Dense.Tree.tally`](../TSP/Parity/TreeIncidence.lean) establish `Board.Tally`. Taking the weight function to be the indicator of a vertex identifies its load with the sum over incident edge ends and attached ports. The [three-port signing](../TSP/Parity/SingleSigning.lean) and [mixed signing](../TSP/Parity/TreeSigning.lean) therefore give two incidences of each sign at every vertex of their respective graphs.
+
 ## Limits of the metric factor
 
 The [density theorem](paper/sections/barrier.tex) concerns the metric cost $9a+4$ and a source gap of half a failure per row. Take a loopless multigraph with four incidences per vertex satisfying the minority inequality on even labelings. Let $b$ bound the number of vertex-disjoint cycles, counting a parallel pair as a cycle. For $P\ge 8$ ports and $V$ vertices, Lean proves

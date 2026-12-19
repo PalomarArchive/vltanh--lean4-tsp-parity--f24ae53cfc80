@@ -38,8 +38,8 @@ theorem metric {π : Pairing k} (hg : Good π) (ht : Thin π (l+1)) (eq : 2*(t*D
   · rw [Board.error,vertex_card]; nlinarith only [balance]
   · exact sep
 
-/-- **Metric tours and paths** (`thm:hardness`). The matching and signs
-are independent of the XOR instance. The orders use the common hub. -/
+/-- Tour and prescribed path gaps below 96552/95131 for some shape (`thm:hardness`).
+The proof builds its witness from four-port and six-port trees. -/
 theorem reduction (p q : ℕ) (ratio : 95131*p < 96552*q) :
     Board.Reduction p q 1421 95131 2845 := by
   obtain ⟨l,hl,sep⟩ := Board.separate (H:=1421) (A:=95131) (B:=2845) (C:=128736) ratio

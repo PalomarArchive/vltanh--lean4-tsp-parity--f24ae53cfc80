@@ -13,8 +13,8 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Algebra.BigOperators.Fin
 /-!
 # A parity framework for approximation hardness in TSP
-Stars, three-port trees and mixed trees give integer metrics for tours
-and prescribed paths below 81/80, 69/68 and 96552/95131 respectively. Unit graphs and two distances use explicit gadgets. Source hardness is external.
+The proofs of the tour and prescribed path gaps below 81/80, 69/68 and 96552/95131 use stars, three-port trees and mixed trees respectively.
+Unit graphs and two distances use explicit gadgets. Source hardness is external.
 -/
 @[expose] public section
 set_option synthInstance.maxSize 2048
@@ -725,7 +725,9 @@ theorem graphCeiling {V : ℕ → Type} [∀ j, Fintype (V j)] (G : ∀ j, PortG
     (∀ ε : ℝ, 0 < ε → ∀ᶠ j in atTop, 3/2 - ε ≤ a j) ∧
       limsup (fun j => 1 + 1 / (18 * a j + 8)) atTop ≤ 36/35 := by sorry
 end TSP.Parity.PortGraph
-/-! ## The mixed tree reduction to integer metrics -/
+/-! ## Integer metric gaps for tours and prescribed paths
+`Board.Reduction` gives the cost gap for some shape and signing. `Board.Balanced` tests the supplied load without tying it to edge ends or ports.
+The tree block layouts and two incidences of each sign at every vertex are properties of the proof witnesses. -/
 namespace Board
 open Journey
 variable {V E P : Type} {k n m l D : ℕ}

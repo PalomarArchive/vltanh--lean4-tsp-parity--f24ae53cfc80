@@ -3,13 +3,14 @@ version: "v0.4"
 project:
   name: A parity framework for approximation hardness in TSP
   description: >-
-    Stars, three-port trees and mixed trees turn regular XOR into metric
-    tours and paths with prescribed endpoints. The cost tests apply
-    below 81/80, 69/68 and 96552/95131 respectively, including 68/67 for the
-    mixed trees. Weighted graphs of maximum degree three preserve these
-    tests. Graphic instances give 30560/30357 at degree four and
-    247525/246104 at degree three. With distances one and two the
-    corresponding factors are 403/402 and 411/410.
+    Regular XOR gives cost gaps for metric tours and paths with prescribed
+    endpoints. The star construction gives a test below 81/80. The proofs
+    of the gaps below 69/68 and 96552/95131 use three-port trees and mixed
+    trees respectively. The latter gap includes 68/67. Weighted graphs of
+    maximum degree three preserve these tests. Graphic instances give
+    30560/30357 at degree four and 247525/246104 at degree three.
+    With distances one and two the corresponding factors are 403/402 and
+    411/410.
     The minority inequality and sublinear vertex-disjoint cycle packing
     limit the asymptotic metric factor to 36/35.
   authors:
@@ -25,9 +26,39 @@ classification:
 
 sources:
   - title: A parity framework for approximation hardness in TSP
-    type: original-proof
-    relationship: other
-    note: The manuscript and proof sources are part of this repository.
+    type: manuscript
+    authors: [The-Anh Vu-Le]
+    location: docs/paper/main.pdf
+    relationship: formalizes
+    note: >-
+      The submitted manuscript introduces the parity constructions using
+      stars, three-port trees and mixtures of four-port and six-port trees.
+      Its minority and packing bounds yield the respective metric thresholds
+      81/80, 69/68 and 96552/95131. It derives the graphic bounds 30560/30357
+      and 247525/246104, the two-distance bounds 403/402 and 411/410, and the
+      common-weight ceiling 16443/16201. Its asymptotic density lower bound
+      of 3/2 implies the framework ceiling of 36/35.
+  - title: Improved Approximation and Hardness Bounds for β-TSP
+    type: preprint
+    authors: [Paul Liu, Jack Spalding-Jamieson, Da Wei Zheng]
+    location: https://arxiv.org/abs/2611.09421
+    relationship: adapts
+    note: >-
+      Fixture.scaledTours adapts the affine transfer in Corollary 1.2
+      from distances one and two to the strengthened triangle inequality.
+      For integers c > 0 and d ≥ 0 it maps each off-diagonal length ℓ to
+      cℓ+d and translates the approximation guarantee into the manuscript's
+      integer cost test for tours and prescribed paths.
+  - title: TSP inapproximability
+    type: manuscript
+    authors: [Adrian Lavergne]
+    location: https://github.com/latentspacetime/tsp-inapproximability/blob/main/paper/proof_body.tex
+    relationship: adapts
+    note: >-
+      Star.pathTSP adapts the duplicate-hub construction in Lavergne's
+      prescribed-endpoint path corollary. The new terminal is at distance
+      one from the hub and copies its distances to every other city,
+      preserving the cost of each tour. Board.paths uses the same construction.
   - title: Approximation hardness for small occurrence instances of NP-hard problems
     type: article
     authors: [Miroslav Chlebík, Janka Chlebíková]
@@ -37,17 +68,24 @@ sources:
 related_formalizations:
   - id: https://github.com/latentspacetime/tsp-inapproximability
     relationship: independent
-    note: Background comparison with the stratified amplifier construction. No code dependency.
+    note: >-
+      The Lean proofs are independent of Lavergne's code. The path reduction
+      uses the duplicate-hub argument from the accompanying manuscript.
 
 status:
   scope: >-
-    The star and tree reductions give explicit integer distance tables,
-    size bounds, tour and path gaps, and comparison tests. Each tree
-    proof includes signing, packing, connection and decoding. An integer
-    scaling gives graphs of maximum degree three. The density
-    bound starts from the loopless variable graph. For graphic and two-distance
-    metrics the proofs route occurrences, construct the graph and
-    derive the cost test for tours and prescribed paths.
+    The star reduction gives explicit integer distance tables, size bounds
+    and cost tests. Single.singleTours, Dense.Tree.mixedTours and
+    Dense.Tree.ratio68 prove Board.Reduction. For each occurrence count D > 0
+    and arbitrarily large repetition counts, there exists a finite shape
+    with a signing that works for every nonempty regular XOR input of degree D.
+    The conclusion gives integer metrics, size bounds, cost gaps and comparison
+    tests for tours and prescribed paths. The proof witnesses use three-port
+    trees or a mixture of four-port and six-port trees, with two incidences
+    of each sign at every vertex. Integer scaling gives graphs of maximum
+    degree three. The density bound starts from the loopless variable graph.
+    For graphic and two-distance metrics the proofs route occurrences,
+    construct the graph and derive the cost test for tours and prescribed paths.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -73,6 +111,10 @@ fidelity:
   divergences: >-
     Lean starts from the regular XOR promise.
     The source hardness theorem and machine complexity are external.
+    Board.Reduction requires no tree block decomposition. Board.Balanced
+    tests the load supplied by Board.Shape without relating it to edge
+    endpoints or port attachments. Single.tally and Dense.Tree.tally
+    establish that relation for the proof witnesses.
 review:
   status: agent-reviewed
   reviewers:
@@ -116,7 +158,7 @@ alignment:
       lean: Star.pathTSP
       module: Palomar.Solution
       status: proved
-      note: A terminal duplicating the hub preserves costs.
+      note: Lavergne's duplicate-hub construction preserves tour costs as prescribed path costs.
     - source: "lem:dense"
       lean: TSP.Barrier.realDecay
       module: Palomar.Solution
@@ -136,7 +178,9 @@ alignment:
       lean: Single.singleTours
       module: Palomar.Solution
       status: proved
-      note: Three-port trees give tours and prescribed paths from regular XOR below 69/68.
+      note: >-
+        Some shape gives the tour and prescribed path cost gap below 69/68.
+        The proof uses a signing of matched three-port trees.
     - source: "lem:split"
       lean: Weighted.degreeThree
       module: Palomar.Solution
@@ -176,12 +220,16 @@ alignment:
       lean: Dense.Tree.mixedTours
       module: Palomar.Solution
       status: proved
-      note: Regular XOR to explicit metric tours and prescribed paths below 96552/95131.
+      note: >-
+        Some shape gives the tour and prescribed path cost gap below 96552/95131.
+        The proof uses a signing of matched four-port and six-port trees.
     - source: "thm:hardness"
       lean: Dense.Tree.ratio68
       module: Palomar.Solution
       status: proved
-      note: The mixed reduction at 68/67.
+      note: >-
+        Dense.Tree.mixedTours specialized to 68/67 gives the tour and
+        prescribed path cost gap for some shape.
     - source: "lem:uniform"
       lean: TSP.Rates.uniformDecay
       module: Palomar.Solution
@@ -236,4 +284,7 @@ alignment:
       lean: Fixture.scaledTours
       module: Palomar.Solution
       status: proved
-      note: The affine change of distances gives the strengthened triangle inequality and the transformed test.
+      note: >-
+        Given PairTest, the affine transfer of Liu, Spalding-Jamieson and
+        Zheng gives the strengthened triangle inequality and an integer
+        comparison on the original costs.

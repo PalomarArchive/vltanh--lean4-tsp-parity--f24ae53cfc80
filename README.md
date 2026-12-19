@@ -28,7 +28,7 @@ Stars satisfy the inequality for every labeling of a suitable pairing. For the t
 
 ## Results
 
-The Challenge states the bounds independently of the proof library. The Solution uses the proofs in the library. [Challenge](Palomar/Challenge.lean) · [Solution](Palomar/Solution.lean) · [Result and proof map](docs/results.md)
+The [Challenge](Palomar/Challenge.lean) states the bounds and the [Solution](Palomar/Solution.lean) proves them from the library. The tree results guarantee a cost gap for some finite shape and signing. The tree blocks and two incidences of each sign at every vertex are properties of the [proof witnesses](docs/results.md#tree-witnesses-and-cost-gaps).
 
 | Declaration | Statement |
 | --- | --- |
@@ -38,8 +38,8 @@ The Challenge states the bounds independently of the proof library. The Solution
 | `Star.ratio99` | The metric test applies in particular at $99/98$. |
 | `Dense.Block.profileIdentity` | The block profile sums the best even completion of each boundary string. |
 | `TSP.Barrier.realDecay`, `Dense.mixedGraph` | Joint decay for $499$ four-port trees and $141$ six-port trees yields a pairing with the even minority inequality and a bound on disjoint edge sets. |
-| `Single.singleTours` | Three-port trees give metric tours and prescribed paths below $69/68$. |
-| `Dense.Tree.mixedTours`, `Dense.Tree.ratio68` | Integer metric tours and prescribed paths distinguish the XOR promises below $96552/95131$, including $68/67$. |
+| `Single.singleTours` | The tour and prescribed path cost gap holds below $69/68$. The proof uses three-port trees. |
+| `Dense.Tree.mixedTours`, `Dense.Tree.ratio68` | The gap holds below $96552/95131$, in particular at $68/67$. The proof mixes four-port and six-port trees. |
 | `Weighted.degreeThree` | Replace each city by a path to preserve the gap in a graph of maximum degree three with positive integer lengths. |
 | `Dense.Bill.billGap` | The labeling cost separates the XOR promises below $96552/95131$. |
 | `TSP.Barrier.strictBounds`, `TSP.Barrier.commonCeiling` | At $x=79/80$ the common-weight test forces the metric threshold below $16443/16201$. |
@@ -82,7 +82,7 @@ The common-weight test requires $24u<85w$. A gap above $1.5\%$ would require $u>
 
 ## Prior work
 
-Chlebík and Chlebíková give the regular XOR promise and develop weighted amplifiers for TSP. The parity construction measures the cost of disagreement by counting mixed vertices. [Literature and formal precedents](docs/prior-work.md)
+Chlebík and Chlebíková give the regular XOR promise and develop weighted amplifiers for TSP. The parity construction measures disagreement by counting mixed vertices. The prescribed path proof uses Lavergne's duplicate-hub construction. The strengthened triangle inequality follows by adapting the affine transfer of Liu, Spalding-Jamieson and Zheng. [Literature and formal precedents](docs/prior-work.md)
 
 ## Verification
 

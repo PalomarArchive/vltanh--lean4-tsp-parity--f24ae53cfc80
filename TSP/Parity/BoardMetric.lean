@@ -131,8 +131,11 @@ theorem output {bound C : ℕ}
   · rw [vc]; unfold M; nlinarith only [Nat.mul_le_mul_left (l+1) hv]
   · rw [ec]; unfold M; nlinarith only [he,Nat.mul_le_mul_left (l+1) hv]
 
-/-- All variable graphs, signs and slot bijections are fixed before
-the input formula. Only the port endpoints depend on that formula. -/
+/-- For arbitrarily large repetition counts, some shape, signing and slot bijection
+give the tour and prescribed path cost gaps for every nonempty input of degree `D`.
+The shape supplies its own load function. The tree proofs establish `Tally` for
+their witnesses to interpret `Balanced` as two incidences of each sign per vertex.
+The conclusion requires neither `Tally` nor a decomposition into tree blocks. -/
 def Reduction (p q H A B : ℕ) : Prop :=
   ∃ l : ℕ, 4 < l+1 ∧ ∀ D : ℕ, 0 < D → ∀ N : ℕ, ∃ t : ℕ, N < t ∧
     ∃ (V E P : Type) (_ : Fintype V) (_ : Fintype E) (_ : Fintype P)

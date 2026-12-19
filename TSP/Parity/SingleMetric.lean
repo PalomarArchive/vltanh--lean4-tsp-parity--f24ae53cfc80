@@ -36,7 +36,8 @@ theorem metric {π : Pairing 19 (2*k)} (hg : Good π) (ht : Thin π (l+1))
   · rw [Board.error,vertex]; nlinarith only [balance]
   · exact sep
 
-/-- Three-port trees give the factor 69/68 in Theorem `thm:hardness`. -/
+/-- Tour and prescribed path gaps below 69/68 for some shape (`thm:hardness`).
+The proof builds its witness from three-port trees. -/
 theorem reduction (p q : ℕ) (ratio : 68*p < 69*q) : Board.Reduction p q 1 68 4 := by
   obtain ⟨l,hl,sep⟩ := Board.separate (H:=1) (A:=68) (B:=4) (C:=92) ratio
   refine ⟨l,hl,fun D hd N => ?_⟩
