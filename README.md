@@ -1,6 +1,6 @@
 # A parity framework for approximation hardness in TSP, in Lean 4
 
-[![Lean Action CI](https://github.com/vltanh/lean4-tsp-approximation-hardness/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-tsp-approximation-hardness/actions/workflows/lean.yml?query=branch%3Amain)
+[![Lean Action CI](https://github.com/vltanh/lean4-tsp-parity/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-tsp-parity/actions/workflows/lean.yml?query=branch%3Amain)
 
 How much does a tour have to pay when occurrences of a Boolean variable disagree? The reduction from regular ternary XOR to metric TSP represents each variable by a graph. Its density $a$ is the number of vertices per occurrence. The limiting factor is
 

@@ -25,4 +25,4 @@ The audit and Comparator permit `propext`, `Classical.choice` and `Quot.sound`. 
 | Statement module | `Palomar.Challenge` |
 | Proof module | `Palomar.Solution` |
 
-The hosted preflight checks a publicly accessible commit of [vltanh/lean4-tsp-approximation-hardness](https://github.com/vltanh/lean4-tsp-approximation-hardness). The manual workflow runs the pinned verifier in full mode. [Preflight workflow](../.github/workflows/palomar-preflight.yml) · [Palomar verifier](https://github.com/PalomarRegistry/PalomarSubmission/tree/caa497978142027688f3644be6a876fc0a797180)
+The hosted preflight checks a publicly accessible commit of [vltanh/lean4-tsp-parity](https://github.com/vltanh/lean4-tsp-parity). The manual workflow runs the pinned verifier in full mode. [Preflight workflow](../.github/workflows/palomar-preflight.yml) · [Palomar verifier](https://github.com/PalomarRegistry/PalomarSubmission/tree/caa497978142027688f3644be6a876fc0a797180)

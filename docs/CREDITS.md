@@ -1,6 +1,6 @@
 # Credits
 
-The-Anh Vu-Le maintains the repository and set the direction for the parity framework. The source history for the star reduction and integer certificates is in [PR #1](https://github.com/vltanh/lean4-tsp-approximation-hardness/pull/1).
+The-Anh Vu-Le maintains the repository and set the direction for the parity framework. The source history for the star reduction and integer certificates is in [PR #1](https://github.com/vltanh/lean4-tsp-parity/pull/1).
 
 ## Development and review on 18 December 2026
 
